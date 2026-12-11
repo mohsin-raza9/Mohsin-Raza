@@ -1,3 +1,9 @@
+import { Hero } from "@/components/home/Hero";
+
 export default function Home() {
-  return <main>Portfolio coming soon.</main>;
+  return (
+    <>
+      <Hero />
+    </>
+  );
 }
