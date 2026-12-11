@@ -81,3 +81,12 @@ To make it send email:
 The options (services, budget ranges, timelines), the FAQ and the "what happens next" steps are in `data/contact.ts`.
 `pnpm test` runs the backend tests (validation, spam guards, email text, delivery failures) with a fake mailer.
 The in-memory limits are per server instance on a serverless host; add a firewall rate-limit rule there for more.
+
+### Cookie notice
+
+The notice above the form (`components/contact/CookieNotice.tsx`) saves the visitor's choice in their own browser
+(`localStorage`, key `mr-cookie-consent-v1`), never on a server. Its wording and the settings text are in
+`cookieCopy` in `data/contact.ts`. The site loads no analytics or marketing scripts today. If you add one later,
+read `readConsent()` from `lib/consent.ts` first and load the script only when `analytics` or `marketing` is `true`.
+There is no privacy page yet, so the "privacy notice" link opens the cookie settings instead. Add a page and point
+the link at it when you have one.

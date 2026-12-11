@@ -27,13 +27,26 @@ export const limits = {
   messageMax: 4000,
 } as const;
 
-/** The four coloured tags in the hero (text, colour, delay, position come from the component). */
+/** The four coloured bubbles in the hero (position and delay come from the component). */
 export const heroTags = [
-  { text: "Website Development", color: "var(--color-blue)" },
-  { text: "Web Applications", color: "var(--color-green)" },
-  { text: "AI & Automation", color: "var(--color-pink)" },
+  { text: "AI chatbot", color: "var(--color-green)" },
+  { text: "Next.js website", color: "var(--color-blue)" },
   { text: "SEO", color: "var(--color-orange)" },
+  { text: "Automation", color: "var(--color-pink)" },
 ] as const;
+
+/** The two-tone headline and the line under it. */
+export const heroCopy = {
+  heading: "Let’s build something",
+  faint: "great together.",
+  text: "Tell me about your idea, your goals and what you want to build. I’ll review your requirements and get back to you with a clear plan for the next steps.",
+} as const;
+
+/** The note under the project details: how the form works, in a sentence a client wants to read. */
+export const formNote = {
+  title: "Fill in, send, done.",
+  text: "Add your details and press Send Project Enquiry. Your brief lands straight in my inbox, you see a confirmation the moment it is delivered, and I reply to your email with clear next steps.",
+} as const;
 
 export interface NextStep {
   title: string;
@@ -82,3 +95,16 @@ export const faqs: Faq[] = [
     answer: "No. You can submit your project enquiry directly through the contact form. No account, registration or login is required.",
   },
 ];
+
+/** The cookie notice above the form. The first paragraph is the wording to edit. */
+export const cookieCopy = {
+  text: "We use cookies and similar technologies to improve and personalize your experience, to understand website interactions (including clicks, cursor movement and screen recordings), and for marketing. Click “Decline” to decline optional cookies or “Cookie Settings” to manage individual settings. To learn more, visit our",
+  noticeLink: "privacy notice",
+  settingsTitle: "Cookie settings",
+  settingsIntro: "Choose which optional cookies this site may use. Your choice is saved in this browser only, and you can change it at any time.",
+  categories: [
+    { key: "necessary", name: "Necessary", text: "Remembers your cookie choice on this device. Always on." },
+    { key: "analytics", name: "Analytics", text: "Helps me understand how the site is used, such as which pages are visited. Off unless you allow it." },
+    { key: "marketing", name: "Marketing", text: "Lets me measure how people find the site. Off unless you allow it." },
+  ],
+} as const;

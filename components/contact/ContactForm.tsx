@@ -1,12 +1,12 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import { AlertCircle, ArrowUpRight, Check, ChevronDown, Loader2 } from "lucide-react";
+import { AlertCircle, ArrowUpRight, Check, ChevronDown, Loader2, MailCheck } from "lucide-react";
 import { Reveal } from "@/components/motion/Reveal";
 import { SplitText } from "@/components/motion/SplitText";
 import { buttonClasses } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Eyebrow";
-import { budgetRanges, enquiryTypes, limits, timelines } from "@/data/contact";
+import { budgetRanges, enquiryTypes, formNote, limits, timelines } from "@/data/contact";
 import { site } from "@/data/site";
 import { cn } from "@/lib/cn";
 import type { ContactResponse } from "@/lib/contact/schema";
@@ -17,6 +17,7 @@ import {
   type ContactValues,
   type FieldErrors,
 } from "@/lib/contact/validate";
+import { CookieNotice, CookieSettingsLink } from "./CookieNotice";
 import styles from "./contact-form.module.css";
 
 const empty: ContactValues = {
@@ -165,6 +166,7 @@ export function ContactForm() {
   return (
     <Reveal>
       <div id="contact-form" className={styles.card}>
+        <CookieNotice />
         {status === "sent" ? (
           <div ref={done} tabIndex={-1} role="status" className={styles.done}>
             <span aria-hidden className={styles.tick}>
@@ -178,7 +180,7 @@ export function ContactForm() {
           </div>
         ) : (
           <>
-            <Eyebrow>No account or login needed</Eyebrow>
+            <Eyebrow>Share your project idea</Eyebrow>
             <SplitText text="Tell me about" faint="your project." className="mt-5 text-[clamp(2rem,4vw,3rem)] font-semibold" />
             <p className="mt-4 max-w-[34rem] text-lead text-mute">
               Share your idea, your goals and what you want to create. I’ll review it and reply to your email.
@@ -315,6 +317,12 @@ export function ContactForm() {
                   aria-invalid={errors.message ? true : undefined}
                   aria-describedby={describe("message")}
                 />
+                <p className={styles.note}>
+                  <MailCheck aria-hidden />
+                  <span>
+                    <strong>{formNote.title}</strong> {formNote.text}
+                  </span>
+                </p>
               </Field>
 
               {/* bot trap: people never see or reach this field */}
@@ -369,6 +377,9 @@ export function ContactForm() {
                 </p>
               </div>
             </form>
+            <p className="mt-6 text-right">
+              <CookieSettingsLink />
+            </p>
           </>
         )}
       </div>

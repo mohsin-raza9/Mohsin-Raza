@@ -7,18 +7,18 @@ import { Rise } from "@/components/motion/Rise";
 import { SplitText } from "@/components/motion/SplitText";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { FloatTag } from "@/components/ui/FloatTag";
-import { heroTags } from "@/data/contact";
+import { heroCopy, heroTags } from "@/data/contact";
 import { site } from "@/data/site";
 import { ContactCards } from "./ContactCards";
 
 const MOUSE_SPRING = { stiffness: 120, damping: 18 };
 
-/** Where each service label floats on wide screens: beside the eyebrow and beside the paragraph. */
+/** Where each bubble floats on wide screens, as on the reference: two on each side, at different heights. */
 const places = [
-  { place: "top-[3%] left-[4%] desk:left-[7%]", delay: 0.7, depth: 30 },
-  { place: "top-[9%] right-[3%] desk:right-[8%]", delay: 0.8, depth: 20, tail: "62%" },
-  { place: "bottom-[2%] left-[1%] desk:left-[5%]", delay: 0.9, depth: 42 },
-  { place: "bottom-[16%] right-[0%] desk:right-[6%]", delay: 1, depth: 36, tail: "62%" },
+  { place: "top-[14%] left-[3%] desk:left-[4%]", delay: 0.7, depth: 30 },
+  { place: "top-[0%] right-[2%] desk:right-[3%]", delay: 0.8, depth: 20, tail: "62%" },
+  { place: "top-[68%] left-[6%] desk:left-[8%]", delay: 0.9, depth: 42 },
+  { place: "top-[56%] right-[5%] desk:right-[7%]", delay: 1, depth: 36, tail: "62%" },
 ] as const;
 
 const floating: Tag[] = heroTags.map((tag, index) => ({
@@ -66,16 +66,13 @@ export function ContactHero() {
 
           <SplitText
             as="h1"
-            text="Have a project in mind?"
-            faint="Let’s build it together."
+            text={heroCopy.heading}
+            faint={heroCopy.faint}
             className="mt-6 max-w-[11.5em] text-hero font-semibold max-[24rem]:text-[11vw]"
           />
 
           <Rise delay={0.3}>
-            <p className="mt-6 max-w-[44ch] text-lead text-balance text-mute">
-              Tell me about your idea, your goals and what you want to create. I’ll review your requirements and get
-              back to you.
-            </p>
+            <p className="mt-6 max-w-[46ch] text-lead text-balance text-mute">{heroCopy.text}</p>
           </Rise>
 
           {/* on phones the labels sit in a row instead of floating around the text */}
