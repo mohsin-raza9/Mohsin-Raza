@@ -84,7 +84,7 @@ export function Statement() {
           </FloatTag>
         </span>
         <span aria-hidden className="absolute right-4 bottom-3 max-nav:hidden desk:right-12">
-          <FloatTag color="var(--color-pink)" text="var(--color-ink)" delay={1.4} tail="62%">
+          <FloatTag color="var(--color-orange)" delay={1.4} tail="62%">
             Telemetry
           </FloatTag>
         </span>

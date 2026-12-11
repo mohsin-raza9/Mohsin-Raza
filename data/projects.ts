@@ -1,12 +1,16 @@
 /**
  * Your projects. Add, remove or reorder entries here; every page updates.
  *
- * To use your own 3D render or screenshot instead of the drawn isometric scene,
- * put the file in /public/renders and set `image: "/renders/my-file.png"`.
+ * `projects` holds real work only, and the numbers in the strip are counted from it.
+ * `samples` holds design samples. They are always shown as samples, never counted.
+ *
+ * A new project needs an illustration: pick one from components/art/index.ts,
+ * or set `image: "/renders/my-file.png"` to use your own screenshot (4:3 works best).
  */
+import type { ArtName } from "@/components/art";
+
 export type ProjectStatus = "Live" | "Completed" | "In progress";
-export type SceneName = "spam" | "house" | "game" | "toolkit" | "telemetry" | "blocks";
-export type Tone = "cobalt" | "marigold" | "mint" | "coral" | "ink";
+export type Category = "Website Development" | "E-commerce" | "Web Applications" | "AI & Automation" | "Desktop Apps";
 
 export interface Project {
   slug: string;
@@ -14,17 +18,29 @@ export interface Project {
   /** Short tag shown floating around the hero. */
   handle: string;
   summary: string;
+  category: Category;
   status: ProjectStatus;
   tags: string[];
-  scene: SceneName;
-  tone: Tone;
+  art: ArtName;
   image?: string;
   liveUrl?: string;
   codeUrl?: string;
+  /** For example "Team project", shown beside the category. */
+  note?: string;
   caseStudy: {
     problem: string;
     build: string[];
   };
+}
+
+/** A made-up product that shows what a kind of project could look like. */
+export interface Sample {
+  slug: string;
+  name: string;
+  summary: string;
+  category: Category;
+  tags: string[];
+  art: ArtName;
 }
 
 export const projects: Project[] = [
@@ -33,10 +49,11 @@ export const projects: Project[] = [
     name: "Email Spam Detection",
     handle: "@spam-filter",
     summary: "A scikit-learn model that tells spam from real mail, wrapped in a Streamlit app anyone can open.",
-    status: "Live",
+    category: "AI & Automation",
+    // The demo failed to start on 11 Dec 2026. Set back to "Live" once it runs again.
+    status: "Completed",
     tags: ["Python", "scikit-learn", "pandas", "Streamlit"],
-    scene: "spam",
-    tone: "cobalt",
+    art: "spam",
     liveUrl: "https://email-classifier-1-n48kyj4vgqmhrxmedx8zrb.streamlit.app/",
     caseStudy: {
       problem: "Spam and real mail can look alike at a glance. A trained model can sort a message in a moment.",
@@ -52,10 +69,11 @@ export const projects: Project[] = [
     name: "House Price Predictor",
     handle: "@house-price",
     summary: "Enter a property's details and a trained regression model estimates what it could sell for.",
-    status: "Live",
+    category: "AI & Automation",
+    // The demo failed to start on 11 Dec 2026. Set back to "Live" once it runs again.
+    status: "Completed",
     tags: ["Python", "scikit-learn", "pandas", "Streamlit"],
-    scene: "house",
-    tone: "marigold",
+    art: "house",
     liveUrl: "https://house-price-predictor-manknshbx9uja9jagw8s5a.streamlit.app/",
     caseStudy: {
       problem: "A first price estimate usually means asking around. A model trained on past data gives a starting point.",
@@ -71,10 +89,10 @@ export const projects: Project[] = [
     name: "GameVerse",
     handle: "@gameverse",
     summary: "A browser game hub with featured picks, categories, carousels and a layout made for phones too.",
+    category: "Web Applications",
     status: "In progress",
     tags: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
-    scene: "game",
-    tone: "mint",
+    art: "game",
     codeUrl: "https://github.com/mohsin-raza9/GameVerse",
     caseStudy: {
       problem: "A game library gets hard to browse quickly. Players need to find something to play in a few taps.",
@@ -86,14 +104,34 @@ export const projects: Project[] = [
     },
   },
   {
+    slug: "mugisub",
+    name: "MugiSub",
+    handle: "@mugisub",
+    summary: "An anime subtitle library: seasons and episodes, downloads, accounts and an admin panel.",
+    category: "Web Applications",
+    status: "In progress",
+    tags: ["Next.js", "TypeScript", "Prisma", "PostgreSQL"],
+    art: "subtitles",
+    codeUrl: "https://github.com/mohsin-raza9/MugiSub",
+    note: "Team project",
+    caseStudy: {
+      problem: "Subtitles are easier to find when they are filed by show, season and episode.",
+      build: [
+        "Started the front end and built the sidebar and responsive layout.",
+        "Built the admin panel for adding shows and news.",
+        "Team project: accounts and the database layer were built together in the same repository.",
+      ],
+    },
+  },
+  {
     slug: "python-tools",
     name: "Python Desktop Tools",
     handle: "@desktop-tools",
     summary: "A BMI tracker with history charts, a password generator and a multi-room chat app.",
+    category: "Desktop Apps",
     status: "Completed",
     tags: ["Python", "Tkinter", "SQLite", "Matplotlib"],
-    scene: "toolkit",
-    tone: "coral",
+    art: "toolkit",
     codeUrl: "https://github.com/mohsin-raza9/OIBSIP",
     caseStudy: {
       problem: "The Oasis Infobyte Python internship asked for working tools with a real interface and stored data.",
@@ -109,10 +147,10 @@ export const projects: Project[] = [
     name: "Telemetry Data Unifier",
     handle: "@telemetry",
     summary: "Turns two different device data formats into one clean shape, checked with unit tests.",
+    category: "AI & Automation",
     status: "Completed",
     tags: ["Python", "JSON", "unittest"],
-    scene: "telemetry",
-    tone: "ink",
+    art: "telemetry",
     codeUrl: "https://github.com/mohsin-raza9/Standardizing-Telemetry-Data",
     caseStudy: {
       problem: "Two kinds of devices sent the same readings in different shapes, so they could not be compared.",
@@ -122,6 +160,25 @@ export const projects: Project[] = [
         "Unit tests that compare the output with the expected result.",
       ],
     },
+  },
+];
+
+export const samples: Sample[] = [
+  {
+    slug: "sample-store",
+    name: "Petal skincare store",
+    summary: "A sample shop with product pages, a cart and checkout, to show how a store could look.",
+    category: "E-commerce",
+    tags: ["Next.js", "Payments", "Product pages"],
+    art: "store",
+  },
+  {
+    slug: "sample-cafe",
+    name: "Kettle & Co café site",
+    summary: "A sample website for a café: menu, opening hours, directions and orders by message.",
+    category: "Website Development",
+    tags: ["Next.js", "SEO", "Responsive"],
+    art: "cafe",
   },
 ];
 

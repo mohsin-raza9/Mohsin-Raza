@@ -17,10 +17,10 @@ interface Tag {
 }
 
 const tags: Tag[] = [
-  { label: "Websites", place: "top-[9%] left-[6%] tablet:top-[7%] tablet:left-[14%]", color: "var(--color-blue)", delay: 1.1, depth: 30 },
-  { label: "AI tools", place: "top-[7%] right-[7%] tablet:top-[3%] tablet:right-[15%]", color: "var(--color-purple)", delay: 1.25, depth: 20, tail: "62%" },
-  { label: "Web apps", place: "bottom-[5%] left-[4%] tablet:bottom-[16%] tablet:left-[3%]", color: "var(--color-yellow)", text: "var(--color-ink)", delay: 1.4, depth: 42 },
-  { label: "Dashboards", place: "right-[4%] bottom-[22%] max-tablet:hidden", color: "var(--color-pink)", text: "var(--color-ink)", delay: 1.55, depth: 36, tail: "62%" },
+  { label: "Websites", place: "top-[9%] left-[6%] tablet:top-[7%] tablet:left-[14%]", color: "var(--color-green)", delay: 1.1, depth: 30 },
+  { label: "AI tools", place: "top-[7%] right-[7%] tablet:top-[3%] tablet:right-[15%]", color: "var(--color-yellow)", text: "var(--color-ink)", delay: 1.25, depth: 20, tail: "62%" },
+  { label: "Web apps", place: "bottom-[5%] left-[4%] tablet:bottom-[16%] tablet:left-[3%]", color: "var(--color-orange)", delay: 1.4, depth: 42 },
+  { label: "Dashboards", place: "right-[4%] bottom-[22%] max-tablet:hidden", color: "var(--color-blue)", delay: 1.55, depth: 36, tail: "62%" },
 ];
 
 function FloatingTag({ tag, x, y }: { tag: Tag; x: MotionValue<number>; y: MotionValue<number> }) {
