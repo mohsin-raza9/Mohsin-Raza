@@ -1,1 +1,159 @@
 @import "tailwindcss";
+
+@theme {
+  --color-paper: #edf0f7;
+  --color-ink: #141b41;
+  --color-muted: #4c557d;
+  --color-cobalt: #2d45e0;
+  --color-cobalt-deep: #1f31ae;
+  --color-marigold: #ffb000;
+  --color-mint: #3dd6a5;
+  --color-coral: #ff6a55;
+
+  --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --animate-bob: bob 5s ease-in-out infinite;
+  --animate-ping-soft: ping-soft 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+  --animate-marquee: marquee 32s linear infinite;
+
+  @keyframes bob {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  @keyframes ping-soft {
+    0% {
+      transform: scale(1);
+      opacity: 0.8;
+    }
+    80%,
+    100% {
+      transform: scale(2.6);
+      opacity: 0;
+    }
+  }
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-marigold);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--color-marigold);
+    color: var(--color-ink);
+  }
+}
+
+@layer components {
+  .container-page {
+    width: 100%;
+    max-width: 74rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+
+  @media (min-width: 640px) {
+    .container-page {
+      padding-inline: 2rem;
+    }
+  }
+
+  .h-section {
+    font-size: clamp(2.25rem, 4.6vw, 3.75rem);
+    font-weight: 750;
+    line-height: 1;
+  }
+
+  /* A flat block with a solid side face: the 3D device used across the site. */
+  .block {
+    border: 2px solid var(--color-ink);
+    border-radius: 1.25rem;
+    box-shadow: 6px 6px 0 var(--color-ink);
+  }
+
+  /* Faint isometric grid for the cobalt areas. */
+  .iso-grid {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='97' height='56'%3E%3Cpath d='M0 0L97 56M97 0L0 56' stroke='%23fff' stroke-opacity='.09' fill='none'/%3E%3C/svg%3E");
+    background-size: 97px 56px;
+  }
+
+  .stack-card {
+    position: sticky;
+  }
+
+  /* Short screens cannot hold a pinned card, so let the cards scroll normally. */
+  @media (max-height: 640px) {
+    .stack-card {
+      position: relative;
+      top: auto !important;
+    }
+  }
+
+  .marquee:hover .marquee-track,
+  .marquee:focus-within .marquee-track {
+    animation-play-state: paused;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .marquee-track {
+    width: auto !important;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .marquee-copy {
+    display: none !important;
+  }
+}
