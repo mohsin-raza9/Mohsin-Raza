@@ -1,32 +1,30 @@
 import styles from "./hero.module.css";
 
 /**
- * The headline is cut where it may break, so it can rise line by line.
+ * Word by word, so each can sharpen in turn. Where the lines break:
  * Wide screens: "Websites and AI that / grow your business."
  * Phones:       "Websites and AI / that grow your / business."
  */
-const parts = [
-  { text: "Websites and AI", narrow: 0.08, wide: 0.08, after: "break-narrow" },
-  { text: "that", narrow: 0.22, wide: 0.08, after: "break-wide" },
-  { text: "grow your", narrow: 0.22, wide: 0.22, after: "break-narrow" },
-  { text: "business.", narrow: 0.36, wide: 0.22, after: null },
-] as const;
+const words: { text: string; after?: "break-narrow" | "break-wide" }[] = [
+  { text: "Websites" },
+  { text: "and" },
+  { text: "AI", after: "break-narrow" },
+  { text: "that", after: "break-wide" },
+  { text: "grow" },
+  { text: "your", after: "break-narrow" },
+  { text: "business." },
+];
 
 export function Headline({ id }: { id: string }) {
   return (
     <h1 id={id} className="mt-6 text-hero font-semibold max-[24rem]:text-[11vw]">
-      {parts.map((part) => (
-        <span key={part.text}>
-          <span className={styles.mask}>
-            <span
-              className={styles.line}
-              style={{ "--d-narrow": `${part.narrow}s`, "--d-wide": `${part.wide}s` } as React.CSSProperties}
-            >
-              {part.text}
-            </span>
+      {words.map((word, index) => (
+        <span key={word.text}>
+          <span className={styles.word} style={{ "--delay": `${0.12 + index * 0.1}s` } as React.CSSProperties}>
+            {word.text}
           </span>{" "}
-          {part.after === "break-narrow" && <br className="phone:hidden" />}
-          {part.after === "break-wide" && <br className="max-phone:hidden" />}
+          {word.after === "break-narrow" && <br className="phone:hidden" />}
+          {word.after === "break-wide" && <br className="max-phone:hidden" />}
         </span>
       ))}
     </h1>

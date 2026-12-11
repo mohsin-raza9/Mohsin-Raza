@@ -1,0 +1,49 @@
+/*
+ * Depth inside an illustration. `--p` runs from -1 to 1 as the card travels up the
+ * screen (set by whoever shows the art); nearer layers travel further.
+ * Hover uses `translate`, so it adds to the scroll movement instead of replacing it.
+ */
+
+.art {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.back,
+.mid,
+.front {
+  transition: translate 0.7s var(--ease-brand);
+}
+
+.back {
+  transform: translateY(calc(var(--p, 0) * 5px));
+}
+
+.mid {
+  transform: translateY(calc(var(--p, 0) * -6px));
+}
+
+.front {
+  transform: translateY(calc(var(--p, 0) * -14px));
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :global([data-art-hover]:hover) .mid {
+    translate: 0 -5px;
+  }
+
+  :global([data-art-hover]:hover) .front {
+    translate: 0 -11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .back,
+  .mid,
+  .front {
+    transform: none;
+    translate: none !important;
+    transition: none;
+  }
+}

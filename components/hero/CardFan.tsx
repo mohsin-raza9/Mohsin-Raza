@@ -11,21 +11,22 @@ import {
   useTransform,
   type MotionValue,
 } from "framer-motion";
-import { mockups, type Mockup } from "./mockups";
+import { Artwork, artwork } from "@/components/art";
+import { heroCards, type HeroCard } from "./cards";
 import styles from "./hero.module.css";
 
 /** Angle each card starts from before it swings into its place in the fan. */
 const ENTRY_ANGLES = [-30, 22, -18, 16, -14, 20, -24, 32];
 
 interface FanCardProps {
-  mockup: Mockup;
+  card: HeroCard;
   index: number;
   count: number;
   scroll: MotionValue<number>;
   still: boolean;
 }
 
-function FanCard({ mockup, index, count, scroll, still }: FanCardProps) {
+function FanCard({ card, index, count, scroll, still }: FanCardProps) {
   /** Distance from the middle of the fan, for example -3.5 to 3.5. */
   const h = index - (count - 1) / 2;
   const enter = useMotionValue(0);
@@ -48,7 +49,7 @@ function FanCard({ mockup, index, count, scroll, still }: FanCardProps) {
     return `translate3d(${x}, ${y}, 0) rotate(${angle.toFixed(2)}deg) scale(${(0.7 + 0.3 * t).toFixed(4)})`;
   });
   const opacity = useTransform(enter, [0, 0.4], [0, 1]);
-  const { Art, title, kind } = mockup;
+  const { art, title, kind } = card;
 
   return (
     <motion.div
@@ -64,8 +65,10 @@ function FanCard({ mockup, index, count, scroll, still }: FanCardProps) {
       }
     >
       <div className={styles.float} style={{ "--delay": `${-index * 0.9}s` } as React.CSSProperties}>
-        <div className={styles.face}>
-          <Art />
+        <div className={styles.face} style={{ background: artwork[art].frame }} data-art-hover>
+          <div className={styles.art}>
+            <Artwork name={art} />
+          </div>
           <p className={styles.caption}>
             <span className="block text-[0.75rem] font-semibold">{title}</span>
             <span className="block text-[0.6875rem] text-on-dark-mute">{kind}</span>
@@ -93,10 +96,10 @@ export function CardFan({ sectionRef, tiltX, tiltY }: CardFanProps) {
       className="absolute inset-0"
       style={{ rotateX: tiltX, rotateY: tiltY, transformPerspective: 1200 }}
       role="img"
-      aria-label={`Website and app designs: ${mockups.map((m) => `${m.title}, ${m.kind}`).join("; ")}`}
+      aria-label={`Website and app designs: ${heroCards.map((c) => `${c.title}, ${c.kind}`).join("; ")}`}
     >
-      {mockups.map((mockup, index) => (
-        <FanCard key={mockup.title} mockup={mockup} index={index} count={mockups.length} scroll={scroll} still={still} />
+      {heroCards.map((card, index) => (
+        <FanCard key={card.title} card={card} index={index} count={heroCards.length} scroll={scroll} still={still} />
       ))}
     </motion.div>
   );

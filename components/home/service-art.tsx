@@ -2,7 +2,7 @@
  * Original artwork for the four service cards, drawn in code on 400 x 300.
  * Flat, busy, one strong background colour each. Text inside is sample content.
  */
-import { T } from "@/components/hero/kit";
+import { Block, Pointer, Star, T } from "@/components/art/kit";
 import type { ServiceArtName } from "@/data/services";
 import styles from "./home.module.css";
 
@@ -12,33 +12,6 @@ function Art({ fill, children }: { fill: string; children: React.ReactNode }) {
       <rect width="400" height="300" fill={fill} />
       {children}
     </svg>
-  );
-}
-
-/** Soft offset shadow under a rounded block. */
-function Block({ x, y, w, h, r = 12, fill = "#fff" }: { x: number; y: number; w: number; h: number; r?: number; fill?: string }) {
-  return (
-    <>
-      <rect x={x} y={y + 9} width={w} height={h} rx={r} fill="#0b0b0b" opacity=".18" />
-      <rect x={x} y={y} width={w} height={h} rx={r} fill={fill} />
-    </>
-  );
-}
-
-function Star({ x, y, s, fill = "#fff" }: { x: number; y: number; s: number; fill?: string }) {
-  return <path d={`M${x} ${y - s}Q${x} ${y} ${x + s} ${y}Q${x} ${y} ${x} ${y + s}Q${x} ${y} ${x - s} ${y}Q${x} ${y} ${x} ${y - s}Z`} fill={fill} />;
-}
-
-function Pointer({ x, y }: { x: number; y: number }) {
-  return (
-    <path
-      transform={`translate(${x} ${y})`}
-      d="M0 0V38L10 29L17 46L27 42L20 26L33 25Z"
-      fill="#0b0b0b"
-      stroke="#fff"
-      strokeWidth="3.5"
-      strokeLinejoin="round"
-    />
   );
 }
 
@@ -123,7 +96,7 @@ function WebApp() {
         {["#eaf0ff", "#fff0c2", "#ffe6ef"].map((tint, i) => (
           <g key={tint}>
             <rect x={122 + i * 72} y="100" width="66" height="46" rx="9" fill={tint} />
-            <T x={130 + i * 72} y="115" size={9} fill="#5a5a57">{["Orders", "Users", "Tasks"][i]}</T>
+            <T weight={500} x={130 + i * 72} y="115" size={9} fill="#5a5a57">{["Orders", "Users", "Tasks"][i]}</T>
             <T x={130 + i * 72} y="137" size={18} weight={700} fill="#0b0b0b">{["128", "46", "9"][i]}</T>
           </g>
         ))}
@@ -145,7 +118,7 @@ function WebApp() {
         <circle cx="258" cy="45" r="14" fill="#ffc93c" />
         <path d="M258 37C252 37 252 43 251 50H265C264 43 264 37 258 37ZM255 52a3 3 0 0 0 6 0Z" fill="#0b0b0b" />
         <T x="280" y="42" size={12} weight={700} fill="#0b0b0b">New order</T>
-        <T x="280" y="58" size={10} fill="#6e6d6a">just now</T>
+        <T weight={500} x="280" y="58" size={10} fill="#6e6d6a">just now</T>
       </g>
       <g transform="rotate(-9 62 238)">
         <Block x={16} y={218} w={104} h={44} r={14} fill="#ffc93c" />
@@ -170,7 +143,7 @@ function Seo() {
         <Block x={38} y={30} w={304} h={48} r={24} />
         <circle cx="66" cy="53" r="8.5" fill="none" stroke="#0b0b0b" strokeWidth="3" />
         <path d="M72 59L79 66" stroke="#0b0b0b" strokeWidth="3" strokeLinecap="round" />
-        <T x="92" y="59" size={16} fill="#0b0b0b">bakery near me</T>
+        <T weight={500} x="92" y="59" size={16} fill="#0b0b0b">bakery near me</T>
         <rect x="278" y="40" width="52" height="28" rx="14" fill="#0b0b0b" />
         <path d="M296 54H312M306 48L312 54L306 60" fill="none" stroke="#fff" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
       </g>
@@ -179,7 +152,7 @@ function Seo() {
         <Block x={26} y={104} w={272} h={110} r={16} />
         <circle cx="50" cy="130" r="10" fill="#ff5a1f" />
         <T x="68" y="128" size={11} weight={600} fill="#0b0b0b">Your Bakery</T>
-        <T x="68" y="140" size={9.5} fill="#6e6d6a">yourbakery.pk</T>
+        <T weight={500} x="68" y="140" size={9.5} fill="#6e6d6a">yourbakery.pk</T>
         <T x="40" y="164" size={16} weight={700} fill="#1a47c9">Fresh bread, baked daily</T>
         <rect x="40" y="176" width="228" height="7" rx="3.5" fill="#d6d5d1" />
         <rect x="40" y="190" width="186" height="7" rx="3.5" fill="#d6d5d1" />
