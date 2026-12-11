@@ -10,7 +10,7 @@
 import type { ArtName } from "@/components/art";
 
 export type ProjectStatus = "Live" | "Completed" | "In progress";
-export type Category = "Website Development" | "E-commerce" | "Web Applications" | "AI & Automation" | "Desktop Apps";
+export type Category = "Website Development" | "E-commerce" | "Web Applications" | "AI & Automation" | "Desktop Apps" | "SEO";
 
 export interface Project {
   slug: string;
@@ -158,6 +158,71 @@ export const projects: Project[] = [
         "One converter for each source format, both producing the same output.",
         "ISO 8601 times converted to milliseconds, and location strings split into parts.",
         "Unit tests that compare the output with the expected result.",
+      ],
+    },
+  },
+  {
+    slug: "fitness-calculator",
+    name: "Fitness Calculator",
+    handle: "@fitness-calc",
+    summary: "Free heart-rate zone and VO2 max calculators with long-form guides, found through search.",
+    category: "SEO",
+    status: "Live",
+    tags: ["Next.js", "React", "TypeScript", "Tailwind CSS", "SEO"],
+    art: "fitness",
+    liveUrl: "https://fitcalculato.com/",
+    codeUrl: "https://github.com/mohsin-raza9/fitcalculato",
+    note: "Team project",
+    caseStudy: {
+      problem: "People search for a Zone 2 or VO2 max calculator and want the tool and a clear explanation on the same page.",
+      build: [
+        "Set canonical URLs across the pages and corrected the sitemap entry for the Zone 2 calculator.",
+        "Moved the calculators under their own /calculators route.",
+        "Built out the long-form guide and images under the VO2 max calculator.",
+        "Fixes to the FAQ and category pages.",
+      ],
+    },
+  },
+  {
+    slug: "tax-calculator",
+    name: "Tax Calculator",
+    handle: "@tax-calc",
+    summary: "A Pakistan salary and income tax calculator for one year or several, with charts and a PDF report.",
+    category: "Web Applications",
+    // Not confirmed live from here. Set to "Live" and add liveUrl once the site is up.
+    status: "In progress",
+    tags: ["Next.js", "React", "TypeScript", "Recharts"],
+    art: "tax",
+    codeUrl: "https://github.com/mohsin-raza9/TaxCaclculator",
+    note: "Team project",
+    caseStudy: {
+      problem: "Working out take-home pay means applying each fiscal year's tax bands by hand, and a raise or a new job part-way through a year makes it harder.",
+      build: [
+        "Rebuilt the calculator screen in a new design, as a single-year and a multi-year version.",
+        "Added the multi-year calculator page with its own FAQ.",
+        "Fixed the income tax calculation.",
+        "Added unit tests for the tax engine and the number formatting.",
+      ],
+    },
+  },
+  {
+    slug: "appna",
+    name: "APPNA",
+    handle: "@appna",
+    summary: "A members app with a FastAPI back end and a Next.js dashboard for members, committees and meetings.",
+    category: "Web Applications",
+    status: "In progress",
+    tags: ["Next.js", "Python", "FastAPI", "PostgreSQL"],
+    art: "members",
+    codeUrl: "https://github.com/mohsin-raza9/APPNA",
+    note: "Team project",
+    caseStudy: {
+      problem: "An organisation needs one place for its members, roles, committees and meetings, and only the right people should get in.",
+      build: [
+        "Built the sign-in system on the FastAPI side: registration, login, refresh tokens and logout.",
+        "Email verification, password reset and change password, with emails sent from the back end.",
+        "A token blacklist so a logged-out session cannot be reused, and account status checks.",
+        "Team project: the member, committee and meeting features and the dashboard were built by the team.",
       ],
     },
   },

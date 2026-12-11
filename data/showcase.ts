@@ -3,7 +3,7 @@
  * data/projects.ts, so add a project there and then list its slug here.
  */
 import type { ArtName } from "@/components/art";
-import { getProject, samples, type Category, type ProjectStatus } from "./projects";
+import { getProject, type Category, type ProjectStatus } from "./projects";
 
 export interface ShowcaseCard {
   slug: string;
@@ -28,18 +28,12 @@ function real(slug: string): ShowcaseCard {
   return { slug, name, summary, category, tags, art, image, note, status, link: { href, label: "View project" } };
 }
 
-function sample(slug: string): ShowcaseCard {
-  const entry = samples.find((item) => item.slug === slug);
-  if (!entry) throw new Error(`data/showcase.ts: no sample called "${slug}"`);
-  return { ...entry, status: "Sample", link: { href: "/contact", label: "Ask for one like this" } };
-}
-
 /** In reading order: three across on wide screens. */
 export const showcase: ShowcaseCard[] = [
   real("gameverse"),
   real("spam-detection"),
   real("house-price"),
-  sample("sample-store"),
+  real("tax-calculator"),
   real("mugisub"),
-  sample("sample-cafe"),
+  real("fitness-calculator"),
 ];

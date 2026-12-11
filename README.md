@@ -40,8 +40,9 @@ public/type-fill.webp the picture shown inside the oversized words
 public/wordmark-fill.webp the project artwork moving inside the name in the footer
 ```
 
-Name, email, phone, social links and nav items live in `data/site.ts`. Details that are still empty show as
-"Add your ..." boxes in the footer; fill them in, or set `showPlaceholders` to `false` before you share the site.
+Name, email, WhatsApp number, location, social links and nav items live in `data/site.ts`. A detail you leave
+empty is simply not shown; set `showPlaceholders` to `true` while you work to see "Add your ..." boxes in the footer
+instead.
 
 ## Keeping it fast
 
@@ -59,3 +60,33 @@ The numbers bento counts from `projects` (see `data/numbers.ts`). The toolkit ic
 `data/toolkit.ts`; logos come from the `simple-icons` package.
 
 Made-up examples go in `samples`, not `projects`. They are labelled "Sample design" on the page and are not counted.
+
+## Contact form
+
+The form on `/contact` is public: no account, login or session. It posts to `app/api/contact/route.ts`, which
+checks the data on the server (Zod), guards against spam (hidden trap field, per-visitor rate limit, duplicate
+check, same-site check) and sends the enquiry with [Resend](https://resend.com). A visitor sees "sent" only after
+Resend accepted the email; if it is not set up or fails, the form says so and keeps what was typed.
+
+To make it send email:
+
+1. Create an API key at resend.com/api-keys.
+2. Copy `.env.example` to `.env.local` and fill in `RESEND_API_KEY`, `CONTACT_TO_EMAIL` and `CONTACT_FROM_EMAIL`
+   (never commit `.env.local`). On Vercel, add the same three names under Project Settings, Environment Variables,
+   then redeploy.
+3. Sender: until a domain is verified in Resend, leave `CONTACT_FROM_EMAIL` empty. Resend's test sender then
+   delivers only to the email address of your own Resend account, so set `CONTACT_TO_EMAIL` to that address while
+   testing. To receive enquiries on another address, verify a domain in Resend and use a sender on it.
+
+The options (services, budget ranges, timelines), the FAQ and the "what happens next" steps are in `data/contact.ts`.
+`pnpm test` runs the backend tests (validation, spam guards, email text, delivery failures) with a fake mailer.
+The in-memory limits are per server instance on a serverless host; add a firewall rate-limit rule there for more.
+
+### Cookie notice
+
+The notice above the form (`components/contact/CookieNotice.tsx`) saves the visitor's choice in their own browser
+(`localStorage`, key `mr-cookie-consent-v1`), never on a server. Its wording and the settings text are in
+`cookieCopy` in `data/contact.ts`. The site loads no analytics or marketing scripts today. If you add one later,
+read `readConsent()` from `lib/consent.ts` first and load the script only when `analytics` or `marketing` is `true`.
+There is no privacy page yet, so the "privacy notice" link opens the cookie settings instead. Add a page and point
+the link at it when you have one.

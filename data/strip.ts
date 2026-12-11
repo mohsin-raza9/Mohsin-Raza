@@ -4,8 +4,8 @@
  */
 import { projects } from "./projects";
 
-/** File formats are not tools, so they are left out of the row. */
-const NOT_TOOLS = new Set(["JSON"]);
+/** File formats and skills are not tools, so they are left out of the row. */
+const NOT_TOOLS = new Set(["JSON", "SEO"]);
 
 export const tools = [...new Set(projects.flatMap((project) => project.tags))].filter((tag) => !NOT_TOOLS.has(tag));
 

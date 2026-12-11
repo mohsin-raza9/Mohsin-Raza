@@ -3,6 +3,7 @@
 import { Reveal } from "@/components/motion/Reveal";
 import { SplitText } from "@/components/motion/SplitText";
 import { Button } from "@/components/ui/Button";
+import { Eyebrow } from "@/components/ui/Eyebrow";
 import { site } from "@/data/site";
 import { useReveal } from "@/lib/use-reveal";
 import styles from "./final-cta.module.css";
@@ -10,8 +11,21 @@ import styles from "./final-cta.module.css";
 /** Ring diameters in rem, inside out. */
 const rings = [27, 43, 60, 78];
 
-/** The last word of the home page: one dark panel, one button. */
-export function FinalCta() {
+interface FinalCtaProps {
+  /** The pill above the heading. */
+  tag?: string;
+  heading?: string;
+  description?: string;
+  button?: { label: string; href: string; onClick?: React.MouseEventHandler<HTMLAnchorElement> };
+}
+
+/** The last word of a page: one dark panel, one button. Without props it is the home page's. */
+export function FinalCta({
+  tag = "Open for client work",
+  heading = "Let’s build something that brings you leads.",
+  description = "Have an idea or a project in mind? Let’s turn it into something meaningful.",
+  button = { label: "Start a Project", href: site.bookingUrl || "/contact" },
+}: FinalCtaProps = {}) {
   const ringsRef = useReveal<HTMLDivElement>(0);
 
   /* the soft spotlight follows a mouse; touch screens simply do not get it */
@@ -42,17 +56,20 @@ export function FinalCta() {
             <span className={styles.orbitSlow} style={{ width: `${rings[1]}rem`, height: `${rings[1]}rem` }} />
           </div>
 
+          <Reveal index={0}>
+            <Eyebrow className={styles.tag}>{tag}</Eyebrow>
+          </Reveal>
           <SplitText
-            text="Let’s build something great."
-            className="mx-auto max-w-[8.6em] text-[clamp(3rem,min(8.6vw,15vh),7rem)] leading-[0.96] font-semibold tracking-[-0.05em]"
+            text={heading}
+            className="mx-auto mt-6 max-w-[10.5em] text-[clamp(2.5rem,min(7vw,13vh),5.75rem)] leading-[0.98] font-semibold tracking-[-0.05em]"
           />
           <Reveal index={1} className="flex flex-col items-center">
             <p className="mt-7 max-w-[31rem] text-lead text-white/70">
-              Have an idea or a project in mind? Let’s turn it into something meaningful.
+              {description}
             </p>
             <span className={styles.action}>
-              <Button href={site.bookingUrl || "/contact"} variant="light" arrow className={styles.button}>
-                Start a Project
+              <Button href={button.href} onClick={button.onClick} variant="light" arrow className={styles.button}>
+                {button.label}
               </Button>
             </span>
           </Reveal>

@@ -22,6 +22,13 @@
   text-align: center;
 }
 
+/* the "Open for client work" pill, on the dark panel */
+.tag {
+  border-color: rgb(255 255 255 / 0.16);
+  background: rgb(255 255 255 / 0.07);
+  color: var(--color-white);
+}
+
 .light {
   position: absolute;
   inset: -18%;

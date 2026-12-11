@@ -44,7 +44,7 @@ export function Header() {
   return (
     <header className="sticky top-[env(safe-area-inset-top,0px)] z-50 border-b border-line bg-white/82 backdrop-blur-lg backdrop-saturate-[1.4]">
       <div className="wrap grid h-header grid-cols-[1fr_auto] items-center gap-5 nav:grid-cols-[1fr_auto_1fr]">
-        <Link href="/" aria-label={`${site.name}, home`} className="group flex justify-self-start" onClick={() => choose("/")}>
+        <Link href="/" aria-label={`${site.name} ${site.tagline}, home`} className="group flex justify-self-start" onClick={() => choose("/")}>
           <Logo />
         </Link>
 

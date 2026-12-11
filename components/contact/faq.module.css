@@ -1,0 +1,76 @@
+/* Accordion: the answer's height animates with grid rows, so it needs no measuring. */
+
+.item {
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+  background: var(--color-white);
+  transition:
+    border-color 0.35s,
+    box-shadow 0.45s var(--ease-brand);
+}
+
+.item[data-open] {
+  border-color: var(--color-line-2);
+  box-shadow: 0 22px 44px -28px rgb(0 0 0 / 0.28);
+}
+
+.toggle {
+  display: grid;
+  width: 2.25rem;
+  height: 2.25rem;
+  flex: none;
+  place-items: center;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-button-sm);
+  background: var(--color-panel);
+  transition:
+    background-color 0.3s,
+    color 0.3s,
+    border-color 0.3s;
+}
+
+.toggle svg {
+  transition: rotate 0.4s var(--ease-brand);
+}
+
+.item[data-open] .toggle {
+  border-color: var(--color-ink);
+  background: var(--color-ink);
+  color: var(--color-white);
+}
+
+.item[data-open] .toggle svg {
+  rotate: 45deg;
+}
+
+.panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition:
+    grid-template-rows 0.45s var(--ease-expo),
+    visibility 0s 0.45s;
+}
+
+.panel[data-open] {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition:
+    grid-template-rows 0.45s var(--ease-expo),
+    visibility 0s;
+}
+
+.inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .item,
+  .toggle,
+  .toggle svg,
+  .panel,
+  .panel[data-open] {
+    transition: none;
+  }
+}

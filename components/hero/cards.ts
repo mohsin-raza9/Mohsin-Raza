@@ -3,7 +3,7 @@ import type { ArtName } from "@/components/art";
 export interface HeroCard {
   art: ArtName;
   title: string;
-  /** Shown on hover. Samples say so. */
+  /** Shown on hover. */
   kind: string;
 }
 
@@ -12,9 +12,9 @@ export const heroCards: HeroCard[] = [
   { art: "toolkit", title: "Desktop Tools", kind: "Python programs" },
   { art: "game", title: "GameVerse", kind: "Web app, in progress" },
   { art: "spam", title: "Spam Detection", kind: "Machine learning app" },
-  { art: "cafe", title: "Kettle & Co", kind: "Sample café site" },
+  { art: "fitness", title: "Fitness Calculator", kind: "Live site, SEO work" },
   { art: "house", title: "House Price Predictor", kind: "Machine learning app" },
   { art: "subtitles", title: "MugiSub", kind: "Web app, team project" },
-  { art: "store", title: "Petal", kind: "Sample online store" },
+  { art: "tax", title: "Tax Calculator", kind: "Web app, team project" },
   { art: "telemetry", title: "Telemetry Unifier", kind: "Data automation" },
 ];

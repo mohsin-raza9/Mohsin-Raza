@@ -20,7 +20,7 @@ export function Footer() {
       <div className="wrap">
         <div className={styles.top}>
           <Reveal className={styles.intro}>
-            <Link href="/" aria-label={`${site.name}, home`} className="group inline-flex rounded-button-sm">
+            <Link href="/" aria-label={`${site.name} ${site.tagline}, home`} className="group inline-flex rounded-button-sm">
               <Logo background="dark" />
             </Link>
             <h2 className="mt-8 text-[clamp(1.875rem,2.8vw,2.5rem)]">
@@ -70,14 +70,19 @@ export function Footer() {
                   <Placeholder>Add your email</Placeholder>
                 )}
               </li>
-              {(site.phone || site.showPlaceholders) && (
+              {(site.whatsapp || site.showPlaceholders) && (
                 <li>
-                  {site.phone ? (
-                    <a href={`tel:${site.phone.replace(/[^+\d]/g, "")}`} className={styles.link}>
-                      {site.phone}
+                  {site.whatsapp ? (
+                    <a
+                      href={`https://wa.me/${site.whatsapp.replace(/\D/g, "")}`}
+                      target="_blank"
+                      rel="noreferrer"
+                      className={styles.link}
+                    >
+                      WhatsApp {site.whatsapp}
                     </a>
                   ) : (
-                    <Placeholder>Add your phone number</Placeholder>
+                    <Placeholder>Add your WhatsApp number</Placeholder>
                   )}
                 </li>
               )}

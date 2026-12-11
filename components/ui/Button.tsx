@@ -25,11 +25,16 @@ interface ButtonProps {
   size?: keyof typeof sizes;
   arrow?: boolean;
   className?: string;
-  onClick?: () => void;
+  onClick?: React.MouseEventHandler<HTMLAnchorElement>;
 }
 
-export function Button({ href, children, variant = "primary", size = "md", arrow, className, onClick }: ButtonProps) {
-  const classes = cn(
+/** The look of a button, for real `<button>` elements such as a form's submit. */
+export function buttonClasses({
+  variant = "primary",
+  size = "md",
+  className,
+}: { variant?: keyof typeof variants; size?: keyof typeof sizes; className?: string } = {}) {
+  return cn(
     "group inline-flex items-center justify-center gap-2.5 border font-semibold whitespace-nowrap tracking-[-0.01em]",
     "transition-[translate,scale,background-color,color,border-color] duration-300 ease-brand",
     "hover:-translate-y-0.5 active:scale-[0.98] motion-reduce:transition-colors motion-reduce:hover:translate-y-0",
@@ -37,6 +42,10 @@ export function Button({ href, children, variant = "primary", size = "md", arrow
     sizes[size],
     className,
   );
+}
+
+export function Button({ href, children, variant = "primary", size = "md", arrow, className, onClick }: ButtonProps) {
+  const classes = buttonClasses({ variant, size, className });
   const content = (
     <>
       {children}
