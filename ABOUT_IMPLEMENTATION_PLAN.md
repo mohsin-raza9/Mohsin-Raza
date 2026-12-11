@@ -1,0 +1,133 @@
+# About page: implementation plan
+
+Phase 1 of the About page. Nothing here changes the site; it records what exists, what will be reused, and exactly which files the About work may touch.
+
+Reference studied in a real browser on 12 Dec 2026: `https://laiba-babar.vercel.app/about` (desktop at 1366 px, phone at 390 px by loading the page in a 390 px frame). The site is Mohsin's own: [https://mohsin-raza-developer.vercel.app/](https://mohsin-raza-developer.vercel.app/).
+
+## 1. Existing architecture
+
+| Topic | What is there |
+|---|---|
+| Framework | Next.js 16.5 App Router, React 19, TypeScript, pnpm. No new package is needed. |
+| Routing | `app/page.tsx` (home), `app/work/page.tsx`, `app/contact/page.tsx`, `app/about/page.tsx`, `app/style-guide/page.tsx`, `app/api/contact/route.ts`, `app/not-found.tsx`. |
+| `/about` today | A holding page: `PageStub` with the title "About", `robots: { index: false }`. It is the only thing in `app/about/page.tsx`. |
+| Navbar | `components/layout/Header.tsx`, included once in `app/layout.tsx` (`<Header />`, then `<main id="main">{children}</main>`, then `<Footer />`). A page returns only its own sections and never renders the navbar or footer. The nav already has an About link and marks it current on `/about` (`useActiveNav.ts`). |
+| Footer | `components/layout/Footer.tsx` with `BigName.tsx`, included once in `app/layout.tsx`. |
+| Logo | `components/brand/Logo.tsx`, `LogoMark.tsx` (the MR monogram) and `paths.ts`. |
+| Styling | Tailwind CSS v4. All tokens live in `@theme` at the top of `app/globals.css` (colours, radii, shadows, type scale, breakpoints, easings). Component-specific CSS sits in `*.module.css` beside the component. |
+| Font | Geist, self-hosted (`app/fonts/geist-latin.woff2`), weights 400 to 800. |
+| Data | Copy and facts live in `data/*.ts` (`site.ts`, `projects.ts`, `contact.ts` ...). |
+
+**Tokens that matter for About**
+
+- Ink `#0b0b0b`, mute `#6e6d6a`, faint `#878682` (the grey half of headings), line `#e6e5e2`, panel `#f5f5f3`.
+- Accents: blue `#2f6bff`, green `#16a34a`, orange `#ff5a1f`, pink `#ff4f9a`, purple `#6b4cff`, yellow `#ffc93c`.
+- Hero wash: lavender, sky, cream and blush (`--color-lavender` ... `--color-blush`).
+- Radii: tag `0.875rem`, card `1.375rem`, panel `1.75rem`, button `0.75rem`.
+- Type: `text-hero` is `clamp(2.625rem, 6vw, 5.25rem)` with line height 0.98 and letter spacing -0.055em; `text-lead` for the paragraph under it.
+- Breakpoints (min-width): `phone` 561, `tablet` 761, `nav` 941, `desk` 1001 px.
+- Container: the `wrap` utility, 1240 px wide at most.
+
+**Existing animation system**
+
+- framer-motion through `LazyMotion` (`MotionProvider`), used with `m.` components, `useMotionValue`, `useSpring`, `useTransform`. No second animation library.
+- Entrances are plain CSS driven by `data-reveal` attributes in `globals.css`. `useReveal` (an IntersectionObserver) adds `data-in` once an element is on screen. Reduced motion is handled in the same file.
+- `PauseOffscreen` pauses looping animations in sections that are off screen.
+- Page transitions: the site has none beyond these entrances, so none will be added.
+
+**Existing assets**
+
+- No photographs or screenshots. Every project picture is an illustration drawn in code in `components/art/` (`Artwork`, `artwork` map: spam, house, game, subtitles, toolkit, telemetry, store, cafe, fitness, tax, members). Hero cards, project cards and case studies share this one set.
+- Technology icons live in `components/home/chips.tsx` (used by the toolkit section).
+
+## 2. Components to reuse (not copied, not edited)
+
+| Need | Reuse |
+|---|---|
+| Hero wash and the two column lines | `components/hero/HeroBackground.tsx` |
+| Small pill above the heading | `components/ui/Eyebrow.tsx` |
+| Two-tone heading with word-by-word blur reveal | `components/motion/SplitText.tsx` |
+| Content that rises on load | `components/motion/Rise.tsx` |
+| Primary and secondary buttons | `components/ui/Button.tsx` (`arrow`, `variant="line"`) |
+| Floating coloured labels, bobbing and following the mouse | `components/ui/FloatTag.tsx` and `components/hero/FloatingTags.tsx` (accepts its own `items`, as the Contact hero does) |
+| Project pictures on the tilted cards | `components/art` (`Artwork`, `artwork`) |
+| Logo on the profile card | `components/brand/LogoMark.tsx` |
+| Page container | the `wrap` utility |
+| Site facts (name, location, availability, start year) | `data/site.ts` |
+
+## 3. Existing animations to reuse
+
+| Effect | Where it already exists | Used for |
+|---|---|---|
+| Words sharpen in one after another | `SplitText` | Hero heading |
+| Rise on load, staggered by delay | `Rise` / `data-reveal="load"` | Label, paragraph, buttons |
+| Cards swing out from the middle on a spring | `CardFan.tsx` (`animate` spring, entry angles) | The two tilted project cards |
+| Label pops in, then bobs slowly | `FloatTag` (`pop` and `bob` keyframes) | Four floating labels |
+| Labels follow the mouse at different depths | `FloatingTags` with `useSpring` mouse values (as `Hero.tsx`, `ContactHero.tsx`) | Labels and a light tilt of the card group |
+| Illustration layers shift on hover | `[data-art-hover]` in `art.module.css` | Project cards |
+| Lift on hover, button arrow nudge | `Button` | Both buttons |
+| Reduced motion | `globals.css` and each component | Everything above |
+
+Nothing new is introduced: no new easing, library or motion style.
+
+## 4. Files that need modification
+
+Only one existing file changes in the hero phase:
+
+- `app/about/page.tsx`: replace the `PageStub` with the new hero. The metadata keeps `robots: { index: false }` and `app/sitemap.ts` is not touched, because the page is not finished until all its sections exist. Search indexing is switched on in the final About phase.
+
+Not touched: `Header`, `Footer`, `BigName`, `Logo`, `app/globals.css`, `app/layout.tsx`, `data/site.ts`, every shared component in section 2, and every other route.
+
+## 5. New files
+
+| File | Purpose |
+|---|---|
+| `data/about.ts` | All About copy and facts (label, heading, paragraph, buttons, floating labels, profile card details). Editing it changes the page. |
+| `components/about/AboutHero.tsx` | The hero section: wash, label, heading, paragraph, buttons, labels and the card group. |
+| `components/about/ProfileCard.tsx` | The dark centre card (logo, availability, name, role, details). |
+| `components/about/about-hero.module.css` | Geometry of the overlapping card group only (sizes, tilt, offsets, phone sizes). |
+
+Later phases add `components/about/*` sections and extend `data/about.ts`. They will not touch shared files either.
+
+## 6. About page section structure
+
+What the reference has, top to bottom, and the plan for Mohsin. Only section 1 is built now.
+
+| # | Reference section | Mohsin's version | Phase |
+|---|---|---|---|
+| 1 | Hero: pill, 3-line two-tone heading, paragraph, two buttons, overlapping card group (dark profile card between two tilted illustration cards) with three floating tags | Same structure with the supplied copy, four labels and Mohsin's own project illustrations | **2 (now)** |
+| 2 | Four-column count row under the hero | Counts taken from `data/projects.ts` only | later |
+| 3 | Problem statement: big heading left, three points right | Why a good website matters, in Mohsin's words | later |
+| 4 | 30/60-day plan | How a project runs | later |
+| 5 | Results | Real project outcomes only | later |
+| 6 | Sites built | Selected projects from `data/projects.ts` | later |
+| 7 | Why work with me | Reasons, no invented clients | later |
+| 8 | Tools | Toolkit from `data/toolkit.ts` | later |
+| 9 | Education | Software Engineering student, details to be supplied | later |
+| 10 | Dark closing call to action | Reuse the existing closing panel | later |
+
+### Hero measurements taken from the reference
+
+| Part | Desktop 1366 px | Phone 390 px |
+|---|---|---|
+| Pill | 109 x 34, 12.5 px text, green dot | same |
+| Heading | 82 px, line height 80 px, tracking -4.5 px, weight 600, last word in grey, 878 px wide, 3 lines | 42 px, 3 lines |
+| Paragraph | 18.5 px, 513 px wide, mute grey, 4 lines | 16 px, 5 lines |
+| Buttons | 48 px tall, side by side, 366 px together | stacked and centred |
+| Card group | 760 x 420 stage, centred. Centre card 290 x 370, radius 24, ink fill with a warm glow at the top right, shadow `0 40px 70px -30px` at 45% black. Side cards 262 x 310 picture in a 9 px white mat (radius 24 and 17), tilted about 11 degrees either way, behind the centre card | stage 335 x 360, centre card 240 x 344, side cards about 185 x 225, only their outer edges show |
+| Profile card | Logo tile, "Available" pill, name, role, hairline, 2 x 2 grid (Based in, Degree, Since, Clients) | same, one size down |
+| Floating tags | Three, around the card group, bobbing about 10 px | hidden |
+| Glows | Soft blue lower left, soft peach upper right, thin vertical lines at the container edges | same, smaller |
+
+## 7. Potential conflicts to avoid
+
+1. **Shared files.** Anything shared (`SplitText`, `FloatingTags`, `Eyebrow`, `Button`, `HeroBackground`, `art`) is only imported. If a shared component lacks something, About wraps it instead of editing it.
+2. **CSS specificity.** Unlayered CSS-module rules beat Tailwind's layered utilities, so the card group's geometry lives in one module and Tailwind classes are not used to override it.
+3. **Tailwind v4 `-translate-*`** use the CSS `translate` property, not `transform`. The tilted cards use `rotate` / `transform` set by framer-motion, so the two never fight over the same property.
+4. **Headings.** One `h1` on the page. The profile card is not a heading.
+5. **Honest content.** The reference's "Degree", "Clients" and country list are not copied. The profile card shows only facts that are in `data/site.ts` or in the brief: Lahore, working since 2025, studying Software Engineering, full-stack and AI.
+6. **Floating labels on phones.** The reference hides them. Here they sit in a row under the buttons, as on the Contact page, so they are not lost.
+7. **Label case.** The brief writes the small label in capitals; every pill on the site is sentence case, so it is "Full-stack & AI developer". Changing it is one line in `data/about.ts`.
+8. **Search indexing.** The page stays `noindex` until the full About page exists.
+9. **Layout shift and speed.** The group has fixed dimensions before it animates (no layout shift) and uses no images, only the in-code art, so no extra network requests.
+10. **Header.** The sticky header is 4.5 rem tall; the hero's top padding already accounts for it (same as the home and Contact heroes).
