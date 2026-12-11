@@ -166,7 +166,6 @@ export function ContactForm() {
   return (
     <Reveal>
       <div id="contact-form" className={styles.card}>
-        <CookieNotice />
         {status === "sent" ? (
           <div ref={done} tabIndex={-1} role="status" className={styles.done}>
             <span aria-hidden className={styles.tick}>
@@ -382,6 +381,7 @@ export function ContactForm() {
             </p>
           </>
         )}
+        <CookieNotice />
       </div>
     </Reveal>
   );

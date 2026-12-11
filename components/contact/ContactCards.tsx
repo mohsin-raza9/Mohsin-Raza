@@ -48,8 +48,8 @@ function CopyButton({ text, what }: { text: string; what: string }) {
         onClick={copy}
         className={cn(
           "inline-flex h-11 min-w-[4.75rem] flex-none items-center justify-center rounded-button-sm border border-line-2 bg-white px-3.5 text-sm font-semibold max-phone:w-11 max-phone:min-w-0 max-phone:px-0",
-          "transition-[border-color,color] duration-300 hover:border-ink",
-          state === "copied" && "border-green text-green hover:border-green",
+          "transition-[background-color,border-color,color] duration-300 ease-brand",
+          state === "copied" ? "border-green text-green" : "hover:border-ink hover:bg-ink hover:text-white focus-visible:border-ink focus-visible:bg-ink focus-visible:text-white",
         )}
       >
         <Icon aria-hidden className="size-4 phone:hidden" />
@@ -111,7 +111,7 @@ export function ContactCards() {
             </span>
             <div className="min-w-0 flex-1">
               <p className={label}>Email</p>
-              <a href={`mailto:${site.email}`} className={cn(value, "[overflow-wrap:anywhere] underline-offset-4 hover:underline")}>
+              <a href={`mailto:${site.email}`} className={cn(value, "[overflow-wrap:anywhere]")}>
                 {mailName}@<wbr />
                 {mailDomain}
               </a>
@@ -135,7 +135,7 @@ export function ContactCards() {
                   target="_blank"
                   rel="noreferrer"
                   aria-label={`Chat on WhatsApp: ${site.whatsapp}`}
-                  className={cn(value, "underline-offset-4 hover:underline")}
+                  className={value}
                 >
                   {site.whatsapp}
                 </a>

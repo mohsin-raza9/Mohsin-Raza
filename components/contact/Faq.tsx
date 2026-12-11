@@ -8,10 +8,10 @@ import { Eyebrow } from "@/components/ui/Eyebrow";
 import { faqs } from "@/data/contact";
 import styles from "./faq.module.css";
 
-/** Questions people ask before getting in touch. One answer is open at a time. */
+/** Questions people ask before getting in touch. All answers start closed; one opens at a time. */
 export function Faq() {
   const uid = useId();
-  const [open, setOpen] = useState<number | null>(0);
+  const [open, setOpen] = useState<number | null>(null);
 
   return (
     <section aria-label="Frequently asked questions" className="py-section">
