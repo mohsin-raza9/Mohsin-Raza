@@ -323,5 +323,10 @@ The artwork carries much of the look, so Mohsin's set needs the same energy: fla
 | Hero background | White with a blue and an orange glow | Lavender, pale blue, cream and pink wash | Phase 2 brief |
 | Headline entrance | Words blur in | Lines rise from a mask | Phase 2 brief |
 | Floating tags | Client handles | Service names | Phase 2 brief |
-| Hero footer row | Quote and four numbers | Not built | Not in the Phase 2 brief, and no quote or numbers are confirmed yet |
+| Hero footer row | Quote and four numbers | One line of text and three numbers counted from `data/projects.ts` | Phase 3 brief: verified numbers only |
 | Fan artwork | Illustrations | Website and app screens drawn in code: five real projects, three concept sites | Phase 2 brief |
+| Logo strip | Client names | Tool names taken from the projects | No client list exists |
+| Statement and cards background | White page, grey cards | Off-white band, white cards with a hairline | Phase 3 brief |
+| Service cards | Image, title, text, tags (405 px) | The same, plus a footer line and arrow link (431 px) | Phase 3 brief asks for a footer |
+| Statement chips and card artwork | Illustrations | Original flat art drawn in code | Own artwork |
+| Hero fan height | 440 px | 472 px | Leaves the same gap above the footer row as the reference |

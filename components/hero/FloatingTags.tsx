@@ -1,8 +1,8 @@
 "use client";
 
 import { motion, useTransform, type MotionValue } from "framer-motion";
+import { FloatTag } from "@/components/ui/FloatTag";
 import { cn } from "@/lib/cn";
-import styles from "./hero.module.css";
 
 interface Tag {
   label: string;
@@ -29,12 +29,9 @@ function FloatingTag({ tag, x, y }: { tag: Tag; x: MotionValue<number>; y: Motio
 
   return (
     <motion.li className={cn("absolute z-30", tag.place)} style={{ x: shiftX, y: shiftY }}>
-      <span
-        className={styles.tag}
-        style={{ "--tag": tag.color, "--ink-on-tag": tag.text, "--delay": `${tag.delay}s`, "--tail": tag.tail } as React.CSSProperties}
-      >
+      <FloatTag color={tag.color} text={tag.text} delay={tag.delay} tail={tag.tail}>
         {tag.label}
-      </span>
+      </FloatTag>
     </motion.li>
   );
 }
