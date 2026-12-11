@@ -320,3 +320,8 @@ The artwork carries much of the look, so Mohsin's set needs the same energy: fla
 | Mobile menu | Pushes the page down | Drops over the page | Anchor links such as Services stay accurate |
 | Current page in mobile menu | Light grey text | Darker grey with a blue dot | Light grey text is hard to read |
 | Heading letter spacing | −.045em, hero −.055em | −.04em, hero −.045em | Geist is wider than Inter Tight and the tighter values made letters touch |
+| Hero background | White with a blue and an orange glow | Lavender, pale blue, cream and pink wash | Phase 2 brief |
+| Headline entrance | Words blur in | Lines rise from a mask | Phase 2 brief |
+| Floating tags | Client handles | Service names | Phase 2 brief |
+| Hero footer row | Quote and four numbers | Not built | Not in the Phase 2 brief, and no quote or numbers are confirmed yet |
+| Fan artwork | Illustrations | Website and app screens drawn in code: five real projects, three concept sites | Phase 2 brief |

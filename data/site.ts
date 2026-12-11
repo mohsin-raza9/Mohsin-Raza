@@ -13,6 +13,8 @@ export interface SiteConfig {
   lastName: string;
   role: string;
   description: string;
+  /** Shown in the small pill above the hero headline. */
+  availability: string;
   location: string;
   email: string;
   /** Calendly, Cal.com or similar. Leave empty to use email instead. */
@@ -28,6 +30,7 @@ export const site: SiteConfig = {
   role: "Developer",
   description:
     "I'm Mohsin, a developer focused on creating modern websites, web applications and digital solutions.",
+  availability: "Available for new projects",
   location: "Pakistan",
   email: "mohsin-raza91470@gmail.com",
   bookingUrl: "",
