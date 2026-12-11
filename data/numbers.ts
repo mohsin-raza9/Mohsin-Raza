@@ -10,6 +10,7 @@ const SHORT: Record<Category, string> = {
   "Web Applications": "Web",
   "AI & Automation": "AI",
   "Desktop Apps": "Desktop",
+  SEO: "SEO",
 };
 
 const using = (tag: string) => projects.filter((project) => project.tags.includes(tag));

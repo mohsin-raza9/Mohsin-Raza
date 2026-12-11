@@ -17,8 +17,8 @@ export interface SiteConfig {
   availability: string;
   location: string;
   email: string;
-  /** For example "+92 3xx xxxxxxx". */
-  phone: string;
+  /** WhatsApp number, for example "+92 3xx xxxxxxx". Shown in the footer and opens a chat. */
+  whatsapp: string;
   /** Show "Add your ..." for missing details. Set to false before you share the site. */
   showPlaceholders: boolean;
   /** Calendly, Cal.com or similar. Leave empty to use email instead. */
@@ -30,20 +30,19 @@ export interface SiteConfig {
 
 export const site: SiteConfig = {
   name: "Mohsin Raza",
-  tagline: "Full-stack developer & AI developer",
+  tagline: "Full-stack, AI & SEO developer",
   description:
-    "I'm Mohsin, a developer focused on creating modern websites, web applications and digital solutions.",
+    "I'm Mohsin, a full-stack, AI and SEO developer in Lahore building modern websites and web apps.",
   availability: "Available for new projects",
-  location: "Pakistan",
-  email: "mohsin-raza91470@gmail.com",
-  phone: "",
-  showPlaceholders: true,
+  location: "Lahore, Punjab, Pakistan",
+  email: "mohsinrazadeveloper7901@gmail.com",
+  whatsapp: "+92 349 4052473",
+  showPlaceholders: false,
   bookingUrl: "",
   careerStart: "2025-07",
   socials: [
     { label: "GitHub", href: "https://github.com/mohsin-raza9" },
-    { label: "LinkedIn", href: "" },
-    { label: "Instagram", href: "" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/mohsin-raza-82583939a/" },
   ],
 };
 

@@ -40,8 +40,9 @@ public/type-fill.webp the picture shown inside the oversized words
 public/wordmark-fill.webp the project artwork moving inside the name in the footer
 ```
 
-Name, email, phone, social links and nav items live in `data/site.ts`. Details that are still empty show as
-"Add your ..." boxes in the footer; fill them in, or set `showPlaceholders` to `false` before you share the site.
+Name, email, WhatsApp number, location, social links and nav items live in `data/site.ts`. A detail you leave
+empty is simply not shown; set `showPlaceholders` to `true` while you work to see "Add your ..." boxes in the footer
+instead.
 
 ## Keeping it fast
 

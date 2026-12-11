@@ -18,6 +18,8 @@ const person = {
   jobTitle: site.tagline,
   description: site.description,
   url: siteUrl,
+  address: { "@type": "PostalAddress", addressLocality: "Lahore", addressRegion: "Punjab", addressCountry: "PK" },
+  knowsAbout: ["Full-stack web development", "AI development", "SEO"],
   sameAs: site.socials.filter((social) => social.href).map((social) => social.href),
 };
 

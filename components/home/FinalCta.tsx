@@ -3,6 +3,7 @@
 import { Reveal } from "@/components/motion/Reveal";
 import { SplitText } from "@/components/motion/SplitText";
 import { Button } from "@/components/ui/Button";
+import { Eyebrow } from "@/components/ui/Eyebrow";
 import { site } from "@/data/site";
 import { useReveal } from "@/lib/use-reveal";
 import styles from "./final-cta.module.css";
@@ -42,9 +43,12 @@ export function FinalCta() {
             <span className={styles.orbitSlow} style={{ width: `${rings[1]}rem`, height: `${rings[1]}rem` }} />
           </div>
 
+          <Reveal index={0}>
+            <Eyebrow className={styles.tag}>Open for client work</Eyebrow>
+          </Reveal>
           <SplitText
-            text="Let’s build something great."
-            className="mx-auto max-w-[8.6em] text-[clamp(3rem,min(8.6vw,15vh),7rem)] leading-[0.96] font-semibold tracking-[-0.05em]"
+            text="Let’s build something that brings you leads."
+            className="mx-auto mt-6 max-w-[10.5em] text-[clamp(2.5rem,min(7vw,13vh),5.75rem)] leading-[0.98] font-semibold tracking-[-0.05em]"
           />
           <Reveal index={1} className="flex flex-col items-center">
             <p className="mt-7 max-w-[31rem] text-lead text-white/70">

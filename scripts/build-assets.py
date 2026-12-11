@@ -128,7 +128,7 @@ MONOGRAM = (
     "A2.6 2.6 0 0 0 31 18.4H25.8Z"
 )
 LEG = "M28.2 28H33.6L38.2 34H32.8Z"
-TAGLINE = "Full-stack developer & AI developer"
+TAGLINE = "Full-stack, AI & SEO developer"
 
 
 def logo_files() -> None:
@@ -150,7 +150,7 @@ def logo_files() -> None:
     ):
         Path("public/brand", file).write_text(
             f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} 48" width="{width * 2}" height="96" '
-            f'role="img" aria-label="Mohsin Raza, full-stack developer and AI developer">'
+            f'role="img" aria-label="Mohsin Raza, full-stack, AI and SEO developer">'
             f'<path d="{TILE}" fill="{tile}"/><g><path d="{MONOGRAM}" fill="{mono}"/><path d="{LEG}" fill="#2f6bff"/></g>'
             f'<path d="{name_d}" fill="{ink}"/><path d="{sub_d}" fill="{mute}"/></svg>\n'
         )
