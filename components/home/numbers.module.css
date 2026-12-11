@@ -1,0 +1,259 @@
+/*
+ * The numbers bento. Four columns on a wide screen, two on a tablet, one on a
+ * phone, so tiles never overlap once they have settled.
+ */
+
+.bento {
+  display: grid;
+  gap: 0.875rem;
+  grid-template-areas: "a" "b" "c" "d" "e" "f" "g";
+}
+
+.a {
+  grid-area: a;
+}
+.b {
+  grid-area: b;
+}
+.c {
+  grid-area: c;
+}
+.d {
+  grid-area: d;
+}
+.e {
+  grid-area: e;
+}
+.f {
+  grid-area: f;
+}
+.g {
+  grid-area: g;
+}
+
+@media (min-width: 35.0625rem) {
+  .tile {
+    min-height: 12.5rem;
+  }
+
+  .bento {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas: "a a" "b c" "d d" "e f" "g g";
+  }
+}
+
+@media (min-width: 56.3125rem) {
+  .bento {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-areas: "a a b c" "a a d d" "e f g g";
+    grid-auto-rows: minmax(12.5rem, auto);
+  }
+}
+
+.tile {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  height: 100%;
+  min-height: 11rem;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid transparent;
+  border-radius: var(--radius-card);
+  padding: 1.5rem;
+  transition:
+    translate 0.5s var(--ease-brand),
+    box-shadow 0.5s var(--ease-brand);
+}
+
+.a .tile {
+  min-height: 25rem;
+  background: var(--color-ink);
+  color: var(--color-white);
+  padding: 1.75rem;
+}
+
+.b .tile,
+.g .tile {
+  border-color: var(--color-line);
+  background: var(--color-white);
+}
+
+.c .tile {
+  background: var(--color-panel);
+}
+
+.d .tile {
+  background: var(--color-yellow);
+  padding: 1.125rem;
+}
+
+.e .tile {
+  background: var(--color-purple);
+  color: var(--color-white);
+}
+
+.f .tile {
+  background: var(--color-blue);
+  color: var(--color-white);
+}
+
+.label {
+  position: relative;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  opacity: 0.72;
+}
+
+.huge {
+  font-size: clamp(6rem, 11vw, 8.75rem);
+  font-weight: 600;
+  line-height: 0.92;
+  letter-spacing: -0.065em;
+}
+
+.big {
+  margin-top: auto;
+  padding-top: 0.75rem;
+  font-size: clamp(3.25rem, 5.4vw, 4.75rem);
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.055em;
+}
+
+/* two lines high in every small tile, so the numbers line up across a row */
+.foot {
+  min-height: 2.55rem;
+  margin-top: 0.75rem;
+}
+
+.caption {
+  font-size: 0.875rem;
+  line-height: 1.45;
+  opacity: 0.78;
+}
+
+.a .caption {
+  margin-top: 0.75rem;
+}
+
+/* Floating project illustrations */
+.mockup {
+  position: absolute;
+  z-index: -1;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 0.3125rem solid var(--color-white);
+  border-radius: 1.125rem;
+  background: var(--color-white);
+  box-shadow: 0 30px 40px -24px #00000099;
+  animation: drift 7s ease-in-out infinite;
+  transition: scale 0.7s var(--ease-brand);
+}
+
+.mockup > * {
+  border-radius: 0.8125rem;
+}
+
+.heroShot {
+  top: -6%;
+  right: -7%;
+  width: 55%;
+  rotate: 9deg;
+}
+
+.heroShotSmall {
+  top: 25%;
+  right: 29%;
+  width: 34%;
+  rotate: -8deg;
+  animation-delay: -3s;
+}
+
+.wideShot {
+  top: 9%;
+  right: 5%;
+  width: 40%;
+  rotate: 7deg;
+  animation-delay: -1.5s;
+}
+
+.wideShotSmall {
+  top: 8%;
+  right: 38%;
+  width: 34%;
+  rotate: -8deg;
+  animation-delay: -4.5s;
+}
+
+@media (max-width: 56.25rem) {
+  .d .tile {
+    min-height: 14rem;
+  }
+}
+
+@media (max-width: 35rem) {
+  .foot {
+    min-height: 0;
+  }
+
+  .wideShot {
+    right: 4%;
+    width: 52%;
+  }
+
+  .wideShotSmall {
+    right: 40%;
+    width: 46%;
+  }
+}
+
+/* on a wide screen the fly-in is the entrance, so tiles are never held hidden */
+@media (min-width: 56.3125rem) and (prefers-reduced-motion: no-preference) {
+  .bento [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* narrow four-column grid: tighter small tiles */
+@media (min-width: 56.3125rem) and (max-width: 71.1875rem) {
+  .b .tile,
+  .c .tile,
+  .e .tile,
+  .f .tile {
+    padding-inline: 1.25rem;
+  }
+}
+
+@keyframes drift {
+  50% {
+    translate: 0 -9px;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tile:hover {
+    translate: 0 -6px;
+    box-shadow: var(--shadow-lift);
+  }
+
+  .tile:hover .mockup {
+    scale: 1.06;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mockup {
+    animation: none;
+    transition: none;
+  }
+
+  .tile {
+    transition: none;
+  }
+
+  .tile:hover {
+    translate: 0 0;
+  }
+}

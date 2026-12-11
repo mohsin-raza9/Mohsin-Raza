@@ -1,0 +1,152 @@
+/*
+ * Technology toolkit. Small screens: heading, then a centred grid of icons.
+ * 901 px and up: the icons sit around the heading, placed by --x and --y.
+ */
+
+.section {
+  overflow-x: clip;
+  padding-block: var(--spacing-section);
+  background:
+    radial-gradient(52% 58% at 50% 50%, #ffffffb3, transparent 72%),
+    var(--color-sage-deep);
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.field {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.375rem 0.25rem;
+  max-width: 38rem;
+  margin: 3rem auto 0;
+}
+
+.item {
+  width: 5.125rem;
+}
+
+.bob {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.625rem;
+  animation: bob 6s ease-in-out infinite;
+}
+
+.tile {
+  position: relative;
+  display: grid;
+  width: 3.875rem;
+  aspect-ratio: 1;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 28%;
+  background: var(--tile);
+  color: var(--glyph);
+  box-shadow: 0 18px 30px -16px #00000073;
+  transition:
+    translate 0.4s var(--ease-brand),
+    scale 0.4s var(--ease-brand),
+    box-shadow 0.4s var(--ease-brand);
+}
+
+/* the sheen goes on top, so square logos get it too */
+.tile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #ffffff33, #ffffff00 55%);
+}
+
+.glyph,
+.full {
+  fill: currentColor;
+}
+
+.glyph {
+  width: 54%;
+  height: 54%;
+}
+
+/* a touch oversize, so no tile colour shows at the edges */
+.full {
+  width: 104%;
+  height: 104%;
+}
+
+.name {
+  font-size: 0.75rem;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--color-mute);
+}
+
+@media (min-width: 56.3125rem) {
+  .canvas {
+    position: relative;
+    height: 36.75rem;
+  }
+
+  .head {
+    position: absolute;
+    inset: 0;
+    justify-content: center;
+  }
+
+  /* the list covers the canvas but only the icons catch the pointer */
+  .field {
+    position: absolute;
+    inset: 0;
+    display: block;
+    max-width: none;
+    margin: 0;
+    pointer-events: none;
+  }
+
+  .item {
+    position: absolute;
+    top: var(--y);
+    left: var(--x);
+    pointer-events: auto;
+    translate: calc(var(--x) * -1) 0;
+  }
+}
+
+@keyframes bob {
+  50% {
+    translate: 0 -10px;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .item:hover .tile {
+    translate: 0 -6px;
+    scale: 1.16;
+    box-shadow: 0 26px 34px -18px #00000080;
+  }
+
+  .item:hover .name {
+    color: var(--color-ink);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bob {
+    animation: none;
+  }
+
+  .tile {
+    transition: none;
+  }
+
+  .item:hover .tile {
+    translate: 0 0;
+    scale: 1;
+  }
+}

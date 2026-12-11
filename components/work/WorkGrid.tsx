@@ -1,8 +1,9 @@
 "use client";
 
-import { useRef, useSyncExternalStore } from "react";
+import { useRef } from "react";
 import { useReducedMotion, useScroll, useSpring } from "framer-motion";
 import { showcase } from "@/data/showcase";
+import { useMedia } from "@/lib/use-media";
 import { WorkCard, type Start } from "./WorkCard";
 import styles from "./work.module.css";
 
@@ -17,20 +18,11 @@ const starts: Start[] = [
 ];
 
 const WIDE = "(min-width: 56.3125rem)";
-function subscribe(notify: () => void) {
-  const query = window.matchMedia(WIDE);
-  query.addEventListener("change", notify);
-  return () => query.removeEventListener("change", notify);
-}
 
 /** The cards start as a stack and lay themselves out as the section scrolls in. */
 export function WorkGrid() {
   const ref = useRef<HTMLDivElement>(null);
-  const wide = useSyncExternalStore(
-    subscribe,
-    () => window.matchMedia(WIDE).matches,
-    () => false,
-  );
+  const wide = useMedia(WIDE);
   const reduced = useReducedMotion() ?? false;
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.95", "start 0.22"] });
   const assembly = useSpring(scrollYProgress, { stiffness: 120, damping: 30, mass: 0.4 });
