@@ -4,7 +4,7 @@ import { useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { motion, useScroll, useSpring, useTransform, type MotionValue } from "framer-motion";
+import { m, useScroll, useSpring, useTransform, type MotionValue } from "framer-motion";
 import { Artwork } from "@/components/art";
 import { cn } from "@/lib/cn";
 import type { ShowcaseCard } from "@/data/showcase";
@@ -35,7 +35,7 @@ export function WorkCard({ card, order, start, assembly, assemble }: WorkCardPro
 
   /* picture parallax: -1 to 1 while the card crosses the screen */
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const smooth = useSpring(scrollYProgress, { stiffness: 90, damping: 26, mass: 0.5 });
+  const smooth = useSpring(scrollYProgress, { stiffness: 160, damping: 30, mass: 0.35 });
   const drift = useTransform(smooth, [0, 1], [-1, 1]);
 
   /* each card lands a moment after the one before it */
@@ -52,11 +52,11 @@ export function WorkCard({ card, order, start, assembly, assemble }: WorkCardPro
 
   return (
     <div ref={ref} className={styles.slot} style={{ zIndex: start.layer }}>
-      <motion.div className="h-full" style={{ transform, opacity }}>
+      <m.div className="h-full" style={{ transform, opacity }}>
         <article className={styles.card} data-art-hover>
-          <motion.div
+          <m.div
             className={cn(styles.media, "relative isolate overflow-hidden rounded-image")}
-            style={{ "--p": drift } as React.ComponentProps<typeof motion.div>["style"]}
+            style={{ "--p": drift } as React.ComponentProps<typeof m.div>["style"]}
           >
             <div className={styles.picture}>
               {card.image ? (
@@ -73,7 +73,7 @@ export function WorkCard({ card, order, start, assembly, assemble }: WorkCardPro
             <span aria-hidden className={cn(styles.arrow, "absolute top-3 right-3 grid size-10 place-items-center rounded-button-sm bg-white text-ink shadow-tag")}>
               <ArrowRight className="size-4" />
             </span>
-          </motion.div>
+          </m.div>
 
           <div className="flex flex-1 flex-col px-3 pt-4 pb-2.5">
             <p className="flex items-center justify-between gap-3 text-[0.8125rem] text-mute">
@@ -111,7 +111,7 @@ export function WorkCard({ card, order, start, assembly, assemble }: WorkCardPro
             </Link>
           </div>
         </article>
-      </motion.div>
+      </m.div>
     </div>
   );
 }

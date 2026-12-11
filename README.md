@@ -30,17 +30,25 @@ components/
   home/              tool strip, statement, services, numbers bento, toolkit, process, big type and final CTA
   work/              Selected work: project cards and their scroll assembly
   layout/            header, desktop pill nav, mobile menu, footer and the large name
-  motion/            word reveal, fade-up, pop-in, reduced-motion switch
+  motion/            word reveal, fade-up, pop-in (plain CSS), reduced-motion switch, off-screen pause
   ui/                button, eyebrow pill
 data/                your content (site.ts, projects.ts, showcase.ts, toolkit.ts, process.ts)
-lib/                 motion values and small helpers
+lib/                 reveal-on-scroll and other small helpers
+scripts/             build-assets.py: makes the small font and the footer name outlines
 public/brand/        logo files for use outside the site
-public/type-fill.jpg the picture shown inside the oversized words
-public/wordmark-fill.jpg the project artwork shown inside the name in the footer
+public/type-fill.webp the picture shown inside the oversized words
+public/wordmark-fill.webp the project artwork moving inside the name in the footer
 ```
 
 Name, email, phone, social links and nav items live in `data/site.ts`. Details that are still empty show as
 "Add your ..." boxes in the footer; fill them in, or set `showPlaceholders` to `false` before you share the site.
+
+## Keeping it fast
+
+- Entrances are CSS (`data-reveal`, switched on by `lib/use-reveal.ts`), so they run smoothly while scripts load.
+- Framer Motion is only used for scroll-linked movement and is loaded in its small form: write `m.div`, not `motion.div`.
+- Looping animations stop in sections that are off screen.
+- The footer name is an outline file. If the name changes, edit and run `scripts/build-assets.py`.
 
 ## Adding a project
 

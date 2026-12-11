@@ -8,12 +8,10 @@
  * outlined line keeps travelling at its own, faster pace.
  */
 import { useRef } from "react";
-import { motion, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from "framer-motion";
-import { EASE } from "@/lib/motion";
+import { m, useInView, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from "framer-motion";
 import { useMedia } from "@/lib/use-media";
+import { useReveal } from "@/lib/use-reveal";
 import styles from "./big-type.module.css";
-
-const rise = { hidden: { y: "108%" }, shown: { y: "0%" } };
 
 /** Sideways travel in vw: it nearly stops between 0.33 and 0.6 so the words can be read. */
 function useSlide(progress: MotionValue<number>, travel: number, live: boolean) {
@@ -22,14 +20,16 @@ function useSlide(progress: MotionValue<number>, travel: number, live: boolean) 
 }
 
 function Line({ x, delay, children }: { x: MotionValue<string>; delay: number; children: React.ReactNode }) {
+  const mask = useReveal<HTMLDivElement>(0.35);
+
   return (
-    <motion.div className={styles.line} style={{ x }}>
-      <motion.div className={styles.mask} initial="hidden" whileInView="shown" viewport={{ once: true, amount: 0.35 }}>
-        <motion.div data-reveal className={styles.words} variants={rise} transition={{ duration: 1.1, delay, ease: EASE }}>
+    <m.div className={styles.line} style={{ x }}>
+      <div ref={mask} className={styles.mask}>
+        <div data-reveal="" className={styles.words} style={{ "--delay": `${delay}s` } as React.CSSProperties}>
           {children}
-        </motion.div>
-      </motion.div>
-    </motion.div>
+        </div>
+      </div>
+    </m.div>
   );
 }
 
@@ -40,8 +40,9 @@ export function BigType() {
   const ready = useMedia("(min-width: 1px)");
   const live = ready && !reduced;
 
+  const near = useInView(ref, { once: true, margin: "800px 0px" });
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 32, mass: 0.35 });
+  const progress = useSpring(scrollYProgress, { stiffness: 200, damping: 36, mass: 0.3 });
 
   const first = useSlide(progress, 34, live);
   const second = useSlide(progress, -27, live);
@@ -53,36 +54,36 @@ export function BigType() {
   const spin = useTransform(progress, [0, 1], [-90, 270]);
 
   return (
-    <section ref={ref} id="statement" aria-labelledby="statement-title" className={styles.section}>
+    <section ref={ref} id="statement" aria-labelledby="statement-title" className={styles.section} data-near={near || undefined}>
       <h2 id="statement-title" className="sr-only">
         Let&apos;s build websites that work.
       </h2>
 
       <div aria-hidden className={styles.stage}>
-        <motion.p className={styles.behind} style={{ x: behind }}>
+        <m.p className={styles.behind} style={{ x: behind }}>
           websites &nbsp;web apps &nbsp;AI tools &nbsp;dashboards
-        </motion.p>
+        </m.p>
 
         <Line x={first} delay={0}>
           <span className={styles.picture}>Let&rsquo;s build</span>
         </Line>
 
-        <Line x={second} delay={0.08}>
+        <Line x={second} delay={0.06}>
           <span className={styles.layered}>
-            <motion.span className={styles.echo} style={{ x: echo }}>
+            <m.span className={styles.echo} style={{ x: echo }}>
               websites
-            </motion.span>
+            </m.span>
             <span className={styles.solid}>websites</span>
           </span>
         </Line>
 
-        <Line x={third} delay={0.16}>
+        <Line x={third} delay={0.12}>
           <span className={styles.hollow}>that</span>
           <span className={styles.pictureEnd}>work</span>
           <span className={styles.stop} />
-          <motion.svg viewBox="0 0 24 24" className={styles.star} style={{ rotate: live ? spin : 0 }}>
+          <m.svg viewBox="0 0 24 24" className={styles.star} style={{ rotate: live ? spin : 0 }}>
             <path d="M12 0c1 6.4 5.6 11 12 12-6.4 1-11 5.6-12 12-1-6.4-5.6-11-12-12C6.4 11 11 6.4 12 0Z" />
-          </motion.svg>
+          </m.svg>
         </Line>
       </div>
 

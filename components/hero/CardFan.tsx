@@ -3,7 +3,7 @@
 import { useEffect, type RefObject } from "react";
 import {
   animate,
-  motion,
+  m,
   useMotionValue,
   useReducedMotion,
   useScroll,
@@ -36,7 +36,7 @@ function FanCard({ card, index, count, scroll, still }: FanCardProps) {
       enter.set(1);
       return;
     }
-    const controls = animate(enter, 1, { type: "spring", stiffness: 120, damping: 14, delay: 0.45 + index * 0.07 });
+    const controls = animate(enter, 1, { type: "spring", stiffness: 170, damping: 19, delay: 0.2 + index * 0.05 });
     return () => controls.stop();
   }, [enter, index, still]);
 
@@ -52,7 +52,7 @@ function FanCard({ card, index, count, scroll, still }: FanCardProps) {
   const { art, title, kind } = card;
 
   return (
-    <motion.div
+    <m.div
       className={`fan-card ${styles.slot}`}
       style={
         {
@@ -61,7 +61,7 @@ function FanCard({ card, index, count, scroll, still }: FanCardProps) {
           zIndex: 4 - Math.floor(Math.abs(h)),
           "--h": h,
           "--h2": h * h,
-        } as React.ComponentProps<typeof motion.div>["style"]
+        } as React.ComponentProps<typeof m.div>["style"]
       }
     >
       <div className={styles.float} style={{ "--delay": `${-index * 0.9}s` } as React.CSSProperties}>
@@ -75,7 +75,7 @@ function FanCard({ card, index, count, scroll, still }: FanCardProps) {
           </p>
         </div>
       </div>
-    </motion.div>
+    </m.div>
   );
 }
 
@@ -89,10 +89,10 @@ interface CardFanProps {
 export function CardFan({ sectionRef, tiltX, tiltY }: CardFanProps) {
   const still = useReducedMotion() ?? false;
   const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start start", "end start"] });
-  const scroll = useSpring(scrollYProgress, { stiffness: 120, damping: 30, mass: 0.4 });
+  const scroll = useSpring(scrollYProgress, { stiffness: 190, damping: 34, mass: 0.35 });
 
   return (
-    <motion.div
+    <m.div
       className="absolute inset-0"
       style={{ rotateX: tiltX, rotateY: tiltY, transformPerspective: 1200 }}
       role="img"
@@ -101,6 +101,6 @@ export function CardFan({ sectionRef, tiltX, tiltY }: CardFanProps) {
       {heroCards.map((card, index) => (
         <FanCard key={card.title} card={card} index={index} count={heroCards.length} scroll={scroll} still={still} />
       ))}
-    </motion.div>
+    </m.div>
   );
 }

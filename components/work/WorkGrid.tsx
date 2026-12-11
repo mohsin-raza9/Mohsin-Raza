@@ -25,7 +25,7 @@ export function WorkGrid() {
   const wide = useMedia(WIDE);
   const reduced = useReducedMotion() ?? false;
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.95", "start 0.22"] });
-  const assembly = useSpring(scrollYProgress, { stiffness: 120, damping: 30, mass: 0.4 });
+  const assembly = useSpring(scrollYProgress, { stiffness: 200, damping: 34, mass: 0.35 });
 
   return (
     <div ref={ref} className={styles.grid}>

@@ -1,11 +1,10 @@
 "use client";
 
 import { Fragment } from "react";
-import { motion } from "framer-motion";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { FloatTag } from "@/components/ui/FloatTag";
-import { EASE, wordIn } from "@/lib/motion";
 import { cn } from "@/lib/cn";
+import { useReveal } from "@/lib/use-reveal";
 import { AutomationChip, SiteChip, StoreChip } from "./chips";
 import styles from "./home.module.css";
 
@@ -29,62 +28,55 @@ const parts: Part[] = [
   ...words("I design it, build it and help it grow.", true),
 ];
 
-const chipIn = {
-  hidden: { opacity: 0, scale: 0, rotate: -14 },
-  shown: { opacity: 1, scale: 1, rotate: 0 },
-};
-
 /** One large sentence with small pictures set between the words. */
 export function Statement() {
+  const heading = useReveal<HTMLHeadingElement>(0.4);
+
   return (
     <div className="wrap relative flex flex-col items-center py-section text-center">
       <div className="relative flex w-full flex-col items-center">
         <Eyebrow>What I do</Eyebrow>
 
-        <motion.h2
+        <h2
+          ref={heading}
           id="services-title"
+          data-words=""
           className="mt-[1.375rem] max-w-[14.4em] text-[clamp(1.875rem,4.2vw,3.5rem)] leading-[1.18]!"
-          initial="hidden"
-          whileInView="shown"
-          viewport={{ once: true, amount: 0.4 }}
         >
           {parts.map((part, index) => (
             <Fragment key={`${part.text}-${index}`}>
               {part.chip && (
                 <>
-                  <motion.span
+                  <span
                     aria-hidden
-                    data-reveal
+                    data-reveal="chip"
                     className={styles.chip}
-                    style={{ "--turn": part.chip.turn } as React.CSSProperties}
-                    variants={chipIn}
-                    transition={{ type: "spring", stiffness: 140, damping: 12, delay: 0.15 + index * 0.05 }}
+                    style={{ "--turn": part.chip.turn, "--delay": `${0.1 + index * 0.035}s` } as React.CSSProperties}
                   >
                     <span className={styles.chipFace}>
                       <part.chip.Art />
                     </span>
-                  </motion.span>{" "}
+                  </span>{" "}
                 </>
               )}
-              <motion.span
-                data-reveal
+              <span
+                data-reveal="word"
                 className={cn("inline-block", part.faint && "text-faint")}
-                variants={wordIn}
-                transition={{ duration: 0.9, delay: index * 0.05, ease: EASE }}
+                style={{ "--delay": `${index * 0.035}s` } as React.CSSProperties}
               >
                 {part.text}
-              </motion.span>{" "}
+              </span>{" "}
             </Fragment>
           ))}
-        </motion.h2>
+        </h2>
 
         <span aria-hidden className="absolute top-12 left-4 max-nav:hidden desk:left-14">
-          <FloatTag color="var(--color-blue)" delay={0.3}>
+          <FloatTag color="var(--color-blue)" delay={0.2}>
             GameVerse
           </FloatTag>
         </span>
         <span aria-hidden className="absolute right-4 bottom-3 max-nav:hidden desk:right-12">
-          <FloatTag color="var(--color-orange)" delay={1.4} tail="62%">
+          <FloatTag color="var(--color-orange)" delay={0.9} tail="62%">
             Telemetry
           </FloatTag>
         </span>

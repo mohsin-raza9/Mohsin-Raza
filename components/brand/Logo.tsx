@@ -1,7 +1,6 @@
 import { site } from "@/data/site";
 import { cn } from "@/lib/cn";
 import { LogoMark } from "./LogoMark";
-import { Wordmark } from "./Wordmark";
 
 interface LogoProps {
   /** Use "dark" when the logo sits on a dark background. */
@@ -9,16 +8,24 @@ interface LogoProps {
   className?: string;
 }
 
-/** Monogram and name together. */
+/**
+ * Monogram, first name and the line under it. The capital M stands taller than the
+ * small letters after it, the same way the name is set in the footer.
+ */
 export function Logo({ background = "light", className }: LogoProps) {
   const dark = background === "dark";
   return (
     <span className={cn("inline-flex items-center gap-2.5", dark ? "text-white" : "text-ink", className)}>
       <LogoMark background={background} className="size-9" />
-      <span className="flex flex-col gap-1">
-        <Wordmark className="h-[0.8125rem]" />
-        <span className={cn("text-[0.71875rem] leading-none font-medium tracking-normal", dark ? "text-on-dark-mute" : "text-mute")}>
-          {site.lastName}
+      <span className="flex flex-col gap-[0.3125rem]">
+        <span className="text-[1.0625rem] leading-none font-bold tracking-[-0.035em]">{site.firstName}</span>
+        <span
+          className={cn(
+            "text-[0.625rem] leading-none font-medium tracking-[-0.005em] whitespace-nowrap",
+            dark ? "text-on-dark-mute" : "text-mute",
+          )}
+        >
+          {site.tagline}
         </span>
       </span>
     </span>

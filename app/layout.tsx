@@ -1,11 +1,20 @@
 import type { Metadata, Viewport } from "next";
-import { GeistSans } from "geist/font/sans";
+import localFont from "next/font/local";
 import "./globals.css";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { MotionProvider } from "@/components/motion/MotionProvider";
+import { PauseOffscreen } from "@/components/motion/PauseOffscreen";
 import { site } from "@/data/site";
 import { siteUrl } from "@/lib/site-url";
+
+/* Geist, cut down to Latin and weights 400 to 800 (scripts/build-assets.py) */
+const geist = localFont({
+  src: "./fonts/geist-latin.woff2",
+  weight: "400 800",
+  variable: "--font-geist-sans",
+  display: "swap",
+});
 
 const title = `${site.name} | ${site.role}`;
 
@@ -22,10 +31,10 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={GeistSans.variable} data-scroll-behavior="smooth">
+    <html lang="en" className={geist.variable} data-scroll-behavior="smooth">
       <body>
         <noscript>
-          <style>{"[data-reveal]{opacity:1!important;transform:none!important;filter:none!important}"}</style>
+          <style>{"[data-reveal]{opacity:1!important;transform:none!important;translate:none!important;scale:none!important;rotate:none!important;filter:none!important}"}</style>
         </noscript>
         <MotionProvider>
           <a
@@ -37,6 +46,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <Header />
           <main id="main">{children}</main>
           <Footer />
+          <PauseOffscreen />
         </MotionProvider>
       </body>
     </html>

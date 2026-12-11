@@ -39,6 +39,11 @@
   display: flex;
   align-items: baseline;
   padding-inline: 0.05em;
+  transition: translate 0.8s var(--ease-brand) var(--delay, 0s);
+}
+
+.mask:not([data-in]) .words {
+  translate: 0 108%;
 }
 
 /* Words filled with the picture */
@@ -47,10 +52,22 @@
   display: block;
   margin-block: -0.1em;
   padding: 0.1em 0.04em;
-  background: #0aa596 url("/type-fill.jpg") center / cover;
+  background: #0aa596 center / cover;
   background-clip: text;
   -webkit-background-clip: text;
   color: transparent;
+}
+
+.section[data-near] .picture,
+.section[data-near] .pictureEnd {
+  background-image: url("/type-fill.webp");
+}
+
+@media (scripting: none) {
+  .picture,
+  .pictureEnd {
+    background-image: url("/type-fill.webp");
+  }
 }
 
 /* the opening words lead, a size up from the rest */

@@ -10,7 +10,9 @@ export interface SocialLink {
 
 export interface SiteConfig {
   name: string;
-  lastName: string;
+  firstName: string;
+  /** The line under the name in the logo. */
+  tagline: string;
   role: string;
   description: string;
   /** Shown in the small pill above the hero headline. */
@@ -30,7 +32,8 @@ export interface SiteConfig {
 
 export const site: SiteConfig = {
   name: "Mohsin Raza",
-  lastName: "Raza",
+  firstName: "Mohsin",
+  tagline: "Full-stack developer & AI developer",
   role: "Developer",
   description:
     "I'm Mohsin, a developer focused on creating modern websites, web applications and digital solutions.",
