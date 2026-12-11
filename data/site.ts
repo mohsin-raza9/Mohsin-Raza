@@ -15,6 +15,8 @@ export interface SiteConfig {
   intro: string;
   quote: string;
   location: string;
+  /** Path under /public, e.g. "/me.jpg". Leave empty to show a drawing. */
+  photo: string;
   available: boolean;
   availabilityText: string;
   email: string;
@@ -33,6 +35,7 @@ export const site: SiteConfig = {
     "I'm Mohsin, a software engineer at Pakistan AI Lab. I build with Python, Django and Next.js, from the first dataset to the page people use.",
   quote: "A model is only finished when someone can open it in a browser and use it.",
   location: "Pakistan",
+  photo: "",
   available: true,
   availabilityText: "Available for new projects",
   email: "mohsin-raza91470@gmail.com",
