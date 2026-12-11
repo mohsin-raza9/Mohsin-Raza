@@ -16,7 +16,7 @@ pnpm lint
 The site is being rebuilt one phase at a time. See [IMPLEMENTATION_PLAN.md](./IMPLEMENTATION_PLAN.md)
 for the phases and [DESIGN_REFERENCE.md](./DESIGN_REFERENCE.md) for the design values.
 
-Done so far: design foundation, logo and navigation (Phase 1). `/style-guide` shows the
+Done so far: design foundation, logo and navigation (Phase 1) and the hero (Phase 2). `/style-guide` shows the
 colours, type, buttons and logo.
 
 ## Structure
@@ -25,6 +25,7 @@ colours, type, buttons and logo.
 app/                 routes, tokens (globals.css), favicons
 components/
   brand/             logo mark, wordmark and their paths
+  hero/              headline, card fan, website mockups, floating labels, background
   layout/            header, desktop pill nav, mobile menu
   motion/            word reveal, fade-up, reduced-motion switch
   ui/                button, eyebrow pill
