@@ -40,7 +40,7 @@ export function Highlights() {
             <span className="font-display text-2xl font-bold leading-tight">
               machine learning apps
               <br />
-              live right now
+              you can open
             </span>
           </p>
           <ul className="flex flex-wrap gap-3">

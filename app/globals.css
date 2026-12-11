@@ -156,14 +156,4 @@
     animation: none !important;
     transition-duration: 0.01ms !important;
   }
-
-  .marquee-track {
-    width: auto !important;
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-
-  .marquee-copy {
-    display: none !important;
-  }
 }
