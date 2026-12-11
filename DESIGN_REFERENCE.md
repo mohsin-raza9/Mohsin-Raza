@@ -340,3 +340,8 @@ The artwork carries much of the look, so Mohsin's set needs the same energy: fla
 | Numbers imagery | Photographs of client work | The project illustrations, tilted and floating | Own artwork |
 | Toolkit background | Off-white | Soft sage-green `#e7ede1` | Phase 5 brief |
 | Toolkit icons | Its own stack (Shopify, Stripe, Flutter and more) | The fourteen tools in the Phase 5 brief | That stack belongs to the reference site |
+| Process steps | Discover, Plan, Build, Launch, Support | Discover, Plan, Design, Build & Launch, Support, each with a small icon | Phase 6 brief |
+| Giant text | Two lines: a photo-filled headline and an outlined list | The whole sentence on three lines (picture fill, solid with a teal echo, outline) over a moving outlined line | Phase 6 brief; it must not feel like a marquee |
+| Giant text motion | Linear, opposite directions | Lines slide in from opposite sides, rest centred while readable, then part | So the sentence can be read |
+| Giant text size | Set by screen width | Also limited by screen height | The sentence and its caption fit on one screen |
+| Giant text picture | Photograph | Original glossy shapes (`public/type-fill.jpg`) | Own artwork |
