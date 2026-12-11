@@ -1,5 +1,6 @@
 import { Hero } from "@/components/hero/Hero";
 import { BigType } from "@/components/home/BigType";
+import { FinalCta } from "@/components/home/FinalCta";
 import { Numbers } from "@/components/home/Numbers";
 import { Process } from "@/components/home/Process";
 import { Services } from "@/components/home/Services";
@@ -18,6 +19,7 @@ export default function HomePage() {
       <Toolkit />
       <Process />
       <BigType />
+      <FinalCta />
     </>
   );
 }

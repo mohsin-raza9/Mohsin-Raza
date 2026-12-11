@@ -16,7 +16,7 @@ pnpm lint
 The site is being rebuilt one phase at a time. See [IMPLEMENTATION_PLAN.md](./IMPLEMENTATION_PLAN.md)
 for the phases and [DESIGN_REFERENCE.md](./DESIGN_REFERENCE.md) for the design values.
 
-Done so far: design foundation, logo and navigation (Phase 1), the hero (Phase 2), the tool strip, statement and services (Phase 3), Selected work (Phase 4), the numbers bento with the technology toolkit (Phase 5), and the work process with the oversized statement (Phase 6). `/style-guide` shows the
+Done so far: design foundation, logo and navigation (Phase 1), the hero (Phase 2), the tool strip, statement and services (Phase 3), Selected work (Phase 4), the numbers bento with the technology toolkit (Phase 5), the work process with the oversized statement (Phase 6), and the final call-to-action with the footer (Phase 7). `/style-guide` shows the
 colours, type, buttons and logo.
 
 ## Structure
@@ -27,18 +27,20 @@ components/
   brand/             logo mark, wordmark and their paths
   art/               the illustrations shared by the hero and the project cards
   hero/              headline, card fan, floating labels, background
-  home/              tool strip, statement, services, numbers bento, toolkit, process and big type
+  home/              tool strip, statement, services, numbers bento, toolkit, process, big type and final CTA
   work/              Selected work: project cards and their scroll assembly
-  layout/            header, desktop pill nav, mobile menu
+  layout/            header, desktop pill nav, mobile menu, footer and the large name
   motion/            word reveal, fade-up, pop-in, reduced-motion switch
   ui/                button, eyebrow pill
 data/                your content (site.ts, projects.ts, showcase.ts, toolkit.ts, process.ts)
 lib/                 motion values and small helpers
 public/brand/        logo files for use outside the site
 public/type-fill.jpg the picture shown inside the oversized words
+public/wordmark-fill.jpg the project artwork shown inside the name in the footer
 ```
 
-Name, email, links and nav items live in `data/site.ts`.
+Name, email, phone, social links and nav items live in `data/site.ts`. Details that are still empty show as
+"Add your ..." boxes in the footer; fill them in, or set `showPlaceholders` to `false` before you share the site.
 
 ## Adding a project
 

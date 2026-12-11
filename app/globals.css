@@ -90,6 +90,12 @@
     scroll-padding-top: calc(var(--spacing-header) + 1rem);
   }
 
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
   body {
     background: var(--color-white);
     color: var(--color-ink);

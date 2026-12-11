@@ -6,7 +6,7 @@
 .section {
   position: relative;
   overflow: clip;
-  padding-block: clamp(4rem, 16vh, 9rem) clamp(1.5rem, 3.5vh, 4rem);
+  padding-block: clamp(4rem, 16vh, 9rem) clamp(3rem, 9vh, 6rem);
   background: var(--color-white);
 }
 
