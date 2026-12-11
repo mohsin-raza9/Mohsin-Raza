@@ -1,0 +1,135 @@
+/*
+ * Oversized type. The section clips sideways, so lines can run off the screen
+ * without ever widening the page.
+ */
+
+.section {
+  position: relative;
+  overflow: clip;
+  padding-block: clamp(4rem, 16vh, 9rem) clamp(1.5rem, 3.5vh, 4rem);
+  background: var(--color-white);
+}
+
+.stage {
+  position: relative;
+  isolation: isolate;
+  margin-bottom: clamp(1.25rem, 3vh, 3.5rem);
+  /* the vh limit keeps the sentence and its caption on one screen */
+  font-size: clamp(4.5rem, min(19.5vw, 29vh), 26rem);
+  font-weight: 700;
+  line-height: 0.88;
+  letter-spacing: -0.065em;
+  white-space: nowrap;
+}
+
+.line {
+  display: flex;
+  justify-content: center;
+}
+
+/* clips above and below only: the words rise out of this window */
+.mask {
+  display: flex;
+  overflow-y: clip;
+  margin-block: -0.1em;
+  padding-block: 0.1em;
+}
+
+.words {
+  display: flex;
+  align-items: baseline;
+  padding-inline: 0.05em;
+}
+
+/* Words filled with the picture */
+.picture,
+.pictureEnd {
+  display: block;
+  margin-block: -0.1em;
+  padding: 0.1em 0.04em;
+  background: #0aa596 url("/type-fill.jpg") center / cover;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+/* the opening words lead, a size up from the rest */
+.picture {
+  font-size: 1.12em;
+  letter-spacing: -0.07em;
+}
+
+.pictureEnd {
+  background-position: 62% 40%;
+  background-size: 240% auto;
+}
+
+/* Solid word with a teal outline under it */
+.layered {
+  position: relative;
+  display: block;
+}
+
+.solid {
+  position: relative;
+}
+
+.echo {
+  position: absolute;
+  top: 0.045em;
+  left: 0.045em;
+  color: var(--color-white);
+  -webkit-text-stroke: 0.018em #0fbfb1;
+  paint-order: stroke fill;
+}
+
+.hollow {
+  margin-right: 0.22em;
+  letter-spacing: -0.045em;
+  color: var(--color-white);
+  -webkit-text-stroke: 0.022em var(--color-ink);
+  paint-order: stroke fill;
+}
+
+.stop {
+  width: 0.2em;
+  height: 0.2em;
+  margin-left: 0.04em;
+  align-self: baseline;
+  border-radius: 50%;
+  background: var(--color-orange);
+}
+
+.star {
+  width: 0.22em;
+  height: 0.22em;
+  align-self: flex-start;
+  margin-left: -0.14em;
+  margin-top: 0.04em;
+  fill: var(--color-pink);
+}
+
+/* The faster outlined line behind everything */
+.behind {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: -1;
+  translate: -50% -50%;
+  font-size: 1.3em;
+  /* the page's paragraphs wrap; this line must not */
+  white-space: nowrap;
+  color: var(--color-white);
+  -webkit-text-stroke: 3px var(--color-line-2);
+  paint-order: stroke fill;
+}
+
+@media (max-width: 35rem) {
+  .stage {
+    font-size: 21vw;
+  }
+
+  .picture {
+    font-size: 1.06em;
+  }
+}

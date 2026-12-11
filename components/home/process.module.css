@@ -1,0 +1,126 @@
+/*
+ * Work process: five cards in a row, then three and two, two, and one.
+ */
+
+/* the sage of the toolkit above fades out instead of stopping at a hard edge */
+.section {
+  padding-block: var(--spacing-section);
+  background: linear-gradient(180deg, var(--color-sage-deep), var(--color-white) 10rem);
+}
+
+.steps {
+  display: grid;
+  gap: 0.875rem;
+}
+
+.card {
+  display: flex;
+  height: 100%;
+  min-height: 12.5rem;
+  flex-direction: column;
+  border: 1px solid transparent;
+  border-radius: var(--radius-card);
+  background: var(--color-panel);
+  padding: 1.3125rem;
+  transition:
+    translate 0.45s var(--ease-brand),
+    background-color 0.35s,
+    border-color 0.35s,
+    box-shadow 0.45s var(--ease-brand);
+}
+
+.number {
+  display: grid;
+  width: 2.25rem;
+  height: 2.25rem;
+  place-items: center;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-button-sm);
+  background: var(--color-white);
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition:
+    background-color 0.3s,
+    border-color 0.3s,
+    color 0.3s;
+}
+
+.icon {
+  width: 1.625rem;
+  height: 1.625rem;
+  color: var(--color-faint);
+  transition:
+    color 0.3s,
+    rotate 0.45s var(--ease-brand),
+    scale 0.45s var(--ease-brand);
+}
+
+@media (min-width: 35.0625rem) {
+  .steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .steps > li:last-child {
+    grid-column: span 2;
+  }
+}
+
+@media (min-width: 47.5625rem) {
+  .steps {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .steps > li {
+    grid-column: span 2;
+  }
+
+  .steps > li:nth-child(n + 4) {
+    grid-column: span 3;
+  }
+}
+
+@media (min-width: 68.75rem) {
+  .steps {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .steps > li:nth-child(n) {
+    grid-column: auto;
+  }
+
+  .card {
+    min-height: 14.5rem;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card:hover {
+    translate: 0 -6px;
+    border-color: var(--color-line);
+    background: var(--color-white);
+    box-shadow: var(--shadow-lift);
+  }
+
+  .card:hover .number {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--color-white);
+  }
+
+  .card:hover .icon {
+    color: var(--accent);
+    rotate: -8deg;
+    scale: 1.15;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .icon {
+    transition: none;
+  }
+
+  .card:hover {
+    translate: 0 0;
+  }
+}
