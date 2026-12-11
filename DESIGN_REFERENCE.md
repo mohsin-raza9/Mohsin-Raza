@@ -309,3 +309,14 @@ The artwork carries much of the look, so Mohsin's set needs the same energy: fla
 | Single isometric hero scene | Eight-card fan |
 | Filterable toolkit | Floating icon tiles |
 | Process with a progress line | Five plain cards |
+
+## 13. Decisions made while building
+
+| Topic | Reference | This site | Why |
+|---|---|---|---|
+| Typeface | Inter Tight | Geist | Asked for in the Phase 1 brief (Geist or Satoshi) |
+| Nav items | Home, Projects, Case studies, About, Contact | Home, Services, Work, About, Contact | Phase 1 brief |
+| Header button | Book a call | Let's Talk | Phase 1 brief |
+| Mobile menu | Pushes the page down | Drops over the page | Anchor links such as Services stay accurate |
+| Current page in mobile menu | Light grey text | Darker grey with a blue dot | Light grey text is hard to read |
+| Heading letter spacing | −.045em, hero −.055em | −.04em, hero −.045em | Geist is wider than Inter Tight and the tighter values made letters touch |

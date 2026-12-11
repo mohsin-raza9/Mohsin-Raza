@@ -1,23 +1,15 @@
-import { Hero } from "@/components/home/Hero";
-import { Highlights } from "@/components/home/Highlights";
-import { Marquee } from "@/components/home/Marquee";
-import { Process } from "@/components/home/Process";
-import { SelectedWork } from "@/components/home/SelectedWork";
-import { Services } from "@/components/home/Services";
-import { Showcase } from "@/components/home/Showcase";
-import { Toolkit } from "@/components/home/Toolkit";
+import { Button } from "@/components/ui/Button";
+import { Eyebrow } from "@/components/ui/Eyebrow";
 
-export default function Home() {
+/** Phase 1 holds the header and design foundation only. The hero arrives in Phase 2. */
+export default function HomePage() {
   return (
-    <>
-      <Hero />
-      <Showcase />
-      <Marquee />
-      <Services />
-      <SelectedWork />
-      <Highlights />
-      <Toolkit />
-      <Process />
-    </>
+    <section className="wrap flex min-h-[70svh] flex-col items-center justify-center gap-5 py-section text-center">
+      <Eyebrow>Phase 1 preview</Eyebrow>
+      <p className="max-w-[56ch] text-lead text-balance text-mute">The header and design foundation are in place. The hero comes next.</p>
+      <Button href="/style-guide" variant="line">
+        Open the style guide
+      </Button>
+    </section>
   );
 }

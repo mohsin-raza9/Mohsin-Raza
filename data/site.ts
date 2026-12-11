@@ -10,17 +10,12 @@ export interface SocialLink {
 
 export interface SiteConfig {
   name: string;
+  lastName: string;
   role: string;
-  headline: string;
-  intro: string;
-  quote: string;
+  description: string;
   location: string;
-  /** Path under /public, e.g. "/me.jpg". Leave empty to show a drawing. */
-  photo: string;
-  available: boolean;
-  availabilityText: string;
   email: string;
-  /** Calendly, Cal.com or similar. Leave empty and "Book a call" uses email instead. */
+  /** Calendly, Cal.com or similar. Leave empty to use email instead. */
   bookingUrl: string;
   /** First month of your first software job, as YYYY-MM. */
   careerStart: string;
@@ -29,15 +24,11 @@ export interface SiteConfig {
 
 export const site: SiteConfig = {
   name: "Mohsin Raza",
-  role: "Python developer",
-  headline: "Models and web apps that do real work.",
-  intro:
-    "I'm Mohsin, a software engineer at Pakistan AI Lab. I build with Python, Django and Next.js, from the first dataset to the page people use.",
-  quote: "A model is only finished when someone can open it in a browser and use it.",
+  lastName: "Raza",
+  role: "Developer",
+  description:
+    "I'm Mohsin, a developer focused on creating modern websites, web applications and digital solutions.",
   location: "Pakistan",
-  photo: "",
-  available: true,
-  availabilityText: "Available for new projects",
   email: "mohsin-raza91470@gmail.com",
   bookingUrl: "",
   careerStart: "2025-07",
@@ -49,8 +40,13 @@ export const site: SiteConfig = {
 
 export const navLinks = [
   { label: "Home", href: "/" },
-  { label: "Projects", href: "/projects" },
-  { label: "Case studies", href: "/case-studies" },
+  { label: "Services", href: "/#services" },
+  { label: "Work", href: "/work" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
 ] as const;
+
+export type NavHref = (typeof navLinks)[number]["href"];
+
+/** The button on the right of the header. */
+export const navAction = { label: "Let's Talk", href: "/contact" } as const;

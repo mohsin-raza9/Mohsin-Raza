@@ -1,43 +1,40 @@
 import type { Metadata, Viewport } from "next";
-import "@fontsource-variable/bricolage-grotesque";
-import "@fontsource-variable/instrument-sans";
+import { GeistSans } from "geist/font/sans";
 import "./globals.css";
-import { Footer } from "@/components/layout/Footer";
-import { Navbar } from "@/components/layout/Navbar";
-import { MotionProvider } from "@/components/ui/MotionProvider";
+import { Header } from "@/components/layout/Header";
+import { MotionProvider } from "@/components/motion/MotionProvider";
 import { site } from "@/data/site";
 import { siteUrl } from "@/lib/site-url";
 
-const title = `${site.name}, ${site.role}`;
+const title = `${site.name} | ${site.role}`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: { default: title, template: `%s | ${site.name}` },
-  description: site.intro,
-  openGraph: { title, description: site.intro, type: "website", siteName: site.name },
+  description: site.description,
+  openGraph: { title, description: site.description, type: "website", siteName: site.name },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#2d45e0",
+  themeColor: "#ffffff",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" data-scroll-behavior="smooth">
+    <html lang="en" className={GeistSans.variable} data-scroll-behavior="smooth">
       <body>
         <noscript>
-          <style>{"[data-reveal]{opacity:1!important;transform:none!important}"}</style>
+          <style>{"[data-reveal]{opacity:1!important;transform:none!important;filter:none!important}"}</style>
         </noscript>
         <MotionProvider>
           <a
             href="#main"
-            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-20 focus:z-[60] focus:rounded-full focus:bg-marigold focus:px-4 focus:py-2 focus:font-semibold"
+            className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-button focus:bg-ink focus:px-4 focus:py-2.5 focus:font-semibold focus:text-white"
           >
             Skip to content
           </a>
-          <Navbar />
+          <Header />
           <main id="main">{children}</main>
-          <Footer />
         </MotionProvider>
       </body>
     </html>

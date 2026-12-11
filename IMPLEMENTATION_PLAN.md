@@ -7,11 +7,11 @@ Rebuild of the Mohsin Raza portfolio, following [DESIGN_REFERENCE.md](./DESIGN_R
 1. One phase at a time. Nothing from the next phase until you approve the current one.
 2. Each phase: build, run lint, type-check and production build, then screenshot at 1366 px and 390 px and compare with the reference.
 3. Scroll and hover effects are checked at more than one position, not from a single screenshot.
-4. Each phase gets its own branch. Approved phases merge into `rebuild`. `main` changes only when you say so, so the current site stays as it is until then.
+4. Each phase gets its own branch. Approved phases merge into `rebuild/integration`. `main` changes only when you say so, so the current site stays as it is until then.
 5. Design values come from one tokens file. A change in a later phase that affects an earlier one is called out.
 6. No invented clients, numbers or testimonials.
 
-**Stack:** Next.js (App Router), TypeScript, Tailwind CSS v4, Motion, Lucide React, Inter Tight (self-hosted).
+**Stack:** Next.js (App Router), TypeScript, Tailwind CSS v4, Motion, Lucide React, Geist (self-hosted).
 
 ## Phases
 
@@ -25,7 +25,7 @@ Rebuild of the Mohsin Raza portfolio, following [DESIGN_REFERENCE.md](./DESIGN_R
 | 5 | `rebuild/phase-5-numbers-tools` | Bento with fly-in and count-ups; floating toolkit | Tiles settle exactly into the grid; nothing overlaps on phones |
 | 6 | `rebuild/phase-6-process-megatext` | Process cards; giant scroll text | Text lines move in opposite directions, no page overflow |
 | 7 | `rebuild/phase-7-cta-footer` | CTA panel and footer | Whole home page compared top to bottom |
-| 8 | `rebuild/phase-8-projects` | Projects page with filters | Filters and counts correct |
+| 8 | `rebuild/phase-8-projects` | Work page (`/work`) with filters | Filters and counts correct |
 | 9 | `rebuild/phase-9-case-studies` | Case study list and detail pages | Every project has a page |
 | 10 | `rebuild/phase-10-about-contact` | About and Contact | Contact actions work |
 | 11 | `rebuild/phase-11-polish` | Responsive, keyboard, reduced motion, speed, SEO; merge to `main` | Your final approval, then deploy |
