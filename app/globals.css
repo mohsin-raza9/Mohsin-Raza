@@ -132,7 +132,7 @@
   }
 
   /* Short screens cannot hold a pinned card, so let the cards scroll normally. */
-  @media (max-height: 640px) {
+  @media (max-height: 640px), (max-width: 640px) and (max-height: 720px) {
     .stack-card {
       position: relative;
       top: auto !important;
