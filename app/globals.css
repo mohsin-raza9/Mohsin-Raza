@@ -16,6 +16,16 @@
   --animate-bob: bob 5s ease-in-out infinite;
   --animate-ping-soft: ping-soft 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
   --animate-marquee: marquee 32s linear infinite;
+  --animate-travel: travel 1.6s linear infinite;
+
+  @keyframes travel {
+    from {
+      transform: translate(0, 0);
+    }
+    to {
+      transform: translate(var(--dx), var(--dy));
+    }
+  }
 
   @keyframes bob {
     0%,
@@ -105,7 +115,7 @@
   }
 
   /* A flat block with a solid side face: the 3D device used across the site. */
-  .block {
+  .slab {
     border: 2px solid var(--color-ink);
     border-radius: 1.25rem;
     box-shadow: 6px 6px 0 var(--color-ink);
