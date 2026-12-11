@@ -37,7 +37,7 @@ lib/                 reveal-on-scroll and other small helpers
 scripts/             build-assets.py: makes the small font and the footer name outlines
 public/brand/        logo files for use outside the site
 public/type-fill.webp the picture shown inside the oversized words
-public/wordmark-fill.webp the project artwork moving inside the name in the footer
+public/footer-fill.webp the glossy teal artwork moving inside the name in the footer (made by scripts/make-footer-fill.py)
 ```
 
 Name, email, WhatsApp number, location, social links and nav items live in `data/site.ts`. A detail you leave

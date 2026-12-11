@@ -1,14 +1,15 @@
 "use client";
 
 /**
- * The name across the foot of the site, with the project illustrations moving
- * left to right behind the letters. The letters are an SVG outline used as a
+ * The name across the foot of the site, with glossy shapes on teal (the same
+ * family as the picture behind the big home statement) moving left to right
+ * behind the letters. The letters are an SVG outline used as a
  * mask, so the name is always exactly as wide as the page: one line on wide
  * screens, two stacked lines on phones.
  *
- * `public/wordmark-fill.webp` is a 6:1 strip of the illustrations. Two copies
- * sit side by side and travel one copy's width, so the loop has no seam.
- * Outlines: scripts/build-assets.py.
+ * `public/footer-fill.webp` is a 6:1 strip whose right edge continues into its
+ * left edge. Two copies sit side by side and travel one copy's width, so the
+ * loop has no seam. Strip: scripts/make-footer-fill.py. Outlines: scripts/build-assets.py.
  */
 import { cn } from "@/lib/cn";
 import { useReveal } from "@/lib/use-reveal";
@@ -53,7 +54,7 @@ function Name({ height, strips, className }: { height: number; strips: Strip[]; 
           >
             {[0, 1].map((copy) => (
               // eslint-disable-next-line @next/next/no-img-element -- decorative, already sized and compressed
-              <img key={copy} src="/wordmark-fill.webp" alt="" width={2400} height={400} loading="lazy" decoding="async" />
+              <img key={copy} src="/footer-fill.webp" alt="" width={2400} height={400} loading="lazy" decoding="async" />
             ))}
           </div>
         ))}
