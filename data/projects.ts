@@ -48,7 +48,7 @@ export const projects: Project[] = [
     slug: "spam-detection",
     name: "Email Spam Detection",
     handle: "@spam-filter",
-    summary: "A scikit-learn model that tells spam from real mail, wrapped in a Streamlit app anyone can open.",
+    summary: "A scikit-learn model that sorts spam from real mail, in a Streamlit app.",
     category: "AI & Automation",
     // The demo failed to start on 11 Dec 2026. Set back to "Live" once it runs again.
     status: "Completed",
@@ -68,7 +68,7 @@ export const projects: Project[] = [
     slug: "house-price",
     name: "House Price Predictor",
     handle: "@house-price",
-    summary: "Enter a property's details and a trained regression model estimates what it could sell for.",
+    summary: "Enter a property's details and a regression model estimates its price.",
     category: "AI & Automation",
     // The demo failed to start on 11 Dec 2026. Set back to "Live" once it runs again.
     status: "Completed",
@@ -88,7 +88,7 @@ export const projects: Project[] = [
     slug: "gameverse",
     name: "GameVerse",
     handle: "@gameverse",
-    summary: "A browser game hub with featured picks, categories, carousels and a layout made for phones too.",
+    summary: "A browser game hub with featured picks and categories, built for phones too.",
     category: "Web Applications",
     status: "In progress",
     tags: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
@@ -107,7 +107,7 @@ export const projects: Project[] = [
     slug: "mugisub",
     name: "MugiSub",
     handle: "@mugisub",
-    summary: "An anime subtitle library: seasons and episodes, downloads, accounts and an admin panel.",
+    summary: "An anime subtitle library with accounts, downloads and an admin panel.",
     category: "Web Applications",
     status: "In progress",
     tags: ["Next.js", "TypeScript", "Prisma", "PostgreSQL"],
@@ -167,7 +167,7 @@ export const samples: Sample[] = [
   {
     slug: "sample-store",
     name: "Petal skincare store",
-    summary: "A sample shop with product pages, a cart and checkout, to show how a store could look.",
+    summary: "A sample shop with product pages, a cart and checkout.",
     category: "E-commerce",
     tags: ["Next.js", "Payments", "Product pages"],
     art: "store",
@@ -175,7 +175,7 @@ export const samples: Sample[] = [
   {
     slug: "sample-cafe",
     name: "Kettle & Co café site",
-    summary: "A sample website for a café: menu, opening hours, directions and orders by message.",
+    summary: "A sample café website with menu, opening hours and directions.",
     category: "Website Development",
     tags: ["Next.js", "SEO", "Responsive"],
     art: "cafe",

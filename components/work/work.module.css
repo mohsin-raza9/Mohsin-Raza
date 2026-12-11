@@ -1,0 +1,119 @@
+/*
+ * Selected work. On wide screens the cards sit in three columns whose shapes
+ * alternate; narrower screens get an even grid.
+ */
+
+.grid {
+  display: grid;
+  gap: 1.125rem;
+}
+
+/* below the wide layout the columns dissolve and the cards flow in their own order */
+.column {
+  display: contents;
+}
+
+@media (min-width: 35.0625rem) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.slot {
+  order: var(--order);
+  will-change: transform;
+}
+
+.media {
+  aspect-ratio: 4 / 3;
+}
+
+@media (min-width: 56.3125rem) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .column {
+    display: flex;
+    flex-direction: column;
+    gap: 1.125rem;
+  }
+
+  /* the lower card takes up any slack, so the columns end level */
+  .column > .slot:last-child {
+    flex: 1 0 auto;
+  }
+
+  .media[data-shape="tall"] {
+    aspect-ratio: 4 / 5;
+  }
+}
+
+.card {
+  position: relative;
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+  background: var(--color-white);
+  padding: 0.5rem;
+  box-shadow: 0 24px 48px -36px #0b0b0b59;
+  transition:
+    translate 0.5s var(--ease-brand),
+    box-shadow 0.5s var(--ease-brand);
+}
+
+/* The picture sits a little larger than its window so it can drift inside it. */
+.picture {
+  position: absolute;
+  inset: 0;
+  scale: 1.08;
+  translate: 0 calc(var(--p, 0) * 9px);
+  transition: scale 1.2s var(--ease-brand);
+}
+
+.arrow {
+  transition:
+    rotate 0.45s var(--ease-brand),
+    background-color 0.3s,
+    color 0.3s;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card:hover {
+    translate: 0 -8px;
+    box-shadow: var(--shadow-lift);
+  }
+
+  .card:hover .picture {
+    scale: 1.15;
+  }
+
+  .card:hover .arrow {
+    rotate: -45deg;
+    background: var(--color-ink);
+    color: var(--color-white);
+  }
+}
+
+.card:has(:focus-visible) {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .picture {
+    translate: none;
+    transition: none;
+  }
+
+  .card,
+  .arrow {
+    transition: none;
+  }
+
+  .card:hover {
+    translate: 0 0;
+  }
+}

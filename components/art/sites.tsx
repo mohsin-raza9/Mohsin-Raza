@@ -34,15 +34,15 @@ export function Store({ bg }: { bg: string }) {
       </g>
 
       <g className={layer.front}>
-        <path d="M268 250a22 24 0 0 1 44 0" fill="none" stroke="#0b0b0b" strokeWidth="7" />
-        <Block x={252} y={248} w={76} h={80} r={12} fill="#ffc93c" />
-        <circle cx="274" cy="266" r="4" fill="#0b0b0b" />
-        <circle cx="306" cy="266" r="4" fill="#0b0b0b" />
+        <path d="M268 238a22 24 0 0 1 44 0" fill="none" stroke="#0b0b0b" strokeWidth="7" />
+        <Block x={252} y={236} w={76} h={80} r={12} fill="#ffc93c" />
+        <circle cx="274" cy="254" r="4" fill="#0b0b0b" />
+        <circle cx="306" cy="254" r="4" fill="#0b0b0b" />
         <Disc x={86} y={170} r={30} fill="#0b0b0b" />
         <T x={86} y={177} size={19} weight={700} fill="#fff" textAnchor="middle">$24</T>
-        <Block x={106} y={284} w={118} h={42} r={21} fill="#0b0b0b" />
-        <T x={165} y={311} size={16} fill="#fff" textAnchor="middle">Add to bag</T>
-        <Pointer x={206} y={302} />
+        <Block x={106} y={272} w={118} h={42} r={21} fill="#0b0b0b" />
+        <T x={165} y={299} size={16} fill="#fff" textAnchor="middle">Add to bag</T>
+        <Pointer x={214} y={290} />
       </g>
     </Canvas>
   );

@@ -321,12 +321,18 @@ The artwork carries much of the look, so Mohsin's set needs the same energy: fla
 | Current page in mobile menu | Light grey text | Darker grey with a blue dot | Light grey text is hard to read |
 | Heading letter spacing | −.045em, hero −.055em | −.04em, hero −.045em | Geist is wider than Inter Tight and the tighter values made letters touch |
 | Hero background | White with a blue and an orange glow | Lavender, pale blue, cream and pink wash | Phase 2 brief |
-| Headline entrance | Words blur in | Lines rise from a mask | Phase 2 brief |
+| Headline entrance | Words blur in | Words rise and sharpen one after another | Asked for after Phase 3 |
 | Floating tags | Client handles | Service names | Phase 2 brief |
 | Hero footer row | Quote and four numbers | One line of text and three numbers counted from `data/projects.ts` | Phase 3 brief: verified numbers only |
-| Fan artwork | Illustrations | Website and app screens drawn in code: five real projects, three concept sites | Phase 2 brief |
+| Fan artwork | Illustrations in a coloured mat | Original illustrations drawn in code, the same set as the project cards | Asked for after Phase 3, replacing the Phase 2 website screens |
 | Logo strip | Client names | Tool names taken from the projects | No client list exists |
 | Statement and cards background | White page, grey cards | Off-white band, white cards with a hairline | Phase 3 brief |
 | Service cards | Image, title, text, tags (405 px) | The same, plus a footer line and arrow link (431 px) | Phase 3 brief asks for a footer |
 | Statement chips and card artwork | Illustrations | Original flat art drawn in code | Own artwork |
 | Hero fan height | 440 px | 472 px | Leaves the same gap above the footer row as the reference |
+| Floating tag finish | Flat colour | Same four colours with a light top edge and a coloured glow | Asked for after Phase 3 |
+| Work grid | Six equal 4:3 cards | Tall (4:5) and wide (4:3) cards alternating in three columns; 4:3 everywhere at 900 px and below | Phase 4 brief: different sizes and orientations |
+| Work cards | Category, title, line, arrow | Adds technologies and a "View project" link | Phase 4 brief |
+| Work content | Client projects | Four real projects and two labelled samples (shop, café) | No real shop or business site yet |
+| Work band | Off-white `#f5f5f3` | Sage off-white `#f1f4ee` | Phase 4 brief |
+| Work assembly range | Screen bottom to 20% | 95% to 22% of the screen, with a closer starting stack | Our taller header would otherwise hide most of the stack |
