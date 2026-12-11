@@ -331,7 +331,7 @@ The artwork carries much of the look, so Mohsin's set needs the same energy: fla
 | Statement chips and card artwork | Illustrations | Original flat art drawn in code | Own artwork |
 | Hero fan height | 440 px | 472 px | Leaves the same gap above the footer row as the reference |
 | Floating tag finish | Flat colour | Same four colours with a light top edge and a coloured glow | Asked for after Phase 3 |
-| Work grid | Six equal 4:3 cards | Tall (4:5) and wide (4:3) cards alternating in three columns; 4:3 everywhere at 900 px and below | Phase 4 brief: different sizes and orientations |
+| Work grid | Six equal 4:3 cards | The same: every card one size | Asked for after seeing the mixed sizes |
 | Work cards | Category, title, line, arrow | Adds technologies and a "View project" link | Phase 4 brief |
 | Work content | Client projects | Four real projects and two labelled samples (shop, café) | No real shop or business site yet |
 | Work band | Off-white `#f5f5f3` | Sage off-white `#f1f4ee` | Phase 4 brief |

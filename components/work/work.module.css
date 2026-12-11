@@ -1,16 +1,11 @@
 /*
- * Selected work. On wide screens the cards sit in three columns whose shapes
- * alternate; narrower screens get an even grid.
+ * Selected work. Every card is the same size: one, two or three to a row.
  */
 
 .grid {
   display: grid;
+  grid-auto-rows: 1fr;
   gap: 1.125rem;
-}
-
-/* below the wide layout the columns dissolve and the cards flow in their own order */
-.column {
-  display: contents;
 }
 
 @media (min-width: 35.0625rem) {
@@ -19,34 +14,18 @@
   }
 }
 
+@media (min-width: 56.3125rem) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 .slot {
-  order: var(--order);
   will-change: transform;
 }
 
 .media {
   aspect-ratio: 4 / 3;
-}
-
-@media (min-width: 56.3125rem) {
-  .grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .column {
-    display: flex;
-    flex-direction: column;
-    gap: 1.125rem;
-  }
-
-  /* the lower card takes up any slack, so the columns end level */
-  .column > .slot:last-child {
-    flex: 1 0 auto;
-  }
-
-  .media[data-shape="tall"] {
-    aspect-ratio: 4 / 5;
-  }
 }
 
 .card {

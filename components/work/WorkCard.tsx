@@ -22,7 +22,6 @@ const dot = { Live: "bg-green", Completed: "bg-green", "In progress": "bg-yellow
 
 interface WorkCardProps {
   card: ShowcaseCard;
-  shape: "tall" | "wide";
   /** Position in reading order, 0 to 5. */
   order: number;
   start: Start;
@@ -31,7 +30,7 @@ interface WorkCardProps {
   assemble: boolean;
 }
 
-export function WorkCard({ card, shape, order, start, assembly, assemble }: WorkCardProps) {
+export function WorkCard({ card, order, start, assembly, assemble }: WorkCardProps) {
   const ref = useRef<HTMLDivElement>(null);
 
   /* picture parallax: -1 to 1 while the card crosses the screen */
@@ -52,12 +51,11 @@ export function WorkCard({ card, shape, order, start, assembly, assemble }: Work
   const sample = card.status === "Sample";
 
   return (
-    <div ref={ref} className={styles.slot} style={{ "--order": order, zIndex: start.layer } as React.CSSProperties}>
+    <div ref={ref} className={styles.slot} style={{ zIndex: start.layer }}>
       <motion.div className="h-full" style={{ transform, opacity }}>
         <article className={styles.card} data-art-hover>
           <motion.div
             className={cn(styles.media, "relative isolate overflow-hidden rounded-image")}
-            data-shape={shape}
             style={{ "--p": drift } as React.ComponentProps<typeof motion.div>["style"]}
           >
             <div className={styles.picture}>
@@ -77,7 +75,7 @@ export function WorkCard({ card, shape, order, start, assembly, assemble }: Work
             </span>
           </motion.div>
 
-          <div className="flex flex-col px-3 pt-4 pb-2.5">
+          <div className="flex flex-1 flex-col px-3 pt-4 pb-2.5">
             <p className="flex items-center justify-between gap-3 text-[0.8125rem] text-mute">
               <span className="truncate">
                 {card.category}
@@ -102,7 +100,7 @@ export function WorkCard({ card, shape, order, start, assembly, assemble }: Work
               href={card.link.href}
               target={external ? "_blank" : undefined}
               rel={external ? "noreferrer" : undefined}
-              className="mt-3.5 inline-flex items-center gap-1.5 self-start border-t border-transparent text-sm font-semibold underline-offset-4 outline-none after:absolute after:inset-0 after:rounded-card hover:underline"
+              className="mt-auto inline-flex items-center gap-1.5 self-start pt-3.5 text-sm font-semibold underline-offset-4 outline-none after:absolute after:inset-0 after:rounded-card hover:underline"
             >
               {card.link.label}
               <span className="sr-only">

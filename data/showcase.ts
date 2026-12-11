@@ -34,9 +34,12 @@ function sample(slug: string): ShowcaseCard {
   return { ...entry, status: "Sample", link: { href: "/contact", label: "Ask for one like this" } };
 }
 
-/** Three columns, top card then bottom card. */
-export const columns: ShowcaseCard[][] = [
-  [real("gameverse"), sample("sample-store")],
-  [real("spam-detection"), real("mugisub")],
-  [real("house-price"), sample("sample-cafe")],
+/** In reading order: three across on wide screens. */
+export const showcase: ShowcaseCard[] = [
+  real("gameverse"),
+  real("spam-detection"),
+  real("house-price"),
+  sample("sample-store"),
+  real("mugisub"),
+  sample("sample-cafe"),
 ];
