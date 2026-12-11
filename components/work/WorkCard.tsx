@@ -79,7 +79,7 @@ export function WorkCard({ card, order, start, assembly, assemble }: WorkCardPro
             <p className="flex items-center justify-between gap-3 text-[0.8125rem] text-mute">
               <span className="truncate">
                 {card.category}
-                {card.note && <span className="text-faint"> / {card.note}</span>}
+                {card.note && <span> / {card.note}</span>}
               </span>
               <span className="flex shrink-0 items-center gap-1.5">
                 <span aria-hidden className={cn("size-[7px] rounded-full", dot[card.status])} />

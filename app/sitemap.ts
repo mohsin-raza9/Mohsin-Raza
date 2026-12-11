@@ -1,9 +1,9 @@
 import type { MetadataRoute } from "next";
-import { navLinks } from "@/data/site";
 import { siteUrl } from "@/lib/site-url";
 
+/** Add a route here when its page is built; the holding pages (/work, /about, /contact) are left out. */
+const published = ["/"];
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  return navLinks
-    .filter((link) => !link.href.includes("#"))
-    .map((link) => ({ url: `${siteUrl}${link.href === "/" ? "" : link.href}` }));
+  return published.map((path) => ({ url: `${siteUrl}${path === "/" ? "" : path}` }));
 }

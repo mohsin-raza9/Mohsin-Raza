@@ -17,7 +17,8 @@
   --color-ink: #0b0b0b;
   --color-soft: #3a3a38;
   --color-mute: #6e6d6a;
-  --color-faint: #a3a29e;
+  --color-mute-deep: #595957; /* small text that can sit on the frosted header over the dark footer */
+  --color-faint: #878682; /* 3:1 or better on every section background, for the grey half of headings */
   --color-on-dark: #ededeb;
   --color-on-dark-mute: #9c9b97;
 
@@ -46,13 +47,13 @@
   --text-lead--line-height: 1.6;
   --text-h3: clamp(1.375rem, 2vw, 1.625rem);
   --text-h3--line-height: 1.15;
-  --text-h3--letter-spacing: -0.03em;
+  --text-h3--letter-spacing: -0.042em;
   --text-h2: clamp(2.25rem, 4.8vw, 4rem);
   --text-h2--line-height: 1.02;
-  --text-h2--letter-spacing: -0.04em;
+  --text-h2--letter-spacing: -0.045em;
   --text-hero: clamp(2.625rem, 6vw, 5.25rem);
   --text-hero--line-height: 0.98;
-  --text-hero--letter-spacing: -0.045em;
+  --text-hero--letter-spacing: -0.055em;
 
   /* Spacing: Tailwind's 4 px scale, plus the section rhythm */
   --spacing-section: clamp(4.5rem, 9vw, 7.5rem);

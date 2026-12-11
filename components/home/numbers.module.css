@@ -94,8 +94,17 @@
 }
 
 .f .tile {
-  background: var(--color-blue);
+  /* the brand blue, 5% deeper: white text on it then reaches 4.5:1 */
+  background: color-mix(in srgb, var(--color-blue), #000 5%);
   color: var(--color-white);
+}
+
+/* small text on the saturated tiles stays at full white so it keeps 4.5:1 */
+.e .label,
+.f .label,
+.e .caption,
+.f .caption {
+  opacity: 1;
 }
 
 .label {

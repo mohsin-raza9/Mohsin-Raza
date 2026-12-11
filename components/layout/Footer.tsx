@@ -20,7 +20,7 @@ export function Footer() {
       <div className="wrap">
         <div className={styles.top}>
           <Reveal className={styles.intro}>
-            <Link href="/" aria-label={`${site.name}, home`} className="group inline-flex rounded-button-sm">
+            <Link href="/" aria-label={`${site.name} ${site.tagline}, home`} className="group inline-flex rounded-button-sm">
               <Logo background="dark" />
             </Link>
             <h2 className="mt-8 text-[clamp(1.875rem,2.8vw,2.5rem)]">

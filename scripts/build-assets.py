@@ -141,11 +141,11 @@ def logo_files() -> None:
         d = face.path(placed, lambda gx: (scale, 0, 0, -scale, x + (gx - left) * scale, baseline))
         return d, x + (right - left) * scale
 
-    name_d, name_end = line(name, "Mohsin", 22.7, -0.035, 61, 24)
+    name_d, name_end = line(name, "Mohsin Raza", 22.7, -0.035, 61, 24)
     sub_d, sub_end = line(sub, TAGLINE, 13.2, 0, 61, 41)
     width = round(max(name_end, sub_end) + 2)
     for file, tile, mono, ink, mute in (
-        ("logo.svg", "#0b0b0b", "#ffffff", "#0b0b0b", "#6e6d6a"),
+        ("logo.svg", "#0b0b0b", "#ffffff", "#0b0b0b", "#595957"),
         ("logo-light.svg", "#ffffff", "#0b0b0b", "#ffffff", "#9c9b97"),
     ):
         Path("public/brand", file).write_text(

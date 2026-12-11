@@ -16,13 +16,16 @@ const geist = localFont({
   display: "swap",
 });
 
-const title = `${site.name} | ${site.role}`;
+const title = `${site.name} | ${site.tagline}`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: { default: title, template: `%s | ${site.name}` },
   description: site.description,
-  openGraph: { title, description: site.description, type: "website", siteName: site.name },
+  alternates: { canonical: "./" },
+  authors: [{ name: site.name }],
+  openGraph: { title, description: site.description, type: "website", siteName: site.name, url: "./", locale: "en" },
+  twitter: { card: "summary_large_image", title, description: site.description },
 };
 
 export const viewport: Viewport = {
@@ -32,7 +35,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={geist.variable} data-scroll-behavior="smooth">
-      <body>
+      <body id="top">
         <noscript>
           <style>{"[data-reveal]{opacity:1!important;transform:none!important;translate:none!important;scale:none!important;rotate:none!important;filter:none!important}"}</style>
         </noscript>
