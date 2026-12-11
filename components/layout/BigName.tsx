@@ -22,13 +22,13 @@ interface Strip {
   seconds: number;
 }
 
-const wide = { height: 112, strips: [{ y: -58, width: 1370, seconds: 34 }] };
+const wide = { height: 155.1, strips: [{ y: -36, width: 1370, seconds: 34 }] };
 
 const stacked = {
-  height: 476,
+  height: 676.7,
   strips: [
-    { y: -8, width: 1230, seconds: 20 },
-    { y: 190, width: 1740, seconds: 26 },
+    { y: -14, width: 1800, seconds: 30 },
+    { y: 275, width: 2520, seconds: 38 },
   ],
 };
 

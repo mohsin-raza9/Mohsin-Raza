@@ -23,19 +23,21 @@
 /* ---------- headline and text entrance ---------- */
 
 /*
- * Each word glides up while it comes into focus, one after another. Focus is
- * quicker than the glide, so a word is already crisp before it has settled.
+ * Timing measured frame by frame from the reference recording: words follow each
+ * other about 50 ms apart, each rises roughly a quarter of a line with an
+ * expo-out curve (fast start, long soft landing) and is sharp again after about
+ * 0.35 s, well before it stops moving.
  */
 .word {
   display: inline-block;
   animation:
-    word-lift 0.75s cubic-bezier(0.33, 1, 0.68, 1) var(--delay) both,
-    word-focus 0.34s ease-out var(--delay) both;
+    word-lift 0.75s var(--ease-expo) var(--delay) both,
+    word-focus 0.36s ease-out var(--delay) both;
 }
 
 @keyframes word-lift {
   from {
-    translate: 0 0.5em;
+    translate: 0 0.24em;
   }
 }
 
@@ -43,12 +45,12 @@
 @keyframes word-focus {
   from {
     opacity: 0;
-    filter: blur(8px);
+    filter: blur(9px);
   }
 }
 
 .rise {
-  animation: rise 0.7s var(--ease-brand) var(--delay, 0s) both;
+  animation: rise 0.6s var(--ease-expo) var(--delay, 0s) both;
 }
 
 @keyframes rise {
@@ -106,7 +108,7 @@
 
 @keyframes float {
   50% {
-    translate: 0 -8px;
+    translate: 0 -13px;
   }
 }
 
@@ -121,8 +123,9 @@
     var(--shadow-fan),
     inset 0 1px #ffffff59;
   transition:
-    translate 0.45s var(--ease-brand),
-    scale 0.45s var(--ease-brand);
+    translate 0.55s cubic-bezier(0.22, 1.25, 0.36, 1),
+    rotate 0.55s cubic-bezier(0.22, 1.25, 0.36, 1),
+    scale 0.55s cubic-bezier(0.22, 1.25, 0.36, 1);
 }
 
 .art {
@@ -150,9 +153,11 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
+  /* Lifts out of the fan, straightens up and settles with a small overshoot. */
   .slot:hover .face {
-    translate: 0 -26px;
-    scale: 1.07;
+    translate: 0 -54px;
+    rotate: calc(var(--h) * -4deg);
+    scale: 1.1;
   }
 
   .slot:hover .caption {

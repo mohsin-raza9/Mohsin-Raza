@@ -8,12 +8,12 @@
 }
 
 .wide {
-  aspect-ratio: 1000 / 112;
+  aspect-ratio: 1000 / 155.1;
   mask-image: url("/brand/footer-name.svg");
 }
 
 .stacked {
-  aspect-ratio: 1000 / 476;
+  aspect-ratio: 1000 / 676.7;
   mask-image: url("/brand/footer-name-stacked.svg");
 }
 
