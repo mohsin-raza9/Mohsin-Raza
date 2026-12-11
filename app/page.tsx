@@ -1,5 +1,7 @@
 import { Hero } from "@/components/hero/Hero";
+import { Numbers } from "@/components/home/Numbers";
 import { Services } from "@/components/home/Services";
+import { Toolkit } from "@/components/home/Toolkit";
 import { TrustStrip } from "@/components/home/TrustStrip";
 import { SelectedWork } from "@/components/work/SelectedWork";
 
@@ -10,6 +12,8 @@ export default function HomePage() {
       <TrustStrip />
       <Services />
       <SelectedWork />
+      <Numbers />
+      <Toolkit />
     </>
   );
 }

@@ -16,7 +16,7 @@ pnpm lint
 The site is being rebuilt one phase at a time. See [IMPLEMENTATION_PLAN.md](./IMPLEMENTATION_PLAN.md)
 for the phases and [DESIGN_REFERENCE.md](./DESIGN_REFERENCE.md) for the design values.
 
-Done so far: design foundation, logo and navigation (Phase 1), the hero (Phase 2), the tool strip, statement and services (Phase 3), and Selected work (Phase 4). `/style-guide` shows the
+Done so far: design foundation, logo and navigation (Phase 1), the hero (Phase 2), the tool strip, statement and services (Phase 3), Selected work (Phase 4), and the numbers bento with the technology toolkit (Phase 5). `/style-guide` shows the
 colours, type, buttons and logo.
 
 ## Structure
@@ -27,12 +27,12 @@ components/
   brand/             logo mark, wordmark and their paths
   art/               the illustrations shared by the hero and the project cards
   hero/              headline, card fan, floating labels, background
-  home/              tool strip, statement, service cards and their artwork
+  home/              tool strip, statement, services, numbers bento and toolkit
   work/              Selected work: project cards and their scroll assembly
   layout/            header, desktop pill nav, mobile menu
-  motion/            word reveal, fade-up, reduced-motion switch
+  motion/            word reveal, fade-up, pop-in, reduced-motion switch
   ui/                button, eyebrow pill
-data/                your content (site.ts, projects.ts, showcase.ts)
+data/                your content (site.ts, projects.ts, showcase.ts, toolkit.ts)
 lib/                 motion values and small helpers
 public/brand/        logo files for use outside the site
 ```
@@ -43,5 +43,8 @@ Name, email, links and nav items live in `data/site.ts`.
 
 1. Add it to `projects` in `data/projects.ts` (pick an illustration with `art`, or set `image` to a screenshot).
 2. To show it on the home page, list its slug in `data/showcase.ts`.
+
+The numbers bento counts from `projects` (see `data/numbers.ts`). The toolkit icons are listed in
+`data/toolkit.ts`; logos come from the `simple-icons` package.
 
 Made-up examples go in `samples`, not `projects`. They are labelled "Sample design" on the page and are not counted.
