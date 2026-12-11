@@ -72,7 +72,15 @@
   border: 1px solid rgb(255 255 255 / 0.13);
   transition:
     border-color 0.5s,
-    scale 0.8s var(--ease-brand);
+    scale 0.8s var(--ease-brand),
+    opacity 0.8s ease-out var(--delay, 0s),
+    transform 1s var(--ease-brand) var(--delay, 0s);
+}
+
+/* the rings open outwards the first time the panel is seen */
+.rings:not([data-in]) .ring {
+  opacity: 0;
+  transform: scale(0.82);
 }
 
 /* a small point of colour riding two of the rings */

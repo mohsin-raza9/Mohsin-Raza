@@ -22,7 +22,7 @@ export function CountUp({ value }: { value: number }) {
     const node = ref.current;
     if (!node || !seen || !waiting.current) return;
     const run = animate(0, value, {
-      duration: 1.5,
+      duration: 1.1,
       ease: "easeOut",
       onUpdate: (n) => (node.textContent = String(Math.round(n))),
     });

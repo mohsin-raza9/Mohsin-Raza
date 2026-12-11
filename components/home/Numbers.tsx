@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { motion, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from "framer-motion";
+import { m, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from "framer-motion";
 import { Artwork, type ArtName } from "@/components/art";
 import { Reveal } from "@/components/motion/Reveal";
 import { SplitText } from "@/components/motion/SplitText";
@@ -43,13 +43,13 @@ function Tile({ area, order, assembly, assemble, children }: TileProps) {
   });
 
   return (
-    <motion.div className={styles[area]} style={{ transform }}>
+    <m.div className={styles[area]} style={{ transform }}>
       <Reveal className="h-full">
         <article className={styles.tile} data-art-hover>
           {children}
         </article>
       </Reveal>
-    </motion.div>
+    </m.div>
   );
 }
 
@@ -71,7 +71,7 @@ export function Numbers() {
   const wide = useMedia("(min-width: 56.3125rem)");
   const reduced = useReducedMotion() ?? false;
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.95", "start 0.2"] });
-  const assembly = useSpring(scrollYProgress, { stiffness: 120, damping: 30, mass: 0.4 });
+  const assembly = useSpring(scrollYProgress, { stiffness: 200, damping: 34, mass: 0.35 });
   const fly = { assembly, assemble: wide && !reduced };
   const building = numbers.nextApps.every((app) => app.status === "In progress");
 

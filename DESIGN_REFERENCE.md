@@ -344,7 +344,8 @@ The artwork carries much of the look, so Mohsin's set needs the same energy: fla
 | Giant text | Two lines: a photo-filled headline and an outlined list | The whole sentence on three lines (picture fill, solid with a teal echo, outline) over a moving outlined line | Phase 6 brief; it must not feel like a marquee |
 | Giant text motion | Linear, opposite directions | Lines slide in from opposite sides, rest centred while readable, then part | So the sentence can be read |
 | Giant text size | Set by screen width | Also limited by screen height | The sentence and its caption fit on one screen |
-| Giant text picture | Photograph | Original glossy shapes (`public/type-fill.jpg`) | Own artwork |
+| Giant text picture | Photograph | Original glossy shapes (`public/type-fill.webp`) | Own artwork |
+| Entrance speed | See section 5 | About a third quicker; headings are sharp before they finish moving; footer artwork loops left to right | Asked for after Phase 7 |
 | Closing panel layout | Heading left, email, copy button and button right | Centred heading, one line of text and one button, rings behind | Phase 7 brief |
 | Closing panel light | One blurred conic blob | Four drifting soft lights and a spotlight that follows the mouse | Phase 7 brief asks for subtle lighting and hover effects |
 | Footer shape | Square top | Rounded top, same corners as the panels | To connect it to the rest of the site |

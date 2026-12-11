@@ -1,0 +1,62 @@
+/* Moving illustrations seen through the letters of the name. */
+
+.name {
+  position: relative;
+  overflow: hidden;
+  mask-repeat: no-repeat;
+  mask-size: 100% 100%;
+}
+
+.wide {
+  aspect-ratio: 1000 / 112;
+  mask-image: url("/brand/footer-name.svg");
+}
+
+.stacked {
+  aspect-ratio: 1000 / 476;
+  mask-image: url("/brand/footer-name-stacked.svg");
+}
+
+/* rises into the letters the first time it is seen */
+.lift {
+  position: absolute;
+  inset: 0;
+  transition: translate 0.9s var(--ease-brand);
+}
+
+.name:not([data-in]) .lift {
+  translate: 0 100%;
+}
+
+/* only `transform` moves, so the graphics card does the work */
+.track {
+  position: absolute;
+  left: 0;
+  display: flex;
+  background: var(--color-soft);
+  animation: travel 34s linear infinite;
+  will-change: transform;
+}
+
+.track img {
+  flex: none;
+  width: 50%;
+  height: 100%;
+  max-width: none;
+}
+
+@keyframes travel {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    animation: none;
+    transform: translate3d(-25%, 0, 0);
+  }
+}

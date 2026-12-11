@@ -54,17 +54,17 @@ export function Hero() {
 
         <Headline id="hero-title" />
 
-        <p className={`${styles.rise} mt-6 max-w-[44ch] text-lead text-balance text-mute`} style={delay(0.45)}>
+        <p className={`${styles.rise} mt-6 max-w-[44ch] text-lead text-balance text-mute`} style={delay(0.3)}>
           {site.description}
         </p>
 
         <div className="mt-8 flex flex-wrap justify-center gap-2.5">
-          <div className={styles.rise} style={delay(0.6)}>
+          <div className={styles.rise} style={delay(0.38)}>
             <Button href="/contact" arrow>
               Start a Project
             </Button>
           </div>
-          <div className={styles.rise} style={delay(0.74)}>
+          <div className={styles.rise} style={delay(0.46)}>
             <Button href="/work" variant="line">
               Explore My Work
             </Button>

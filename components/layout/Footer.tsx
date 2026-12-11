@@ -23,7 +23,7 @@ export function Footer() {
             <Link href="/" aria-label={`${site.name}, home`} className="group inline-flex rounded-button-sm">
               <Logo background="dark" />
             </Link>
-            <h2 className="mt-8 text-[clamp(2.25rem,3.4vw,3rem)]">
+            <h2 className="mt-8 text-[clamp(1.875rem,2.8vw,2.5rem)]">
               <span className="block">Let’s build what</span>{" "}
               <span className="block text-on-dark-mute">your business needs.</span>
             </h2>

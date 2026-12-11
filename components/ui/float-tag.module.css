@@ -17,8 +17,8 @@
   line-height: 1.3;
   white-space: nowrap;
   animation:
-    pop 0.7s var(--ease-brand) var(--delay) both,
-    bob 5.5s ease-in-out calc(var(--delay) + 0.7s) infinite;
+    pop 0.5s var(--ease-brand) var(--delay) both,
+    bob 5.5s ease-in-out calc(var(--delay) + 0.5s) infinite;
 }
 
 /* the small pointed tail */

@@ -8,7 +8,7 @@
 .track {
   display: flex;
   width: max-content;
-  animation: slide 38s linear infinite;
+  animation: slide 32s linear infinite;
 }
 
 .marquee:hover .track {

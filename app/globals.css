@@ -132,6 +132,95 @@
   }
 }
 
+/*
+ * Entrances. Components add `data-reveal`; `useReveal` adds `data-in` when the
+ * element reaches the screen (see lib/use-reveal.ts).
+ */
+@layer components {
+  [data-reveal="up"] {
+    transition:
+      opacity 0.55s ease-out var(--delay, 0s),
+      translate 0.7s var(--ease-brand) var(--delay, 0s);
+  }
+
+  [data-reveal="up"]:not([data-in]) {
+    opacity: 0;
+    translate: 0 30px;
+  }
+
+  /* a small overshoot, like a spring */
+  [data-reveal="pop"] {
+    transition:
+      opacity 0.25s ease-out var(--delay, 0s),
+      translate 0.45s cubic-bezier(0.34, 1.5, 0.64, 1) var(--delay, 0s),
+      scale 0.45s cubic-bezier(0.34, 1.5, 0.64, 1) var(--delay, 0s);
+  }
+
+  [data-reveal="pop"]:not([data-in]) {
+    opacity: 0;
+    translate: 0 24px;
+    scale: 0.6;
+  }
+
+  /* headings: focus is quicker than the glide, so words are crisp early */
+  [data-reveal="word"] {
+    transition:
+      opacity 0.3s ease-out var(--delay, 0s),
+      filter 0.34s ease-out var(--delay, 0s),
+      translate 0.65s cubic-bezier(0.33, 1, 0.68, 1) var(--delay, 0s);
+  }
+
+  [data-words]:not([data-in]) [data-reveal="word"] {
+    opacity: 0;
+    translate: 0 0.5em;
+    filter: blur(8px);
+  }
+
+  [data-reveal="chip"] {
+    transition:
+      opacity 0.25s ease-out var(--delay, 0s),
+      scale 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) var(--delay, 0s),
+      rotate 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) var(--delay, 0s);
+  }
+
+  [data-words]:not([data-in]) [data-reveal="chip"] {
+    opacity: 0;
+    scale: 0;
+    rotate: -14deg;
+  }
+
+  [data-reveal="load"] {
+    animation: load-in 0.7s var(--ease-brand) var(--delay, 0s) both;
+  }
+
+  @keyframes load-in {
+    from {
+      opacity: 0;
+      translate: 0 24px;
+    }
+  }
+
+  /* reduced motion: a short fade, nothing moves */
+  @media (prefers-reduced-motion: reduce) {
+    [data-reveal] {
+      transition: opacity 0.3s !important;
+      animation: none !important;
+      translate: none !important;
+      scale: none !important;
+      rotate: none !important;
+      transform: none !important;
+      filter: none !important;
+    }
+  }
+}
+
+/* nothing keeps animating in a section that is off screen (see PauseOffscreen) */
+[data-paused] *,
+[data-paused] *::before,
+[data-paused] *::after {
+  animation-play-state: paused !important;
+}
+
 /* Page container: 1240 px wide at most, 20 px side padding. */
 @utility wrap {
   width: 100%;

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, m, useReducedMotion } from "framer-motion";
 import { Button } from "@/components/ui/Button";
 import { navAction, navLinks, type NavHref } from "@/data/site";
 import { cn } from "@/lib/cn";
@@ -34,12 +34,12 @@ export function MobileMenu({ open, active, onSelect }: MobileMenuProps) {
   return (
     <AnimatePresence>
       {open && (
-        <motion.div
+        <m.div
           id={MOBILE_MENU_ID}
           initial={{ height: 0 }}
           animate={{ height: "auto" }}
           exit={{ height: 0 }}
-          transition={{ duration: still ? 0 : 0.45, ease: EASE }}
+          transition={{ duration: still ? 0 : 0.35, ease: EASE }}
           className="absolute inset-x-0 top-full overflow-hidden border-b border-line bg-white shadow-lift nav:hidden"
         >
           <nav
@@ -65,7 +65,7 @@ export function MobileMenu({ open, active, onSelect }: MobileMenuProps) {
               {navAction.label}
             </Button>
           </nav>
-        </motion.div>
+        </m.div>
       )}
     </AnimatePresence>
   );

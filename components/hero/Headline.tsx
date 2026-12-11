@@ -20,7 +20,7 @@ export function Headline({ id }: { id: string }) {
     <h1 id={id} className="mt-6 text-hero font-semibold max-[24rem]:text-[11vw]">
       {words.map((word, index) => (
         <span key={word.text}>
-          <span className={styles.word} style={{ "--delay": `${0.12 + index * 0.1}s` } as React.CSSProperties}>
+          <span className={styles.word} style={{ "--delay": `${0.08 + index * 0.07}s` } as React.CSSProperties}>
             {word.text}
           </span>{" "}
           {word.after === "break-narrow" && <br className="phone:hidden" />}

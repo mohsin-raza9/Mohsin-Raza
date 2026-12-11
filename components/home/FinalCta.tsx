@@ -1,11 +1,10 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { Reveal } from "@/components/motion/Reveal";
 import { SplitText } from "@/components/motion/SplitText";
 import { Button } from "@/components/ui/Button";
 import { site } from "@/data/site";
-import { EASE } from "@/lib/motion";
+import { useReveal } from "@/lib/use-reveal";
 import styles from "./final-cta.module.css";
 
 /** Ring diameters in rem, inside out. */
@@ -13,6 +12,8 @@ const rings = [27, 43, 60, 78];
 
 /** The last word of the home page: one dark panel, one button. */
 export function FinalCta() {
+  const ringsRef = useReveal<HTMLDivElement>(0);
+
   /* the soft spotlight follows a mouse; touch screens simply do not get it */
   const follow = (event: React.PointerEvent<HTMLDivElement>) => {
     if (event.pointerType !== "mouse") return;
@@ -28,26 +29,18 @@ export function FinalCta() {
           <div aria-hidden className={styles.light} />
           <div aria-hidden className={styles.spot} />
 
-          <motion.div
-            aria-hidden
-            className={styles.rings}
-            initial="hidden"
-            whileInView="shown"
-            viewport={{ once: true }}
-          >
+          <div ref={ringsRef} aria-hidden className={styles.rings}>
             {rings.map((size, index) => (
-              <motion.span
+              <span
                 key={size}
-                data-reveal
+                data-reveal=""
                 className={styles.ring}
-                style={{ width: `${size}rem`, height: `${size}rem` }}
-                variants={{ hidden: { opacity: 0, scale: 0.82 }, shown: { opacity: 1, scale: 1 } }}
-                transition={{ duration: 1.4, delay: index * 0.12, ease: EASE }}
+                style={{ width: `${size}rem`, height: `${size}rem`, "--delay": `${index * 0.08}s` } as React.CSSProperties}
               />
             ))}
             <span className={styles.orbit} style={{ width: `${rings[0]}rem`, height: `${rings[0]}rem` }} />
             <span className={styles.orbitSlow} style={{ width: `${rings[1]}rem`, height: `${rings[1]}rem` }} />
-          </motion.div>
+          </div>
 
           <SplitText
             text="Let’s build something great."

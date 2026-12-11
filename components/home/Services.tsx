@@ -11,7 +11,7 @@ function ServiceCard({ service }: { service: Service }) {
   return (
     <article className="group relative flex h-full flex-col gap-2.5 rounded-card border border-line bg-white p-2.5 pb-2.5 transition-[translate,box-shadow] duration-500 ease-brand hover:shadow-lift motion-safe:hover:-translate-y-1.5">
       <div className="isolate aspect-[4/3] overflow-hidden rounded-image">
-        <div className="size-full transition-[scale] duration-[1200ms] ease-brand motion-safe:group-hover:scale-[1.06]">
+        <div className="size-full transition-[scale] duration-[800ms] ease-brand motion-safe:group-hover:scale-[1.06]">
           <Art />
         </div>
       </div>
