@@ -1,10 +1,32 @@
 import type { Metadata } from "next";
-import { PageStub } from "@/components/layout/PageStub";
-import { site } from "@/data/site";
+import { ContactCta } from "@/components/contact/ContactCta";
+import { ContactForm } from "@/components/contact/ContactForm";
+import { ContactHero } from "@/components/contact/ContactHero";
+import { Faq } from "@/components/contact/Faq";
+import { NextSteps } from "@/components/contact/NextSteps";
 
-/** Holding page: hidden from search until the real page is built (also remove the flag from sitemap.ts). */
-export const metadata: Metadata = { title: "Contact", robots: { index: false, follow: true } };
+export const metadata: Metadata = {
+  title: "Contact",
+  description:
+    "Tell Mohsin Raza about your website, web app, SEO or AI project. Send your details through the form: no account or login needed.",
+  alternates: { canonical: "/contact" },
+  openGraph: { url: "/contact" },
+};
 
 export default function ContactPage() {
-  return <PageStub title="Let's talk" note={`The contact page is built in a later phase. Until then, write to ${site.email}.`} />;
+  return (
+    <>
+      <ContactHero />
+
+      <section aria-label="Send a project enquiry" className="bg-panel py-section">
+        <div className="wrap grid items-start gap-5 desk:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] desk:gap-6">
+          <ContactForm />
+          <NextSteps />
+        </div>
+      </section>
+
+      <Faq />
+      <ContactCta />
+    </>
+  );
 }
