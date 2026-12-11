@@ -3,47 +3,62 @@ import { ArrowRight } from "lucide-react";
 import { cn } from "@/lib/cn";
 
 const variants = {
-  primary: "bg-marigold text-ink [--edge:#a86f00]",
-  light: "bg-white text-ink [--edge:#9aa4cc]",
-  dark: "bg-ink text-white [--edge:#050718]",
+  /** Main action on light backgrounds. */
+  primary: "border-ink bg-ink text-white shadow-button",
+  /** Second action on light backgrounds. */
+  line: "border-line-2 bg-white text-ink shadow-button-line hover:border-ink",
+  /** Main action on dark backgrounds. */
+  light: "border-white bg-white text-ink shadow-button",
+  /** Second action on dark backgrounds. */
+  ghost: "border-soft bg-transparent text-white hover:border-on-dark-mute",
+};
+
+const sizes = {
+  md: "h-12 rounded-button px-[1.375rem] text-[0.9375rem]",
+  sm: "h-10 rounded-button-sm px-4 text-sm",
 };
 
 interface ButtonProps {
   href: string;
   children: React.ReactNode;
   variant?: keyof typeof variants;
+  size?: keyof typeof sizes;
   arrow?: boolean;
   className?: string;
+  onClick?: () => void;
 }
 
-export const buttonClass = (variant: keyof typeof variants = "primary") =>
-  cn(
-    "group inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 py-3 text-[0.95rem] font-semibold",
-    "shadow-[0_4px_0_var(--edge)] transition-[transform,box-shadow] duration-150",
-    "hover:-translate-y-0.5 hover:shadow-[0_6px_0_var(--edge)] active:translate-y-[3px] active:shadow-[0_1px_0_var(--edge)]",
+export function Button({ href, children, variant = "primary", size = "md", arrow, className, onClick }: ButtonProps) {
+  const classes = cn(
+    "group inline-flex items-center justify-center gap-2.5 border font-semibold whitespace-nowrap tracking-[-0.01em]",
+    "transition-[translate,scale,background-color,color,border-color] duration-300 ease-brand",
+    "hover:-translate-y-0.5 active:scale-[0.98] motion-reduce:transition-colors motion-reduce:hover:translate-y-0",
     variants[variant],
+    sizes[size],
+    className,
   );
-
-export function ButtonArrow() {
-  return <ArrowRight aria-hidden className="size-4 transition-transform duration-200 group-hover:translate-x-1" />;
-}
-
-export function Button({ href, children, variant = "primary", arrow, className }: ButtonProps) {
-  const external = /^(https?:|mailto:)/.test(href);
   const content = (
     <>
       {children}
-      {arrow && <ButtonArrow />}
+      {arrow && (
+        <ArrowRight
+          aria-hidden
+          className="size-4 transition-transform duration-300 ease-brand group-hover:translate-x-1 motion-reduce:group-hover:translate-x-0"
+        />
+      )}
     </>
   );
-  const classes = cn(buttonClass(variant), className);
 
-  return external ? (
-    <a href={href} className={classes} target={href.startsWith("http") ? "_blank" : undefined} rel="noreferrer">
-      {content}
-    </a>
-  ) : (
-    <Link href={href} className={classes}>
+  if (/^(https?:|mailto:)/.test(href)) {
+    const newTab = href.startsWith("http");
+    return (
+      <a href={href} className={classes} onClick={onClick} target={newTab ? "_blank" : undefined} rel="noreferrer">
+        {content}
+      </a>
+    );
+  }
+  return (
+    <Link href={href} className={classes} onClick={onClick}>
       {content}
     </Link>
   );
