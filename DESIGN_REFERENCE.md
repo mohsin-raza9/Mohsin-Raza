@@ -345,3 +345,8 @@ The artwork carries much of the look, so Mohsin's set needs the same energy: fla
 | Giant text motion | Linear, opposite directions | Lines slide in from opposite sides, rest centred while readable, then part | So the sentence can be read |
 | Giant text size | Set by screen width | Also limited by screen height | The sentence and its caption fit on one screen |
 | Giant text picture | Photograph | Original glossy shapes (`public/type-fill.jpg`) | Own artwork |
+| Closing panel layout | Heading left, email, copy button and button right | Centred heading, one line of text and one button, rings behind | Phase 7 brief |
+| Closing panel light | One blurred conic blob | Four drifting soft lights and a spotlight that follows the mouse | Phase 7 brief asks for subtle lighting and hover effects |
+| Footer shape | Square top | Rounded top, same corners as the panels | To connect it to the rest of the site |
+| Footer columns | Pages, Elsewhere | Pages, Services, Contact and Social | Phase 7 brief |
+| Footer name | Mixed case, photo strip | Capitals, strip of this site's own project art, two lines on phones | Own artwork; one line is too small on a phone |

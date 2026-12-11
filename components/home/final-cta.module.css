@@ -1,0 +1,166 @@
+/*
+ * The closing panel: near black, four soft lights that drift slowly, thin rings
+ * centred behind the words.
+ */
+
+.section {
+  padding-block: 0 clamp(3.5rem, 8vw, 6rem);
+}
+
+.panel {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: clip;
+  /* the vh limit keeps the whole panel on screen on short laptop windows */
+  padding: clamp(4rem, min(10vw, 13vh), 8.5rem) 1.25rem;
+  border-radius: var(--radius-panel);
+  background: var(--color-ink);
+  color: var(--color-white);
+  text-align: center;
+}
+
+.light {
+  position: absolute;
+  inset: -18%;
+  z-index: -3;
+  background:
+    radial-gradient(36% 46% at 16% 84%, rgb(47 107 255 / 0.42), transparent 70%),
+    radial-gradient(32% 42% at 86% 18%, rgb(255 90 31 / 0.28), transparent 70%),
+    radial-gradient(30% 40% at 80% 86%, rgb(15 191 177 / 0.32), transparent 70%),
+    radial-gradient(28% 36% at 18% 14%, rgb(107 76 255 / 0.3), transparent 70%);
+  animation: drift 16s ease-in-out infinite alternate;
+}
+
+.spot {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: radial-gradient(24rem circle at var(--x, 50%) var(--y, 50%), rgb(255 255 255 / 0.11), transparent 68%);
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+
+@media (hover: hover) {
+  .panel:hover .spot {
+    opacity: 1;
+  }
+}
+
+.rings {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  /* the centre of every ring is the centre of the panel */
+  display: grid;
+  place-items: center;
+  grid-template: 100% / 100%;
+}
+
+.ring,
+.orbit,
+.orbitSlow {
+  grid-area: 1 / 1;
+  place-self: center;
+  flex: none;
+  border-radius: 50%;
+}
+
+.ring {
+  border: 1px solid rgb(255 255 255 / 0.13);
+  transition:
+    border-color 0.5s,
+    scale 0.8s var(--ease-brand);
+}
+
+/* a small point of colour riding two of the rings */
+.orbit,
+.orbitSlow {
+  position: relative;
+  animation: turn 22s linear infinite;
+}
+
+.orbitSlow {
+  animation-duration: 38s;
+  animation-direction: reverse;
+}
+
+.orbit::before,
+.orbitSlow::before {
+  content: "";
+  position: absolute;
+  top: -0.25rem;
+  left: calc(50% - 0.25rem);
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--color-orange);
+  box-shadow: 0 0 1rem 0.125rem rgb(255 90 31 / 0.6);
+}
+
+.orbit {
+  rotate: 55deg;
+}
+
+.orbitSlow {
+  rotate: -105deg;
+}
+
+.orbitSlow::before {
+  background: #0fbfb1;
+  box-shadow: 0 0 1rem 0.125rem rgb(15 191 177 / 0.6);
+}
+
+.action {
+  display: inline-block;
+  margin-top: 2.5rem;
+}
+
+.button {
+  height: 3.5rem;
+  padding-inline: 1.75rem;
+  font-size: 1rem;
+}
+
+.button:hover {
+  box-shadow: 0 20px 44px -16px rgb(255 255 255 / 0.55);
+}
+
+/* the rings answer the button */
+.panel:has(.action:hover) .ring {
+  border-color: rgb(255 255 255 / 0.26);
+  scale: 1.035;
+}
+
+@keyframes drift {
+  from {
+    transform: translate3d(-3%, 2%, 0) rotate(-5deg);
+  }
+  to {
+    transform: translate3d(3%, -2%, 0) rotate(5deg);
+  }
+}
+
+@keyframes turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .light,
+  .orbit,
+  .orbitSlow {
+    animation: none;
+  }
+
+  .ring {
+    transition: none;
+  }
+
+  .panel:has(.action:hover) .ring {
+    scale: 1;
+  }
+}

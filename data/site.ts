@@ -4,7 +4,7 @@
  */
 export interface SocialLink {
   label: string;
-  /** Leave empty to hide the link. */
+  /** Leave empty until you have it: it shows as a placeholder, or not at all. */
   href: string;
 }
 
@@ -17,6 +17,10 @@ export interface SiteConfig {
   availability: string;
   location: string;
   email: string;
+  /** For example "+92 3xx xxxxxxx". */
+  phone: string;
+  /** Show "Add your ..." for missing details. Set to false before you share the site. */
+  showPlaceholders: boolean;
   /** Calendly, Cal.com or similar. Leave empty to use email instead. */
   bookingUrl: string;
   /** First month of your first software job, as YYYY-MM. */
@@ -33,11 +37,14 @@ export const site: SiteConfig = {
   availability: "Available for new projects",
   location: "Pakistan",
   email: "mohsin-raza91470@gmail.com",
+  phone: "",
+  showPlaceholders: true,
   bookingUrl: "",
   careerStart: "2025-07",
   socials: [
     { label: "GitHub", href: "https://github.com/mohsin-raza9" },
     { label: "LinkedIn", href: "" },
+    { label: "Instagram", href: "" },
   ],
 };
 
