@@ -33,7 +33,8 @@ export function CookieSettingsLink() {
   );
 }
 
-const FOCUSABLE = 'button:not([disabled]), input:not([disabled]), [href], [tabindex]:not([tabindex="-1"])';
+const FOCUSABLE =
+  'button:not([disabled]), input:not([disabled]), [href], [tabindex]:not([tabindex="-1"])';
 
 /**
  * The cookie notice. Place it as the last child of a `position: relative` card: it floats over the
@@ -48,7 +49,10 @@ export function CookieNotice() {
   const reopened = useConsentSettingsOpen();
   const [shown, setShown] = useState<"notice" | "settings">("notice");
   // the switches start from the saved choice (or off) until the visitor touches one
-  const [edited, setEdited] = useState<{ analytics: boolean; marketing: boolean } | null>(null);
+  const [edited, setEdited] = useState<{
+    analytics: boolean;
+    marketing: boolean;
+  } | null>(null);
   const [expanded, setExpanded] = useState<string | null>(null);
   const [message, setMessage] = useState("");
   const sheet = useRef<HTMLDivElement>(null);
@@ -58,11 +62,23 @@ export function CookieNotice() {
   const view = decided && reopened ? "settings" : shown;
   const dialogOpen = view === "settings" && (consent === null || decided);
   const bannerOpen = consent === null && view === "notice";
-  const draft = edited ?? { analytics: decided ? consent.analytics : false, marketing: decided ? consent.marketing : false };
+  const draft = edited ?? {
+    analytics: decided ? consent.analytics : false,
+    marketing: decided ? consent.marketing : false,
+  };
 
   // the dialog takes focus when it opens, and keeps it inside while it is open
   useEffect(() => {
-    if (dialogOpen) sheet.current?.querySelector<HTMLElement>("[data-autofocus]")?.focus();
+    if (!dialogOpen || !sheet.current) return;
+    sheet.current
+      .querySelector<HTMLElement>("[data-autofocus]")
+      ?.focus({ preventScroll: true });
+    // bring the whole window into view, clear of the sticky header
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    sheet.current.scrollIntoView({
+      block: "nearest",
+      behavior: calm ? "auto" : "smooth",
+    });
   }, [dialogOpen]);
 
   const finish = (analytics: boolean, marketing: boolean, said: string) => {
@@ -87,7 +103,9 @@ export function CookieNotice() {
     if (decided) closeConsentSettings();
     else setShown("notice");
     requestAnimationFrame(() => {
-      const back = opener.current?.isConnected ? opener.current : document.getElementById(REOPEN_ID);
+      const back = opener.current?.isConnected
+        ? opener.current
+        : document.getElementById(REOPEN_ID);
       back?.focus();
     });
   };
@@ -99,7 +117,9 @@ export function CookieNotice() {
       return;
     }
     if (event.key !== "Tab" || !sheet.current) return;
-    const items = [...sheet.current.querySelectorAll<HTMLElement>(FOCUSABLE)].filter((item) => item.offsetParent !== null);
+    const items = [
+      ...sheet.current.querySelectorAll<HTMLElement>(FOCUSABLE),
+    ].filter((item) => item.offsetParent !== null);
     if (items.length === 0) return;
     const first = items[0];
     const last = items[items.length - 1];
@@ -121,12 +141,20 @@ export function CookieNotice() {
   return (
     <>
       <div className={styles.dock} data-open={bannerOpen}>
-        <section className={styles.panel} aria-label="Cookie preferences" inert={!bannerOpen}>
+        <section
+          className={styles.panel}
+          aria-label="Cookie preferences"
+          inert={!bannerOpen}
+        >
           <div className={styles.top}>
             <p className={styles.text}>
               {cookieCopy.text}{" "}
               {/* there is no separate privacy page, so this opens the plain-language settings instead */}
-              <button type="button" onClick={openSettings} className={styles.inline}>
+              <button
+                type="button"
+                onClick={openSettings}
+                className={styles.inline}
+              >
                 {cookieCopy.noticeLink}
               </button>
               .
@@ -141,13 +169,32 @@ export function CookieNotice() {
             </button>
           </div>
           <div className={styles.actions}>
-            <button type="button" onClick={() => finish(false, false, "Optional cookies declined.")} className={styles.btn}>
+            <button
+              type="button"
+              onClick={() => finish(false, false, "Optional cookies declined.")}
+              className={styles.btn}
+            >
               Decline
             </button>
-            <button type="button" onClick={() => finish(true, true, "Cookie preferences saved: all cookies allowed.")} className={styles.btn} data-primary="true">
+            <button
+              type="button"
+              onClick={() =>
+                finish(
+                  true,
+                  true,
+                  "Cookie preferences saved: all cookies allowed.",
+                )
+              }
+              className={styles.btn}
+              data-primary="true"
+            >
               I understand
             </button>
-            <button type="button" onClick={openSettings} className={styles.more}>
+            <button
+              type="button"
+              onClick={openSettings}
+              className={styles.more}
+            >
               Cookie settings
               <ArrowRight aria-hidden />
             </button>
@@ -155,73 +202,112 @@ export function CookieNotice() {
         </section>
       </div>
 
-      <div className={styles.scrim} data-open={dialogOpen} onKeyDown={onKeyDown} onClick={(event) => event.target === event.currentTarget && closeSettings()}>
-        <div className={styles.stick}>
-          <div
-            ref={sheet}
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby={`${uid}-title`}
-            className={styles.sheet}
-            inert={!dialogOpen}
-          >
-            <div className={styles.sheetHead}>
-              <h2 id={`${uid}-title`} className={styles.title}>
-                {cookieCopy.settingsTitle}
-              </h2>
-              <button type="button" onClick={closeSettings} className={styles.close} aria-label="Close cookie settings" data-autofocus="">
-                <X aria-hidden className="size-4" />
-              </button>
-            </div>
-            <div className={styles.sheetBody}>
-              <p className={styles.text}>{cookieCopy.settingsIntro}</p>
-              <h3 className={styles.sub}>Manage consent preferences</h3>
-              <ul className={styles.list}>
-                {rows.map((row) => {
-                  const open = expanded === row.field;
-                  const always = row.field === "necessary";
-                  return (
-                    <li key={row.field} className={styles.row} data-open={open || undefined}>
-                      <div className={styles.rowHead}>
-                        <button
-                          type="button"
-                          className={styles.rowToggle}
-                          aria-expanded={open}
-                          aria-controls={`${uid}-${row.field}`}
-                          onClick={() => setExpanded(open ? null : row.field)}
-                        >
-                          <Plus aria-hidden className={styles.plus} />
-                          {row.name} cookies
-                        </button>
-                        {always ? (
-                          <span className={styles.always}>Always active</span>
-                        ) : (
-                          <input
-                            type="checkbox"
-                            role="switch"
-                            className={styles.switch}
-                            aria-label={`${row.name} cookies`}
-                            checked={draft[row.field]}
-                            onChange={(event) => setEdited({ ...draft, [row.field]: event.target.checked })}
-                          />
-                        )}
-                      </div>
-                      <div id={`${uid}-${row.field}`} className={styles.more2} data-open={open || undefined}>
-                        <p className={styles.hint}>{row.text}</p>
-                      </div>
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-            <div className={styles.sheetFoot}>
-              <button type="button" onClick={() => finish(false, false, "Optional cookies rejected.")} className={styles.btn}>
-                Reject all
-              </button>
-              <button type="button" onClick={() => finish(draft.analytics, draft.marketing, "Cookie preferences saved.")} className={styles.btn} data-primary="true">
-                Confirm my choices
-              </button>
-            </div>
+      <div
+        className={styles.scrim}
+        data-open={dialogOpen}
+        onKeyDown={onKeyDown}
+        onClick={(event) =>
+          event.target === event.currentTarget && closeSettings()
+        }
+      >
+        <div
+          ref={sheet}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby={`${uid}-title`}
+          className={styles.sheet}
+          inert={!dialogOpen}
+        >
+          <div className={styles.sheetHead}>
+            <h2 id={`${uid}-title`} className={styles.title}>
+              {cookieCopy.settingsTitle}
+            </h2>
+            <button
+              type="button"
+              onClick={closeSettings}
+              className={styles.close}
+              aria-label="Close cookie settings"
+              data-autofocus=""
+            >
+              <X aria-hidden className="size-4" />
+            </button>
+          </div>
+          <div className={styles.sheetBody}>
+            <p className={styles.text}>{cookieCopy.settingsIntro}</p>
+            <h3 className={styles.sub}>Manage consent preferences</h3>
+            <ul className={styles.list}>
+              {rows.map((row) => {
+                const open = expanded === row.field;
+                const always = row.field === "necessary";
+                return (
+                  <li
+                    key={row.field}
+                    className={styles.row}
+                    data-open={open || undefined}
+                  >
+                    <div className={styles.rowHead}>
+                      <button
+                        type="button"
+                        className={styles.rowToggle}
+                        aria-expanded={open}
+                        aria-controls={`${uid}-${row.field}`}
+                        onClick={() => setExpanded(open ? null : row.field)}
+                      >
+                        <Plus aria-hidden className={styles.plus} />
+                        {row.name} cookies
+                      </button>
+                      {always ? (
+                        <span className={styles.always}>Always active</span>
+                      ) : (
+                        <input
+                          type="checkbox"
+                          role="switch"
+                          className={styles.switch}
+                          aria-label={`${row.name} cookies`}
+                          checked={draft[row.field]}
+                          onChange={(event) =>
+                            setEdited({
+                              ...draft,
+                              [row.field]: event.target.checked,
+                            })
+                          }
+                        />
+                      )}
+                    </div>
+                    <div
+                      id={`${uid}-${row.field}`}
+                      className={styles.more2}
+                      data-open={open || undefined}
+                    >
+                      <p className={styles.hint}>{row.text}</p>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+          <div className={styles.sheetFoot}>
+            <button
+              type="button"
+              onClick={() => finish(false, false, "Optional cookies rejected.")}
+              className={styles.btn}
+            >
+              Reject all
+            </button>
+            <button
+              type="button"
+              onClick={() =>
+                finish(
+                  draft.analytics,
+                  draft.marketing,
+                  "Cookie preferences saved.",
+                )
+              }
+              className={styles.btn}
+              data-primary="true"
+            >
+              Confirm my choices
+            </button>
           </div>
         </div>
       </div>

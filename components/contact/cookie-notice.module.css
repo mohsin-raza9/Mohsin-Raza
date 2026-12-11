@@ -168,10 +168,18 @@
 
 /* ---------- settings dialog ---------- */
 
+/*
+ * The scrim dims the card. The window inside it is sticky: it stays centred in
+ * the screen below the header while the card scrolls, and leaves with the card.
+ */
 .scrim {
   position: absolute;
   inset: 0;
   z-index: 30;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 1.25rem 1rem;
   border-radius: inherit;
   background: rgb(11 11 11 / 0.55);
   opacity: 0;
@@ -189,27 +197,25 @@
     visibility 0s;
 }
 
-/* a window as tall as the screen that stays put while the card scrolls under it */
-.stick {
-  position: sticky;
-  top: 4.5rem;
-  display: grid;
-  height: calc(100svh - 4.5rem);
-  place-items: center;
-  padding: 1rem;
-  pointer-events: none;
+/* while the window is open the sticky header turns solid, so the dimmed card cannot show through it */
+:global(body):has(.scrim[data-open="true"]) :global(header.sticky) {
+  background-color: var(--color-white);
 }
 
 .sheet {
+  position: sticky;
+  /* centred in the screen below the 4.5rem header for a window about 30rem tall */
+  top: calc(4.5rem + max(1rem, (100svh - 4.5rem - 30rem) / 2));
   display: flex;
   width: 100%;
   max-width: 38rem;
-  max-height: 100%;
+  max-height: calc(100svh - 4.5rem - 2rem);
   flex-direction: column;
   border-radius: 1.125rem;
   background: var(--color-white);
   box-shadow: 0 30px 80px -20px rgb(0 0 0 / 0.5);
-  pointer-events: auto;
+  /* scrollIntoView keeps the window clear of the sticky header and the screen's bottom edge */
+  scroll-margin: 5.5rem 0 1.5rem;
   translate: 0 1rem;
   transition: translate 0.5s var(--ease-expo);
 }
@@ -404,8 +410,22 @@
     padding: 1.125rem;
   }
 
+  .top {
+    gap: 0.5rem;
+  }
+
   .text {
-    font-size: 0.875rem;
+    font-size: 0.8125rem;
+    line-height: 1.55;
+  }
+
+  .close {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .actions {
+    margin-top: 1rem;
   }
 
   .btn,
