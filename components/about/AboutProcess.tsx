@@ -8,7 +8,7 @@ import { aboutProcess } from "@/data/about";
 import { useReveal } from "@/lib/use-reveal";
 import styles from "./about-process.module.css";
 
-/** How a project runs, in three steps under a line that draws itself across as the section comes into view. */
+/** How a project runs, in three stages (Week 1, Weeks 2-4, Days 31-60) under a line that draws itself across as the section comes into view. */
 export function AboutProcess() {
   /* `data-in` lands on the track when it is on screen; the CSS draws the line from it */
   const track = useReveal<HTMLDivElement>(0.3);
@@ -30,12 +30,12 @@ export function AboutProcess() {
                 <Reveal index={index + 1}>
                   <article className={styles.step}>
                     <p aria-hidden className={styles.head}>
-                      <span className={styles.unit}>{aboutProcess.unit}</span>
+                      <span className={styles.unit}>{stage.unit}</span>
                       <span className={styles.number}>{stage.number}</span>
                     </p>
                     <h3 className="mt-6 text-h3 font-semibold">
                       <span className="sr-only">
-                        {aboutProcess.unit} {stage.number}:{" "}
+                        {stage.unit} {stage.number}:{" "}
                       </span>
                       {stage.title}
                     </h3>

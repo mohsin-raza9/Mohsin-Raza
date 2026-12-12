@@ -5,6 +5,7 @@ import { Reveal } from "@/components/motion/Reveal";
 import { SplitText } from "@/components/motion/SplitText";
 import { aboutProjects, projectKindColor } from "@/data/about";
 import { cn } from "@/lib/cn";
+import { TransportArt } from "./TransportArt";
 import styles from "./about-projects.module.css";
 
 const statusDot = { Live: "bg-green", Completed: "bg-green", "In progress": "bg-yellow" } as const;
@@ -31,6 +32,8 @@ export function AboutProjects() {
                           sizes="(min-width: 1001px) 600px, 100vw"
                           className="object-cover object-top"
                         />
+                      ) : project.art === "transport" ? (
+                        <TransportArt />
                       ) : (
                         <Artwork name={project.art} />
                       )}
@@ -80,16 +83,18 @@ export function AboutProjects() {
                         </ul>
                       </dd>
                     </div>
-                    <div>
-                      <dt>Contribution</dt>
-                      <dd>
-                        <ul className={styles.bullets}>
-                          {project.mine.map((line) => (
-                            <li key={line}>{line}</li>
-                          ))}
-                        </ul>
-                      </dd>
-                    </div>
+                    {project.mine.length > 0 && (
+                      <div>
+                        <dt>Contribution</dt>
+                        <dd>
+                          <ul className={styles.bullets}>
+                            {project.mine.map((line) => (
+                              <li key={line}>{line}</li>
+                            ))}
+                          </ul>
+                        </dd>
+                      </div>
+                    )}
                     {project.team && (
                       <div>
                         <dt>Team</dt>
