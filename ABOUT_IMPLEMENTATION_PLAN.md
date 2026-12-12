@@ -131,3 +131,13 @@ What the reference has, top to bottom, and the plan for Mohsin. Only section 1 i
 8. **Search indexing.** The page stays `noindex` until the full About page exists.
 9. **Layout shift and speed.** The group has fixed dimensions before it animates (no layout shift) and uses no images, only the in-code art, so no extra network requests.
 10. **Header.** The sticky header is 4.5 rem tall; the hero's top padding already accounts for it (same as the home and Contact heroes).
+
+## Phase 3 notes: Introduction and Development Journey
+
+Hero changes asked for after review: label "About Mohsin", the heading "I build websites that rank on Google and bring you orders.", labels @Lahore / AI-Powered Solutions / SEO / Software Engineer, a multicolour top-right gradient on the profile card (kept flat, not 3D-tilted, so its text stays sharp), and "Web · SEO · AI" as the Focus line.
+
+New files: `components/about/AboutIntro.tsx`, `about-intro.module.css`, `AboutJourney.tsx`, `about-journey.module.css`; copy and project picks live in `data/about.ts`. Modified: `app/about/page.tsx` (adds the two sections).
+
+- **Introduction**: heading left, three paragraphs right split by fine rules, then three real projects (Fitness Calculator, GameVerse, Email Spam Detection: a website, a web application and an AI tool, as the text says). Pictures are the existing project illustrations; if a project gets a screenshot via `image` in `data/projects.ts`, it is used instead.
+- **Journey**: three numbered stages under one line that draws itself across, with a dot on it where each stage starts. On phones each stage has its own line, drawn in turn.
+- **Motion**: only the existing system (`SplitText`, `Reveal`, `useReveal` / `data-in`). The line and dots are CSS transitions in the section's own module, driven by the same `data-in` flag, with the site's easing. Reduced motion shows the finished state at once.

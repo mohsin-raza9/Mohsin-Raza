@@ -29,7 +29,7 @@ const TILT_DEGREES = 11;
 const places = [
   { place: "top-[3%] left-[1%]", delay: 0.7, depth: 30 },
   { place: "top-[11%] right-[0%]", delay: 0.8, depth: 20, tail: "62%" },
-  { place: "bottom-[6%] left-[5%]", delay: 0.9, depth: 42 },
+  { place: "bottom-[6%] left-[10%]", delay: 0.9, depth: 42 },
   { place: "right-[4%] bottom-[20%]", delay: 1, depth: 36, tail: "62%" },
 ] as const;
 
@@ -76,18 +76,24 @@ function TiltedCard({ art, side, still }: { art: ArtName; side: -1 | 1; still: b
   );
 }
 
+/**
+ * The two tilted cards follow the mouse. The profile card is kept out of that
+ * tilt on purpose: a flat card keeps its text sharp at every pixel density.
+ */
 function Group({ x, y, still }: { x: MotionValue<number>; y: MotionValue<number>; still: boolean }) {
-  const rotateY = useTransform(x, [-0.5, 0.5], [-5, 5]);
-  const rotateX = useTransform(y, [-0.5, 0.5], [3.5, -3.5]);
+  const rotateY = useTransform(x, [-0.5, 0.5], [-4, 4]);
+  const rotateX = useTransform(y, [-0.5, 0.5], [2.5, -2.5]);
 
   return (
-    <m.div className="absolute inset-0" style={{ rotateX, rotateY, transformPerspective: 1200 }}>
-      <TiltedCard art={aboutCards.left} side={-1} still={still} />
-      <TiltedCard art={aboutCards.right} side={1} still={still} />
+    <>
+      <m.div className="absolute inset-0" style={{ rotateX, rotateY, transformPerspective: 1200 }}>
+        <TiltedCard art={aboutCards.left} side={-1} still={still} />
+        <TiltedCard art={aboutCards.right} side={1} still={still} />
+      </m.div>
       <Rise delay={0.25} className={styles.centre}>
         <ProfileCard />
       </Rise>
-    </m.div>
+    </>
   );
 }
 
@@ -129,7 +135,7 @@ export function AboutHero() {
           as="h1"
           text={aboutHero.heading}
           faint={aboutHero.faint}
-          className="mt-6 max-w-[12.6em] text-hero font-semibold max-[24rem]:text-[11vw]"
+          className="mt-6 max-w-[10.6em] text-hero font-semibold max-[24rem]:text-[11vw]"
         />
 
         <Rise delay={0.3}>

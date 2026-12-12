@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
 import { AboutHero } from "@/components/about/AboutHero";
+import { AboutIntro } from "@/components/about/AboutIntro";
+import { AboutJourney } from "@/components/about/AboutJourney";
 
 /**
- * Only the hero exists so far, so the page stays hidden from search until the
- * rest is built (then remove the flag here and in sitemap.ts).
+ * Hero, introduction and development journey exist so far, so the page stays
+ * hidden from search until the rest is built (then remove the flag here and in
+ * sitemap.ts).
  */
 export const metadata: Metadata = {
   title: "About",
@@ -13,5 +16,11 @@ export const metadata: Metadata = {
 };
 
 export default function AboutPage() {
-  return <AboutHero />;
+  return (
+    <>
+      <AboutHero />
+      <AboutIntro />
+      <AboutJourney />
+    </>
+  );
 }
