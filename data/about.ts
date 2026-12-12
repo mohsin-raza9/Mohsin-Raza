@@ -4,7 +4,7 @@
  * so they can never disagree with the rest of the site.
  */
 import type { ArtName } from "@/components/art";
-import { getProject } from "@/data/projects";
+import { getProject, type ProjectStatus } from "@/data/projects";
 import { showcase } from "@/data/showcase";
 import { site } from "@/data/site";
 
@@ -115,26 +115,28 @@ export const aboutJourney = {
 export const aboutProcess = {
   heading: "How I get you results:",
   faint: "my 30/60-day plan",
-  /** Small word above each big number. */
-  unit: "Step",
+  /** `unit` is the small word above the big `number`: Week 1, Weeks 2-4, Days 31-60. */
   stages: [
     {
+      unit: "Week",
       number: "1",
       title: "Free audit",
       text: "Speed, SEO, mobile, and what stops people contacting you.",
     },
     {
-      number: "2",
+      unit: "Weeks",
+      number: "2–4",
       title: "Build or fix",
       text: "Fast, clear pages with on-page SEO done properly; booking, WhatsApp, call and checkout where they belong.",
     },
     {
-      number: "3",
+      unit: "Days",
+      number: "31–60",
       title: "Grow",
       text: "Google Search Console, SEO blog content, conversion tweaks, monthly report in plain English.",
     },
   ],
-  /** The line under the three steps. The audit is free because step 1 says so. */
+  /** The line under the three steps. */
   closing: {
     text: "The audit comes first, and it's free.",
     link: { label: "Start with the audit", href: "/contact" },
@@ -154,89 +156,137 @@ export const projectKindColor: Record<ProjectKind, string> = {
   Concept: "var(--color-pink)",
 };
 
-/**
- * The projects to feature, in order. Name, summary, stack, status, links and
- * what I did are all read from data/projects.ts, so they cannot disagree with
- * the Work page. Only what that file has no room for lives here: the kind,
- * three features and the screenshot.
- *
- * Kinds, and what each rests on:
- * - Team project: data/projects.ts marks it as one.
- * - Personal project: no team note, a single author in the repository (GameVerse),
- *   or the project says it belongs to my own ML series (House Price Predictor).
- *   Change a kind to "Freelance project" here if one of these was done for a client.
- *
- * A screenshot goes in public/about/projects/ (4:3 works best). Without one the
- * project's illustration is shown, as on the home page.
- */
-const featuredPlan: {
+/** One featured project, ready to show. Everything the page needs, whichever file it came from. */
+export interface FeaturedProject {
   slug: string;
+  name: string;
+  summary: string;
+  status: ProjectStatus;
+  tags: string[];
+  /** A name from components/art, or "transport" for the drawing in components/about/TransportArt. */
+  art: ArtName | "transport";
   kind: ProjectKind;
   features: [string, string, string];
+  /** What I did. Left empty, the row is hidden. */
+  mine: string[];
+  /** Who else built it, when it is a team project. */
+  team?: string;
+  /** One more line under the summary. */
+  aside?: string;
+  links: { label: string; href: string }[];
+  /** A real screenshot (public/about/projects/, 4:3). Without one the illustration is shown. */
   screenshot?: { src: string; alt: string; caption: string };
-}[] = [
-  {
-    slug: "fitness-calculator",
-    kind: "Team project",
-    features: ["Zone 2 heart-rate calculator", "VO2 max calculator", "Long-form guide on the same page as each tool"],
-    screenshot: {
-      src: "/about/projects/fitness-calculator.webp",
-      alt: "The Fitcalculato home page: a search box and cards for the Zone 2 and VO2 max calculators.",
-      caption: "Screenshot of the live site",
-    },
-  },
-  {
-    slug: "tax-calculator",
-    kind: "Team project",
-    features: ["Single-year and multi-year calculators", "Charts and a PDF report", "Shareable link, and it keeps working offline"],
-    screenshot: {
-      src: "/about/projects/tax-calculator.webp",
-      alt: "The Pakistan salary and income tax calculator, with a form for the fiscal year and monthly salary beside the result panel.",
-      caption: "Screenshot of the running app",
-    },
-  },
-  {
-    slug: "mugisub",
-    kind: "Team project",
-    features: ["Subtitles filed by show, season and episode", "Accounts and downloads", "Admin panel for shows and news"],
-  },
-  {
-    slug: "gameverse",
-    kind: "Personal project",
-    features: ["Featured picks and a continue-playing row", "Categories such as action and racing", "Search, sidebar and mobile navigation"],
-  },
-  {
-    slug: "spam-detection",
-    kind: "Personal project",
-    features: ["Paste an email and get a spam or not-spam answer", "A scikit-learn classifier trained on prepared text", "Runs in the browser as a Streamlit app"],
-  },
-  {
-    slug: "house-price",
-    kind: "Personal project",
-    features: ["Form for bedrooms, bathrooms and living area", "A regression model estimates the price", "Runs in the browser as a Streamlit app"],
-  },
-];
+}
 
+/**
+ * A project from data/projects.ts. Name, summary, stack, status, links and what
+ * I did are read from there, so they cannot disagree with the Work page; only
+ * the kind and the three features are written here.
+ */
+function fromProject(slug: string, kind: ProjectKind, features: [string, string, string]): FeaturedProject {
+  const project = getProject(slug);
+  if (!project) throw new Error(`data/about.ts: no project called "${slug}"`);
+  const { name, summary, status, tags, art, caseStudy, liveUrl, codeUrl } = project;
+
+  /* "Team project: ..." and "Part of ..." lines in the case study say who else built it, not what I did */
+  const build = caseStudy.build;
+  const mine = build.filter((line) => !/^(Team project:|Part of )/.test(line));
+  const teamLine = build.find((line) => line.startsWith("Team project:"))?.replace(/^Team project:\s*/, "");
+  const team = teamLine ? teamLine.charAt(0).toUpperCase() + teamLine.slice(1) : undefined;
+  const aside = build.find((line) => line.startsWith("Part of "));
+
+  /* a demo link only while the project is marked Live, the same rule the home page uses */
+  const links: { label: string; href: string }[] = [];
+  if (status === "Live" && liveUrl) links.push({ label: "Live site", href: liveUrl });
+  if (codeUrl) links.push({ label: "Code on GitHub", href: codeUrl });
+
+  return { slug, name, summary, status, tags, art, kind, features, mine, team, aside, links };
+}
+
+/**
+ * Transport Hub is not in data/projects.ts yet, so it is described here, from the
+ * repository's own README. What is left out is not on record: what I built in it,
+ * and whether it is finished. Add a `mine` list once that is written down, and
+ * change `status` if it is no longer in progress. Move the whole entry to
+ * data/projects.ts when the Work page is built.
+ */
+const transportHub: FeaturedProject = {
+  slug: "transport-hub",
+  name: "Transport Hub",
+  summary: "A transportation platform with Google Maps routes, secure sign-in and separate dashboards for users, drivers and admins.",
+  status: "In progress",
+  tags: ["Next.js", "TypeScript", "Prisma", "PostgreSQL", "Google Maps"],
+  art: "transport",
+  kind: "Team project",
+  features: ["Google Maps route and location views", "Sign-in with Google or email", "Separate dashboards for users, drivers and admins"],
+  mine: [],
+  aside: "Built as a Final Year Project.",
+  links: [{ label: "Code on GitHub", href: "https://github.com/mohsin-raza9/transport-hub1" }],
+};
+
+/**
+ * The projects to feature, in order.
+ *
+ * Kinds, and what each rests on:
+ * - MugiSub, Tax Calculator: data/projects.ts marks them as team projects.
+ * - Transport Hub: a Final Year Project in a shared organisation, with commits by another developer.
+ *   Change it to "Freelance project" or "Personal project" here if that is wrong.
+ */
 export const aboutProjects = {
   heading: "Real projects.",
   faint: "Practical solutions.",
-  items: featuredPlan.map(({ slug, kind, features, screenshot }) => {
-    const project = getProject(slug);
-    if (!project) throw new Error(`data/about.ts: no project called "${slug}"`);
-    const { name, summary, status, tags, art, caseStudy, liveUrl, codeUrl } = project;
-
-    /* "Team project: ..." and "Part of ..." lines in the case study say who else built it, not what I did */
-    const build = caseStudy.build;
-    const mine = build.filter((line) => !/^(Team project:|Part of )/.test(line));
-    const teamLine = build.find((line) => line.startsWith("Team project:"))?.replace(/^Team project:\s*/, "");
-    const team = teamLine ? teamLine.charAt(0).toUpperCase() + teamLine.slice(1) : undefined;
-    const aside = build.find((line) => line.startsWith("Part of "));
-
-    /* a demo link only while the project is marked Live, the same rule the home page uses */
-    const links: { label: string; href: string }[] = [];
-    if (status === "Live" && liveUrl) links.push({ label: "Live site", href: liveUrl });
-    if (codeUrl) links.push({ label: "Code on GitHub", href: codeUrl });
-
-    return { slug, name, summary, status, tags, art, kind, features, mine, team, aside, links, screenshot };
-  }),
+  items: [
+    fromProject("mugisub", "Team project", ["Subtitles filed by show, season and episode", "Accounts and downloads", "Admin panel for shows and news"]),
+    transportHub,
+    fromProject("tax-calculator", "Team project", ["Single-year and multi-year calculators", "Charts and a PDF report", "Shareable link, and it keeps working offline"]),
+  ] satisfies FeaturedProject[],
 };
+
+/* ---------- Websites I've built ---------- */
+
+/**
+ * Names that scroll across the page. Each one links where its project lives:
+ * the live site while a project is marked Live, else its code, else the Work page
+ * (the same rule the home page uses). Add a name here, or a project to
+ * data/projects.ts and its slug to `websiteSlugs`.
+ */
+const websiteSlugs = [
+  "fitness-calculator",
+  "tax-calculator",
+  "mugisub",
+  "gameverse",
+  "appna",
+  "spam-detection",
+  "house-price",
+  "python-tools",
+  "telemetry",
+] as const;
+
+const fromData = websiteSlugs.map((slug) => {
+  const project = getProject(slug);
+  if (!project) throw new Error(`data/about.ts: no project called "${slug}"`);
+  const { name, status, liveUrl, codeUrl } = project;
+  return { name, href: (status === "Live" && liveUrl) || codeUrl || "/work" };
+});
+
+export const aboutWebsites = {
+  heading: "Websites",
+  faint: "I've built",
+  /** Transport Hub goes in after the first four so the list mixes sites, apps and tools. */
+  items: [...fromData.slice(0, 3), { name: transportHub.name, href: transportHub.links[0].href }, ...fromData.slice(3)],
+  next: { text: "Want yours on this list?", link: { label: "Tell me about your business", href: "/contact" } },
+};
+
+/* ---------- Why business owners work with me ---------- */
+
+export const aboutWhy = {
+  heading: "Why business owners",
+  faint: "work with me",
+  reasons: [
+    { title: "Clear English", text: "Updates you can read in a minute, no jargon." },
+    { title: "Your time zone", text: "I work around UK, EU and Australian hours." },
+    { title: "Results, not just code", text: "Every page is built to rank and convert." },
+    { title: "I stay after launch", text: "Fixes, updates and advice when you need them." },
+  ],
+  next: { text: "Sound like what you need?", link: { label: "Get in touch", href: "/contact" } },
+} as const;

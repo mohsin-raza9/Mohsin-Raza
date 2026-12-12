@@ -1,0 +1,103 @@
+/*
+ * About, why business owners work with me. Four rows split by fine rules: a small
+ * number, a large title and one sentence. On a phone the sentence drops under the title.
+ */
+
+.section {
+  border-top: 1px solid var(--color-line);
+  padding-block: var(--spacing-section);
+}
+
+.title {
+  max-width: 18ch;
+  margin-bottom: clamp(2.25rem, 5vw, 3.75rem);
+}
+
+.list {
+  border-bottom: 1px solid var(--color-line);
+}
+
+.list > li {
+  border-top: 1px solid var(--color-line);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 2.75rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: 0 1rem;
+  padding-block: clamp(1.25rem, 2.6vw, 1.875rem);
+}
+
+.number {
+  color: var(--color-mute);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.row h3 {
+  font-size: clamp(1.5rem, 2.6vw, 2.125rem);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+}
+
+.row p {
+  grid-column: 2;
+  margin-top: 0.5rem;
+  color: #3a3a38;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+@media (min-width: 47.5625rem) {
+  .row {
+    grid-template-columns: 4.375rem minmax(0, 1fr) minmax(0, 1.3fr);
+  }
+
+  .row p {
+    grid-column: auto;
+    margin-top: 0;
+  }
+}
+
+/* ---------- the line under the list ---------- */
+
+.next {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+  margin-top: clamp(2.25rem, 5vw, 3.5rem);
+  color: #3a3a38;
+  font-size: 1.0625rem;
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 2.75rem;
+  color: var(--color-ink);
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.cta svg {
+  transition: transform 0.3s var(--ease-brand);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cta:hover svg {
+    transform: translateX(4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cta svg {
+    transition: none;
+  }
+}

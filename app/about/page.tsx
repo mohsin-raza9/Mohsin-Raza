@@ -4,9 +4,11 @@ import { AboutIntro } from "@/components/about/AboutIntro";
 import { AboutJourney } from "@/components/about/AboutJourney";
 import { AboutProcess } from "@/components/about/AboutProcess";
 import { AboutProjects } from "@/components/about/AboutProjects";
+import { AboutWebsites } from "@/components/about/AboutWebsites";
+import { AboutWhy } from "@/components/about/AboutWhy";
 
 /**
- * Hero, introduction, development journey, process and featured projects exist so far, so the page stays
+ * Hero up to the "why work with me" section exist so far, so the page stays
  * hidden from search until the rest is built (then remove the flag here and in
  * sitemap.ts).
  */
@@ -25,6 +27,8 @@ export default function AboutPage() {
       <AboutJourney />
       <AboutProcess />
       <AboutProjects />
+      <AboutWebsites />
+      <AboutWhy />
     </>
   );
 }
