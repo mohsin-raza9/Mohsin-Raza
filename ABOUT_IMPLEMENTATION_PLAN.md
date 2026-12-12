@@ -175,3 +175,17 @@ New files: `AboutTools.tsx`, `AboutEducation.tsx`, `AboutCta.tsx` with a CSS mod
 
 **Closing black section.** Left-aligned, near-black, a two-tone question ("orders?" in grey), one line of text, three buttons (Book my free audit, WhatsApp me, Email, using the existing `Button`) and a row of small links (phone, LinkedIn, GitHub), all from `data/site.ts`. The footer has its own rounded top, so the section runs 3 rem under it (negative bottom margin, same radius value) and the footer's corners show black instead of white; the two read as one block.
 
+
+## Phase 9 notes: final quality audit
+
+Scope: the whole About page (Hero to closing black section) against the reference, at 1440, 1280, 1024, 768, 390 and 360 px. Only About code may change; the Navbar, Footer, global CSS, motion configs, Home, Services, Work and Contact stay as they are.
+
+**Fixed.** The "Code on GitHub" links in Featured projects were 131 x 23 px, under the 24 px minimum target size (WCAG 2.5.8). `about-projects.module.css` now gives `.links a` a `min-block-size` of 1.5 rem; the row grows by 1 px and nothing else moves. This was the only real defect found.
+
+**Checked and left alone.**
+- No horizontal overflow at any of the six widths, nothing positioned off screen, no text spilling out of its box, no console errors or warnings.
+- Heading metrics match the reference exactly (h2 64 px / 65.28 / -2.88 px / 600; hero 81.96 px; closing section 90.16 px), section padding is 120 px top and bottom on every section, hover transitions are 0.25 s (logos, links) and 0.3 s (buttons) with the site's own easing. Section heights match where the content matches (Websites 602 px, Why 925 px); Tools is 6 px shorter, Education is shorter because it has three certificates instead of five, and the closing section is shorter on purpose (smaller bottom padding).
+- At 360 px the "Learning, building / and moving / forward." heading ends on one word. The shared type scale cannot be changed here and the line stays inside the screen, so it is left as it is.
+- The three "View" links in the Introduction draw their focus ring on the whole card (`::after`), so the link itself shows `outline: none` by design; the ring is visible when tabbing.
+- `footer-fill.webp` appears as "not loaded" only in the copies of the Footer image that are hidden at the current width (lazy, `display: none`); the visible copy loads. Footer code is untouched.
+- Lighthouse /about: desktop 100 / 100 / 100 (performance, accessibility, best practices), mobile 98-99 / 100 / 100, CLS 0. The SEO score is 66 only because the page is still `noindex` (`is-crawlable`), which is intentional until the page is approved.
