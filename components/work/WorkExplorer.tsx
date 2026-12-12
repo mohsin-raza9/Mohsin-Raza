@@ -5,45 +5,13 @@ import { AnimatePresence, m } from "framer-motion";
 import { Reveal } from "@/components/motion/Reveal";
 import { cn } from "@/lib/cn";
 import { ALL_FILTER, applyFilter } from "@/lib/work/filters";
-import { work, workFilterRules, workFilters, type WorkProject } from "@/data/work";
+import { work, workFilterRules, workFilters } from "@/data/work";
+import { ProjectCard } from "./ProjectCard";
 import styles from "./work-filters.module.css";
-
-const statusDot = { Live: "bg-green", Completed: "bg-green", "In progress": "bg-yellow" } as const;
-
-/** One project in the list. The full project card is built in the next step. */
-function ProjectTile({ project, index }: { project: WorkProject; index: number }) {
-  return (
-    <li className={styles.item}>
-      <Reveal index={index} className={styles.tile}>
-        <article className="flex h-full flex-col">
-          <p className="flex items-center justify-between gap-3 text-[0.8125rem] text-mute">
-            <span className="truncate">
-              {project.type}
-              {project.note && <span> / {project.note}</span>}
-            </span>
-            <span className="flex shrink-0 items-center gap-1.5">
-              <span aria-hidden className={cn("size-[7px] rounded-full", statusDot[project.status])} />
-              {project.status}
-            </span>
-          </p>
-          <h3 className="mt-2 text-h3 font-semibold">{project.name}</h3>
-          <p className="mt-1.5 text-[0.9375rem] leading-6 text-mute">{project.summary}</p>
-          <ul aria-label="Technologies" className="mt-auto flex flex-wrap gap-1.5 pt-4">
-            {project.technologies.map((technology) => (
-              <li key={technology} className="rounded-chip border border-line bg-white px-2.5 py-[0.3125rem] text-xs font-medium">
-                {technology}
-              </li>
-            ))}
-          </ul>
-        </article>
-      </Reveal>
-    </li>
-  );
-}
 
 /**
  * The filter pills and the projects under them. Choosing a pill swaps the list without a page
- * load: the old list fades out, the new tiles rise in one after another, and the section
+ * load: the old list fades out, the new cards rise in one after another, and the section
  * eases to its new height so the footer glides instead of jumping.
  */
 export function WorkExplorer() {
@@ -108,7 +76,7 @@ export function WorkExplorer() {
                 transition={{ duration: 0.16, ease: "easeIn" }}
               >
                 {shown.map((project, index) => (
-                  <ProjectTile key={project.slug} project={project} index={index} />
+                  <ProjectCard key={project.slug} project={project} index={index} />
                 ))}
               </m.ul>
             </AnimatePresence>

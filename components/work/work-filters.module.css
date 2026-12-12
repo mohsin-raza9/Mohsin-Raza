@@ -101,9 +101,10 @@
   transition: height 0.5s var(--ease-brand);
 }
 
+/* one column on phones, two on tablets, three on desktop; the cards of a row share one height */
 .grid {
   display: grid;
-  gap: 1.125rem;
+  gap: 1.25rem;
 }
 
 @media (min-width: 35.0625rem) {
@@ -116,17 +117,6 @@
   .grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-}
-
-.item {
-  display: flex;
-}
-
-.tile {
-  flex: 1;
-  border-radius: var(--radius-card);
-  background: var(--color-panel);
-  padding: 1.25rem 1.25rem 1.375rem;
 }
 
 .empty {

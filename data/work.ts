@@ -23,6 +23,9 @@ export type ProjectType =
   | "Desktop app"
   | "SEO website";
 
+/** What a card says about where a project stands. "Concept" is for a project that is only an idea or a design. */
+export type WorkStatus = ProjectStatus | "Concept";
+
 export interface WorkProject {
   slug: string;
   name: string;
@@ -31,10 +34,12 @@ export interface WorkProject {
   summary: string;
   /** Illustration from components/art; shown whenever there is no screenshot. */
   art: ArtName;
+  /** A drawing that is not in the art kit and replaces `art` on the card: "transport" is components/about/TransportArt. */
+  picture?: "transport";
   /** Optional screenshot, for example "/renders/my-file.png" (4:3 works best). */
   image?: string;
   technologies: string[];
-  status: ProjectStatus;
+  status: WorkStatus;
   type: ProjectType;
   /** For example "Team project". */
   note?: string;
@@ -65,10 +70,12 @@ const TYPE_OF_CATEGORY: Record<Category, ProjectType> = {
  * The fields data/projects.ts does not have, by slug. Add `year`, `country`, `caseStudyUrl` or
  * `clientSite` here only once they are confirmed: the numbers and the filters count them.
  */
-const extras: Record<string, Partial<Pick<WorkProject, "type" | "year" | "country" | "caseStudyUrl" | "clientSite">>> = {
+const extras: Record<string, Partial<Pick<WorkProject, "type" | "picture" | "year" | "country" | "caseStudyUrl" | "clientSite">>> = {
   "spam-detection": { type: "Machine learning app" },
   "house-price": { type: "Machine learning app" },
   telemetry: { type: "Data automation" },
+  // data/projects.ts needs a name from the art kit, which has no transport drawing; the About page has one
+  "transport-hub": { picture: "transport" },
 };
 
 function toWorkProject(project: Project): WorkProject {
@@ -80,6 +87,7 @@ function toWorkProject(project: Project): WorkProject {
     category,
     summary,
     art,
+    picture: more.picture,
     image,
     technologies: tags,
     status,
