@@ -189,3 +189,7 @@ Scope: the whole About page (Hero to closing black section) against the referenc
 - The three "View" links in the Introduction draw their focus ring on the whole card (`::after`), so the link itself shows `outline: none` by design; the ring is visible when tabbing.
 - `footer-fill.webp` appears as "not loaded" only in the copies of the Footer image that are hidden at the current width (lazy, `display: none`); the visible copy loads. Footer code is untouched.
 - Lighthouse /about: desktop 100 / 100 / 100 (performance, accessibility, best practices), mobile 98-99 / 100 / 100, CLS 0. The SEO score is 66 only because the page is still `noindex` (`is-crawlable`), which is intentional until the page is approved.
+
+## Indexing
+
+After the About page was merged, the `noindex` flag was removed from `/about`, `/work` and `/style-guide` (no page sets `robots` any more; `app/robots.ts` already allows everything). The earlier notes above that say the page stays `noindex` describe the state during the phases. `app/sitemap.ts` still lists only `/` and `/contact`.
