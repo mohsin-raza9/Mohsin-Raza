@@ -177,6 +177,8 @@
   display: inline-flex;
   align-items: center;
   gap: 0.25rem;
+  /* the target stays at least 24px tall (WCAG 2.5.8); the text line alone is 23px */
+  min-block-size: 1.5rem;
   font-weight: 600;
   text-underline-offset: 4px;
 }
