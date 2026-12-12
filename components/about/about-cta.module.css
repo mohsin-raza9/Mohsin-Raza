@@ -1,0 +1,65 @@
+/*
+ * About, the closing black section: a large two-tone question, one line of text,
+ * three buttons and a row of small links. It runs under the footer's rounded top
+ * so the two read as one black block.
+ */
+
+.section {
+  /* the footer's corner radius (components/layout/footer.module.css) */
+  --foot-radius: clamp(1.75rem, 4vw, 3rem);
+  --pad: clamp(5rem, 10vw, 8.75rem);
+  /* the footer adds its own top padding, so less is needed below the links than above the heading */
+  --pad-bottom: clamp(2rem, 4vw, 3.5rem);
+
+  padding-block: var(--pad) calc(var(--pad-bottom) + var(--foot-radius));
+  /* the footer is drawn over the last stretch of this section, so its corners show black, not white */
+  margin-bottom: calc(-1 * var(--foot-radius));
+  background: var(--color-ink);
+  color: var(--color-white);
+}
+
+.title {
+  max-width: 14ch;
+  font-size: clamp(2.625rem, 6.6vw, 6rem);
+  font-weight: 600;
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+}
+
+.text {
+  margin-block: 1.375rem 1.875rem;
+  color: var(--color-on-dark);
+  font-size: clamp(1.125rem, 1.6vw, 1.3125rem);
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+}
+
+.more {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+  margin-top: 1.375rem;
+  font-size: 0.9375rem;
+}
+
+.more a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--color-on-dark-mute);
+  transition: color 0.25s var(--ease-brand);
+}
+
+.more a:hover {
+  color: var(--color-white);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .more a {
+    transition: none;
+  }
+}

@@ -6,6 +6,7 @@
 import type { ArtName } from "@/components/art";
 import { getProject, type ProjectStatus } from "@/data/projects";
 import { showcase } from "@/data/showcase";
+import type { ToolIconName } from "@/data/tool-icons";
 import { site } from "@/data/site";
 
 export const aboutHero = {
@@ -290,3 +291,93 @@ export const aboutWhy = {
   ],
   next: { text: "Sound like what you need?", link: { label: "Get in touch", href: "/contact" } },
 } as const;
+
+/* ---------- The tools behind the work ---------- */
+
+export interface ToolGroup {
+  title: string;
+  /** Four logos from data/tool-icons.ts, shown big above the names. */
+  icons: [ToolIconName, ToolIconName, ToolIconName, ToolIconName];
+  tools: string[];
+}
+
+export const aboutTools = {
+  heading: "The tools",
+  faint: "behind the work.",
+  /** Under the heading, on the right. The second sentence follows the third stage of the journey. */
+  note: "Chosen per project. Currently going deeper into AI and full-stack development.",
+  /** Six groups, two per row. */
+  groups: [
+    {
+      title: "Frontend",
+      icons: ["typescript", "react", "nextdotjs", "tailwindcss"],
+      tools: ["TypeScript", "React", "Next.js", "Tailwind CSS", "HTML / CSS"],
+    },
+    {
+      title: "Backend",
+      icons: ["nodedotjs", "python", "fastapi", "django"],
+      tools: ["Node.js", "Python", "FastAPI", "Django", "REST APIs", "Supabase"],
+    },
+    {
+      title: "AI & LLMs",
+      icons: ["googlegemini", "qwen", "tensorflow", "python"],
+      tools: ["Gemini API", "Prompt engineering", "Embeddings", "RAG", "Chatbots", "LSTM", "ARIMA"],
+    },
+    {
+      title: "Data & Cloud",
+      icons: ["postgresql", "mongodb", "firebase", "vercel"],
+      tools: ["PostgreSQL", "MongoDB", "Firebase", "Vercel", "Docker", "CI/CD"],
+    },
+    {
+      /* the logos stand for Search Console, Lighthouse (Core Web Vitals), Analytics and AI search; Ahrefs has no logo in the set */
+      title: "SEO & Tools",
+      icons: ["googlesearchconsole", "lighthouse", "googleanalytics", "perplexity"],
+      tools: ["Google Search Console", "Ahrefs", "Technical SEO", "On-Page SEO", "Core Web Vitals", "AI Search Visibility"],
+    },
+    {
+      title: "Mobile & Tools",
+      icons: ["flutter", "dart", "android", "apple"],
+      tools: ["Flutter", "Dart", "iOS", "Android", "Git", "GitHub"],
+    },
+  ] satisfies ToolGroup[],
+  next: { text: "Not sure what you need?", link: { label: "I'll recommend it in your audit", href: "/contact" } },
+};
+
+/* ---------- Education and certificates ---------- */
+
+export const aboutEducation = {
+  heading: "Education",
+  faint: "and certificates",
+  degree: {
+    /** The small line above the degree. Only what the site already says: Mohsin is studying. */
+    when: "Currently studying",
+    title: "BS Software Engineering",
+    school: "Virtual University of Pakistan",
+  },
+  certificates: [
+    { name: "Python Programming", issuer: "Oasis Infobyte" },
+    { name: "Technology Job Simulation", issuer: "Deloitte Australia" },
+    { name: "McKinsey.org Forward Program", issuer: "McKinsey.org" },
+  ],
+  next: { text: "Have a question first?", link: { label: "Ask me directly", href: "/contact" } },
+} as const;
+
+/* ---------- Closing call to action (black band above the footer) ---------- */
+
+export const aboutCta = {
+  heading: "Is your website bringing you",
+  faint: "orders?",
+  text: "Get a free audit and a clear 30-day plan — no obligation.",
+  primary: { label: "Book my free audit", href: site.bookingUrl || "/contact" },
+  whatsapp: { label: "WhatsApp me", href: `https://wa.me/${site.whatsapp.replace(/\D/g, "")}` },
+  email: { label: "Email", href: `mailto:${site.email}` },
+  /** The small line of links under the buttons: phone, then the social links. */
+  more: [
+    { label: site.whatsapp, href: `tel:${site.whatsapp.replace(/[^\d+]/g, "")}` },
+    /* LinkedIn first, then GitHub, as in the reference */
+    ...site.socials
+      .filter((link) => link.href)
+      .sort((a, b) => Number(b.label === "LinkedIn") - Number(a.label === "LinkedIn"))
+      .map((link) => ({ label: `${link.label} ↗`, href: link.href })),
+  ],
+};

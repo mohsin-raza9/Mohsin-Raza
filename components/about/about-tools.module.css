@@ -1,0 +1,130 @@
+/*
+ * About, the tools behind the work. A heading with a short note on the right, then
+ * six groups in two columns, each under a fine rule. Sizes follow the reference.
+ */
+
+.section {
+  border-top: 1px solid var(--color-line);
+  padding-block: var(--spacing-section);
+}
+
+.head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: end;
+  gap: 1rem 2rem;
+  margin-bottom: clamp(2.25rem, 5vw, 3.75rem);
+}
+
+@media (min-width: 50.0625rem) {
+  .head {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 25rem);
+  }
+}
+
+.note {
+  color: var(--color-mute);
+  font-size: 1.03125rem;
+  line-height: 1.6;
+}
+
+.groups {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: clamp(1.75rem, 5vw, 4rem);
+}
+
+@media (min-width: 45.0625rem) {
+  .groups {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  height: 100%;
+  border-top: 1px solid var(--color-line);
+  padding-block: 1.625rem;
+}
+
+.group h3 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.logos {
+  display: flex;
+  gap: 1.125rem;
+}
+
+.logos svg {
+  width: 1.75rem;
+  height: 1.75rem;
+  fill: var(--color-ink);
+  transition: fill 0.25s var(--ease-brand);
+}
+
+@media (hover: hover) {
+  .logos svg:hover {
+    fill: var(--color-blue);
+  }
+}
+
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+
+.pills li {
+  padding: 0.375rem 0.6875rem;
+  border-radius: 0.5625rem;
+  background: var(--color-panel);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+/* ---------- the line under the groups ---------- */
+
+.next {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+  margin-top: clamp(0.5rem, 2vw, 1.5rem);
+  color: #3a3a38;
+  font-size: 1.0625rem;
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 2.75rem;
+  color: var(--color-ink);
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.cta svg {
+  transition: transform 0.3s var(--ease-brand);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cta:hover svg {
+    transform: translateX(4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logos svg,
+  .cta svg {
+    transition: none;
+  }
+}
