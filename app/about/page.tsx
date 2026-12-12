@@ -1,9 +1,17 @@
 import type { Metadata } from "next";
-import { PageStub } from "@/components/layout/PageStub";
+import { AboutHero } from "@/components/about/AboutHero";
 
-/** Holding page: hidden from search until the real page is built (also remove the flag from sitemap.ts). */
-export const metadata: Metadata = { title: "About", robots: { index: false, follow: true } };
+/**
+ * Only the hero exists so far, so the page stays hidden from search until the
+ * rest is built (then remove the flag here and in sitemap.ts).
+ */
+export const metadata: Metadata = {
+  title: "About",
+  description:
+    "Mohsin Raza is a Full-Stack & AI Developer and Software Engineering student who builds modern websites, web applications and intelligent solutions.",
+  robots: { index: false, follow: true },
+};
 
 export default function AboutPage() {
-  return <PageStub title="About" note="The About page is built in a later phase." />;
+  return <AboutHero />;
 }

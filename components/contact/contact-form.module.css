@@ -6,9 +6,13 @@
 .card {
   --error: #c0261c;
   position: relative;
+  /* the cookie notice layers inside the card and must stay under the site header */
+  isolation: isolate;
   border-radius: var(--radius-panel);
   background: var(--color-white);
-  padding: clamp(1.25rem, 4vw, 2.5rem);
+  /* also read by the cookie notice, which floats over the card's edges */
+  --pad: clamp(1.25rem, 4vw, 2.5rem);
+  padding: var(--pad);
   box-shadow: 0 1px 0 rgb(0 0 0 / 0.03);
 }
 

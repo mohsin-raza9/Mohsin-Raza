@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowUp, ArrowUpRight } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
 import { Reveal } from "@/components/motion/Reveal";
+import { SplitText } from "@/components/motion/SplitText";
 import { services } from "@/data/services";
 import { navLinks, site } from "@/data/site";
 import { BigName } from "./BigName";
@@ -23,10 +24,13 @@ export function Footer() {
             <Link href="/" aria-label={`${site.name} ${site.tagline}, home`} className="group inline-flex rounded-button-sm">
               <Logo background="dark" />
             </Link>
-            <h2 className="mt-8 text-[clamp(1.875rem,2.8vw,2.5rem)]">
-              <span className="block">Let’s build what</span>{" "}
-              <span className="block text-on-dark-mute">your business needs.</span>
-            </h2>
+            <SplitText
+              text="Let’s build what"
+              faint="your business needs."
+              faintClassName="text-on-dark-mute"
+              stacked
+              className="mt-8 text-[clamp(1.875rem,2.8vw,2.5rem)] font-semibold"
+            />
             <p className="mt-5 max-w-[26rem] text-on-dark-mute">{site.description}</p>
           </Reveal>
 

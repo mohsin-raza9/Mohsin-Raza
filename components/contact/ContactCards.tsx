@@ -48,8 +48,8 @@ function CopyButton({ text, what }: { text: string; what: string }) {
         onClick={copy}
         className={cn(
           "inline-flex h-11 min-w-[4.75rem] flex-none items-center justify-center rounded-button-sm border border-line-2 bg-white px-3.5 text-sm font-semibold max-phone:w-11 max-phone:min-w-0 max-phone:px-0",
-          "transition-[border-color,color] duration-300 hover:border-ink",
-          state === "copied" && "border-green text-green hover:border-green",
+          "transition-[background-color,border-color,color] duration-300 ease-brand",
+          state === "copied" ? "border-green text-green" : "hover:border-ink hover:bg-ink hover:text-white focus-visible:border-ink focus-visible:bg-ink focus-visible:text-white",
         )}
       >
         <Icon aria-hidden className="size-4 phone:hidden" />
@@ -77,7 +77,7 @@ function LinkedInGlyph() {
 }
 
 const card =
-  "flex h-full items-center gap-3 rounded-[1.25rem] border border-line bg-white/80 p-3.5 backdrop-blur-sm phone:gap-3.5 phone:p-[1.125rem] transition-[transform,box-shadow,border-color] duration-300 ease-brand motion-safe:hover:-translate-y-0.5 hover:border-line-2 hover:shadow-[0_18px_36px_-22px_rgb(0_0_0/0.35)]";
+  "flex h-full items-center gap-3 rounded-[1.25rem] border border-line bg-white/80 p-3.5 backdrop-blur-sm phone:gap-3.5 phone:p-[1.125rem] transition-[transform,box-shadow,border-color] duration-300 ease-brand motion-safe:hover:-translate-y-1 hover:border-line-2 hover:shadow-[0_22px_40px_-20px_rgb(0_0_0/0.32)]";
 const tile = "grid size-10 flex-none phone:size-[2.875rem] place-items-center rounded-xl text-white max-[23.9375rem]:hidden";
 const label = "text-[0.8125rem] leading-tight text-mute";
 const value = "block text-[0.9rem] leading-snug font-semibold tracking-[-0.01em] phone:text-base";
@@ -105,13 +105,13 @@ export function ContactCards() {
     >
       <li className="tablet:col-span-2 min-[80rem]:col-span-1">
         <Rise delay={0.5} className="h-full">
-          <div className={cn(card, "shadow-[0_18px_36px_-24px_rgb(0_0_0/0.3)]")}>
+          <div className={card}>
             <span aria-hidden className={cn(tile, "bg-ink")}>
               <Mail className="size-[1.375rem]" strokeWidth={1.75} />
             </span>
             <div className="min-w-0 flex-1">
               <p className={label}>Email</p>
-              <a href={`mailto:${site.email}`} className={cn(value, "[overflow-wrap:anywhere] underline-offset-4 hover:underline")}>
+              <a href={`mailto:${site.email}`} className={cn(value, "[overflow-wrap:anywhere]")}>
                 {mailName}@<wbr />
                 {mailDomain}
               </a>
@@ -135,7 +135,7 @@ export function ContactCards() {
                   target="_blank"
                   rel="noreferrer"
                   aria-label={`Chat on WhatsApp: ${site.whatsapp}`}
-                  className={cn(value, "underline-offset-4 hover:underline")}
+                  className={value}
                 >
                   {site.whatsapp}
                 </a>
