@@ -1,0 +1,199 @@
+/*
+ * About, featured projects. One row per project: a picture on one side and the
+ * facts on the other, flipping every row. Below 1001px the picture sits on top.
+ * Each row is split from the last by a fine rule.
+ */
+
+.section {
+  border-top: 1px solid var(--color-line);
+  padding-block: var(--spacing-section);
+}
+
+.list {
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+.row {
+  display: grid;
+  gap: 2rem;
+  border-top: 1px solid var(--color-line);
+  padding-block: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.row:last-child {
+  padding-bottom: 0;
+}
+
+@media (min-width: 62.5625rem) {
+  .row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: clamp(3rem, 6vw, 5.5rem);
+    align-items: center;
+  }
+
+  /* every other row puts the picture on the right */
+  .row:nth-child(even) .media {
+    order: 2;
+  }
+}
+
+/* ---------- picture ---------- */
+
+.figure {
+  margin: 0;
+}
+
+.picture {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border: 1px solid var(--color-line);
+  border-radius: 1.5rem;
+  background: var(--color-panel);
+}
+
+/* a little larger than its window, so it can ease up on hover */
+.art {
+  position: absolute;
+  inset: 0;
+  scale: 1.02;
+  transition: scale 0.8s var(--ease-brand);
+}
+
+.caption {
+  margin-top: 0.75rem;
+  color: var(--color-mute);
+  font-size: 0.8125rem;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .figure:hover .art {
+    scale: 1.06;
+  }
+}
+
+/* ---------- text ---------- */
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  font-size: 0.8125rem;
+}
+
+.kind,
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4375rem;
+}
+
+.kind {
+  border: 1px solid var(--color-line);
+  border-radius: 999px;
+  background: var(--color-panel);
+  padding: 0.3125rem 0.75rem;
+  font-weight: 600;
+}
+
+.status {
+  color: var(--color-mute);
+}
+
+.name {
+  margin-top: 1.25rem;
+  font-size: clamp(1.875rem, 3.2vw, 2.5rem);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+}
+
+.summary {
+  margin-top: 0.75rem;
+  max-width: 34rem;
+  color: var(--color-mute);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+
+.aside {
+  margin-top: 0.5rem;
+  color: var(--color-mute);
+  font-size: 0.875rem;
+}
+
+/* label and value, one pair to a row, split by hairlines like a spec sheet */
+.facts {
+  margin-top: 1.5rem;
+}
+
+.facts > div {
+  display: grid;
+  grid-template-columns: 6.75rem minmax(0, 1fr);
+  gap: 0 1rem;
+  border-top: 1px solid var(--color-line);
+  padding-block: 0.875rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.facts dt {
+  color: var(--color-mute);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.7;
+}
+
+.bullets {
+  display: grid;
+  gap: 0.375rem;
+}
+
+.bullets li {
+  position: relative;
+  padding-left: 1rem;
+}
+
+.bullets li::before {
+  content: "";
+  position: absolute;
+  top: 0.6em;
+  left: 0;
+  width: 0.4375rem;
+  height: 1px;
+  background: var(--color-ink);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+}
+
+.links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-weight: 600;
+  text-underline-offset: 4px;
+}
+
+.links a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 29.99rem) {
+  .facts > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .art {
+    transition: none;
+  }
+}

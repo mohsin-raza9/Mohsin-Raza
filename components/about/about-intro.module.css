@@ -1,6 +1,7 @@
 /*
- * About, introduction: heading left and three paragraphs right, split by fine
- * rules, then three real projects with a quiet caption each.
+ * About, introduction: a three-line heading on the left, centred against three
+ * client problems and their answers on the right (split by fine rules), then
+ * three real projects: picture, name, stack and a View link, all in one row.
  */
 
 /* the hero above already ends in white space, so this starts close to it */
@@ -18,13 +19,18 @@
   .top {
     grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
     column-gap: clamp(3rem, 6vw, 5rem);
-    align-items: start;
+    align-items: center;
   }
+}
+
+/* wide enough for "deserves more", narrow enough that "Your idea" sits above it */
+.heading {
+  max-width: 7.7em;
 }
 
 .copy li {
   border-top: 1px solid var(--color-line);
-  padding-block: 1.5rem;
+  padding-block: 1.625rem;
 }
 
 .copy p {
@@ -44,24 +50,23 @@
 
 .projects {
   display: grid;
-  gap: 2.25rem;
+  gap: 2.5rem;
   margin-top: clamp(3.5rem, 7vw, 6rem);
 }
 
+/* three across and level, so the pictures, names, stacks and links line up */
 @media (min-width: 47.5625rem) {
   .projects {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1.125rem;
   }
-
-  /* the middle one sits lower, so the row reads as an editorial spread, not a grid */
-  .projects > li:nth-child(2) {
-    margin-top: clamp(2rem, 4vw, 3.5rem);
-  }
 }
 
 .tile {
-  margin: 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
 }
 
 .picture {
@@ -81,26 +86,57 @@
   transition: scale 0.8s var(--ease-brand);
 }
 
+/* the link sits at the bottom, so all three rows end on the same line */
 .caption {
   display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.125rem 0.75rem;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
   margin-top: 1rem;
   border-top: 1px solid var(--color-line);
   padding-top: 0.875rem;
 }
 
 .name {
-  font-size: 1.0625rem;
+  font-size: 1.1875rem;
   font-weight: 600;
   letter-spacing: -0.02em;
+  line-height: 1.25;
 }
 
-.kind {
-  color: var(--color-mute);
+.stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin-top: 0.75rem;
+}
+
+.view {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  margin-top: auto;
+  padding-top: 1rem;
   font-size: 0.875rem;
+  font-weight: 600;
+  outline: none;
+  text-underline-offset: 4px;
+}
+
+.view::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 1.5rem;
+}
+
+.view:hover {
+  text-decoration: underline;
+}
+
+.view:focus-visible::after {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 4px;
 }
 
 @media (hover: hover) and (pointer: fine) {
