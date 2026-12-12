@@ -226,6 +226,27 @@ export const projects: Project[] = [
       ],
     },
   },
+  {
+    /*
+     * From the repository's own README (github.com/mohsin-raza9/transport-hub1). What Mohsin built in it,
+     * and whether it is finished, is not written down: add it below and change `status` when it is.
+     * `art` is a stand-in the type needs; the About page draws its own picture in components/about/TransportArt.
+     */
+    slug: "transport-hub",
+    name: "Transport Hub",
+    handle: "@transport-hub",
+    summary: "A transportation platform with Google Maps routes, secure sign-in and separate dashboards for users, drivers and admins.",
+    category: "Web Applications",
+    status: "In progress",
+    tags: ["Next.js", "TypeScript", "Prisma", "PostgreSQL", "Google Maps"],
+    art: "members",
+    codeUrl: "https://github.com/mohsin-raza9/transport-hub1",
+    note: "Team project",
+    caseStudy: {
+      problem: "A transportation hub needs route maps, sign-in and the right dashboard for each kind of user in one place.",
+      build: ["Team project: built as a Final Year Project."],
+    },
+  },
 ];
 
 export const samples: Sample[] = [

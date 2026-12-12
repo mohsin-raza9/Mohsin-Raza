@@ -12,7 +12,7 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "next typegen && tsc --noEmit",
-    "test": "tsx --test lib/contact/*.test.ts"
+    "test": "tsx --test lib/contact/*.test.ts lib/work/*.test.ts"
   },
   "dependencies": {
     "framer-motion": "^15.0.2",
