@@ -7,6 +7,8 @@
  * that has no data behind it stays empty until the data is added.
  */
 import type { ArtName } from "@/components/art";
+import { type FilterRule, visibleFilters } from "@/lib/work/filters";
+import { countProjects } from "@/lib/work/stats";
 import { site } from "./site";
 import { projects, type Category, type Project, type ProjectStatus } from "./projects";
 
@@ -45,6 +47,8 @@ export interface WorkProject {
   year?: number;
   /** Where the client or user is. Left out until it is confirmed. */
   country?: string;
+  /** True only for work done for a client. Nothing is marked yet, so the "Client sites" filter stays hidden. */
+  clientSite?: boolean;
 }
 
 /** The type of a project when its entry below does not say. */
@@ -58,10 +62,10 @@ const TYPE_OF_CATEGORY: Record<Category, ProjectType> = {
 };
 
 /**
- * The fields data/projects.ts does not have, by slug. Add `year`, `country` or
- * `caseStudyUrl` here only once they are confirmed: the hero numbers count them.
+ * The fields data/projects.ts does not have, by slug. Add `year`, `country`, `caseStudyUrl` or
+ * `clientSite` here only once they are confirmed: the numbers and the filters count them.
  */
-const extras: Record<string, Partial<Pick<WorkProject, "type" | "year" | "country" | "caseStudyUrl">>> = {
+const extras: Record<string, Partial<Pick<WorkProject, "type" | "year" | "country" | "caseStudyUrl" | "clientSite">>> = {
   "spam-detection": { type: "Machine learning app" },
   "house-price": { type: "Machine learning app" },
   telemetry: { type: "Data automation" },
@@ -86,6 +90,7 @@ function toWorkProject(project: Project): WorkProject {
     caseStudyUrl: more.caseStudyUrl,
     year: more.year,
     country: more.country,
+    clientSite: more.clientSite,
   };
 }
 
@@ -117,19 +122,44 @@ export interface WorkStat {
   value: number | null;
 }
 
-const countries = new Set(work.flatMap((project) => (project.country ? [project.country] : [])));
-const caseStudies = work.filter((project) => project.caseStudyUrl).length;
+const counts = countProjects(work);
 
 export const workStats: WorkStat[] = [
-  { label: "Projects", singular: "Project", value: work.length },
+  { label: "Total projects", singular: "Total project", value: counts.total },
   // a country only counts once it is written on a project
-  { label: "Countries", singular: "Country", value: countries.size || null },
-  // a live website needs both the "Live" status and a working address
-  {
-    label: "Live websites",
-    singular: "Live website",
-    value: work.filter((project) => project.status === "Live" && project.liveUrl).length,
-  },
-  // a case study counts once its page exists
-  { label: "Case studies", singular: "Case study", value: caseStudies || null },
+  { label: "Countries", singular: "Country", value: counts.countries || null },
+  // a live website needs both the "Live" status and a working web address
+  { label: "Live websites", singular: "Live website", value: counts.liveWebsites },
+  // a case study counts once its page address is written on a project
+  { label: "Case studies", singular: "Case study", value: counts.caseStudies || null },
 ];
+
+/* ---------- category filters ---------- */
+
+/** Technologies that make a project a mobile app. None of the projects uses one yet. */
+const MOBILE_TECHNOLOGIES = ["React Native", "Expo", "Flutter", "Android", "iOS", "Kotlin", "Swift"];
+
+/**
+ * The filters, in the order they appear. A filter is only shown while a project matches it, so
+ * "Mobile" and "Client sites" stay hidden until a project that belongs there is added.
+ * A project can be in more than one filter: a website built for search is in both "Web" and "SEO".
+ */
+export const workFilterRules: FilterRule<WorkProject>[] = [
+  {
+    id: "web",
+    label: "Web",
+    matches: (project) => ["Website Development", "E-commerce", "Web Applications", "SEO"].includes(project.category),
+  },
+  { id: "seo", label: "SEO", matches: (project) => project.category === "SEO" || project.technologies.includes("SEO") },
+  { id: "ai", label: "AI & ML", matches: (project) => project.category === "AI & Automation" },
+  {
+    id: "mobile",
+    label: "Mobile",
+    matches: (project) => project.technologies.some((technology) => MOBILE_TECHNOLOGIES.includes(technology)),
+  },
+  { id: "client", label: "Client sites", matches: (project) => project.clientSite === true },
+  { id: "desktop", label: "Desktop", matches: (project) => project.category === "Desktop Apps" },
+];
+
+/** The filters to show: "All", then every filter that has at least one project. */
+export const workFilters = visibleFilters(work, workFilterRules);

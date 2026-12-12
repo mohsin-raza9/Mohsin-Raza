@@ -1,0 +1,143 @@
+/*
+ * Work page, step 2: the filter bar and the list under it.
+ * Colours, radii and easing come from the site tokens in app/globals.css.
+ */
+
+/* ---------- the bar: pills on the left, the count on the right ---------- */
+
+.bar {
+  border-bottom: 1px solid var(--color-line);
+  background: var(--color-white);
+}
+
+.barInner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.625rem 1rem;
+  padding-block: 0.875rem;
+}
+
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.pill {
+  height: 2.75rem;
+  padding-inline: 1rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-button);
+  background: var(--color-white);
+  color: var(--color-ink);
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  transition:
+    background-color 0.28s var(--ease-brand),
+    border-color 0.28s var(--ease-brand),
+    color 0.28s var(--ease-brand),
+    scale 0.2s var(--ease-brand);
+}
+
+.pill[aria-pressed="true"] {
+  border-color: var(--color-ink);
+  background: var(--color-ink);
+  color: var(--color-white);
+}
+
+.pill:active {
+  scale: 0.96;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pill[aria-pressed="false"]:hover {
+    border-color: var(--color-line-2);
+    background: var(--color-panel);
+  }
+}
+
+/* on a phone the pills get a little tighter so all five fit on one line */
+@media (max-width: 35rem) {
+  .pills {
+    gap: 0.375rem;
+  }
+
+  .pill {
+    padding-inline: 0.8125rem;
+    font-size: 0.875rem;
+  }
+}
+
+@media (max-width: 23.75rem) {
+  .pill {
+    padding-inline: 0.6875rem;
+  }
+}
+
+/* right-aligned; wraps under the pills on a narrow screen and stays on the right */
+.count {
+  margin-left: auto;
+  color: var(--color-mute);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- the list ---------- */
+
+.results {
+  padding-top: clamp(2rem, 4vw, 3rem);
+  padding-bottom: clamp(4rem, 8vw, 7rem);
+}
+
+/* the height is set from script and eased, so the footer glides when the list gets shorter or longer */
+.viewport {
+  transition: height 0.5s var(--ease-brand);
+}
+
+.grid {
+  display: grid;
+  gap: 1.125rem;
+}
+
+@media (min-width: 35.0625rem) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 62.5625rem) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.item {
+  display: flex;
+}
+
+.tile {
+  flex: 1;
+  border-radius: var(--radius-card);
+  background: var(--color-panel);
+  padding: 1.25rem 1.25rem 1.375rem;
+}
+
+.empty {
+  padding-block: 3rem;
+  color: var(--color-mute);
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pill,
+  .viewport {
+    transition: none;
+  }
+}
