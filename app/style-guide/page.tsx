@@ -6,8 +6,8 @@ import { SplitText } from "@/components/motion/SplitText";
 import { Button } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 
-/** Review page for the design foundation. Not linked from the nav and hidden from search. */
-export const metadata: Metadata = { title: "Style guide", robots: { index: false, follow: false } };
+/** Review page for the design foundation. Not linked from the nav. */
+export const metadata: Metadata = { title: "Style guide" };
 
 const colors = [
   ["white", "bg-white"],
