@@ -1,16 +1,18 @@
 import type { Metadata } from "next";
+import { AboutCta } from "@/components/about/AboutCta";
+import { AboutEducation } from "@/components/about/AboutEducation";
 import { AboutHero } from "@/components/about/AboutHero";
 import { AboutIntro } from "@/components/about/AboutIntro";
 import { AboutJourney } from "@/components/about/AboutJourney";
 import { AboutProcess } from "@/components/about/AboutProcess";
 import { AboutProjects } from "@/components/about/AboutProjects";
+import { AboutTools } from "@/components/about/AboutTools";
 import { AboutWebsites } from "@/components/about/AboutWebsites";
 import { AboutWhy } from "@/components/about/AboutWhy";
 
 /**
- * Hero up to the "why work with me" section exist so far, so the page stays
- * hidden from search until the rest is built (then remove the flag here and in
- * sitemap.ts).
+ * Every section of the page is built, but it stays hidden from search until it
+ * is approved (then remove the flag here and add it to sitemap.ts).
  */
 export const metadata: Metadata = {
   title: "About",
@@ -29,6 +31,9 @@ export default function AboutPage() {
       <AboutProjects />
       <AboutWebsites />
       <AboutWhy />
+      <AboutTools />
+      <AboutEducation />
+      <AboutCta />
     </>
   );
 }

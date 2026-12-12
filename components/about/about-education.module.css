@@ -1,0 +1,106 @@
+/*
+ * About, education and certificates. The degree on the left (small line, large title,
+ * school), the certificates on the right as ruled rows with the issuer at the end.
+ */
+
+.section {
+  border-top: 1px solid var(--color-line);
+  padding-block: var(--spacing-section);
+}
+
+.title {
+  max-width: 18ch;
+  margin-bottom: clamp(2.25rem, 5vw, 3.75rem);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(1.75rem, 5vw, 4.5rem);
+}
+
+@media (min-width: 50.0625rem) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.when {
+  color: var(--color-mute);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.degree h3 {
+  margin-block: 0.5rem;
+  font-size: clamp(1.875rem, 3.4vw, 2.875rem);
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.045em;
+}
+
+.school {
+  color: #3a3a38;
+}
+
+.list {
+  border-bottom: 1px solid var(--color-line);
+}
+
+.list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.875rem;
+  border-top: 1px solid var(--color-line);
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.list span {
+  color: var(--color-mute);
+  font-size: 0.90625rem;
+  font-weight: 400;
+  text-align: right;
+}
+
+/* ---------- the line under the list ---------- */
+
+.next {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+  margin-top: clamp(2.25rem, 5vw, 3.5rem);
+  color: #3a3a38;
+  font-size: 1.0625rem;
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 2.75rem;
+  color: var(--color-ink);
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.cta svg {
+  transition: transform 0.3s var(--ease-brand);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cta:hover svg {
+    transform: translateX(4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cta svg {
+    transition: none;
+  }
+}
