@@ -48,8 +48,8 @@ export const site: SiteConfig = {
 
 export const navLinks = [
   { label: "Home", href: "/" },
-  { label: "Services", href: "/#services" },
   { label: "Work", href: "/work" },
+  { label: "Case studies", href: "/case-studies" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
 ] as const;
