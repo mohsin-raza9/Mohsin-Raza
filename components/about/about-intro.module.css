@@ -1,0 +1,116 @@
+/*
+ * About, introduction: heading left and three paragraphs right, split by fine
+ * rules, then three real projects with a quiet caption each.
+ */
+
+/* the hero above already ends in white space, so this starts close to it */
+.section {
+  padding-top: clamp(0.5rem, 2vw, 2rem);
+  padding-bottom: var(--spacing-section);
+}
+
+.top {
+  display: grid;
+  gap: 2.25rem;
+}
+
+@media (min-width: 62.5625rem) {
+  .top {
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+    column-gap: clamp(3rem, 6vw, 5rem);
+    align-items: start;
+  }
+}
+
+.copy li {
+  border-top: 1px solid var(--color-line);
+  padding-block: 1.5rem;
+}
+
+.copy p {
+  /* a shade softer than ink, so the bold lead-in carries the weight */
+  color: #3a3a38;
+  font-size: clamp(1.0625rem, 1.55vw, 1.3125rem);
+  line-height: 1.45;
+  letter-spacing: -0.012em;
+}
+
+.copy b {
+  color: var(--color-ink);
+  font-weight: 600;
+}
+
+/* ---------- projects ---------- */
+
+.projects {
+  display: grid;
+  gap: 2.25rem;
+  margin-top: clamp(3.5rem, 7vw, 6rem);
+}
+
+@media (min-width: 47.5625rem) {
+  .projects {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.125rem;
+  }
+
+  /* the middle one sits lower, so the row reads as an editorial spread, not a grid */
+  .projects > li:nth-child(2) {
+    margin-top: clamp(2rem, 4vw, 3.5rem);
+  }
+}
+
+.tile {
+  margin: 0;
+}
+
+.picture {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border-radius: 1.5rem;
+  background: var(--color-panel);
+}
+
+/* a little larger than its window, so it can ease up on hover */
+.art {
+  position: absolute;
+  inset: 0;
+  scale: 1.04;
+  transition: scale 0.8s var(--ease-brand);
+}
+
+.caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.125rem 0.75rem;
+  margin-top: 1rem;
+  border-top: 1px solid var(--color-line);
+  padding-top: 0.875rem;
+}
+
+.name {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.kind {
+  color: var(--color-mute);
+  font-size: 0.875rem;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tile:hover .art {
+    scale: 1.1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .art {
+    transition: none;
+  }
+}
