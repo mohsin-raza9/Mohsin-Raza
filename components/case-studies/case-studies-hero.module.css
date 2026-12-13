@@ -1,0 +1,85 @@
+/*
+ * Case studies page, opening section. Plain white, large bold type and plenty of room, like the
+ * reference: a pill, a heading in black and grey, and a compact paragraph. The type is set the
+ * same way as the Work page heading (weight, tight tracking, 0.9 line height) so the pages match.
+ */
+
+.hero {
+  position: relative;
+}
+
+.inner {
+  padding-top: 2.75rem;
+  padding-bottom: 3rem;
+}
+
+.title {
+  margin: 1.5rem 0 0;
+  /* the longest line, "Real problems solved.", fits on one line from tablets up; on a phone it wraps after "problems" */
+  font-size: clamp(2.5rem, 1rem + 7.5vw, 7rem);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.065em;
+}
+
+.text {
+  margin: 1.25rem 0 0;
+  max-width: 37rem;
+  color: var(--color-mute);
+  font-size: clamp(1rem, 1.3vw, 1.125rem);
+  line-height: 1.55;
+  text-wrap: balance;
+}
+
+/*
+ * The heading is the biggest text on the page, so it must not wait for scripts before it shows.
+ * The shared word reveal (globals.css) only starts once the page has hydrated; here the same
+ * three movements (fade, focus, rise) run as plain CSS animations as soon as the page is drawn,
+ * with the same timing. Their end state is the revealed state, so when the script catches up and
+ * marks the heading as seen nothing changes on screen. Reduced motion shows the words at once.
+ */
+.title [data-reveal="word"] {
+  animation:
+    word-fade 0.28s ease-out var(--delay, 0s) both,
+    word-focus 0.36s ease-out var(--delay, 0s) both,
+    word-rise 0.75s var(--ease-expo) var(--delay, 0s) both;
+}
+
+/* starts a hair above 0 on purpose: Chrome does not count text that is painted fully transparent as content */
+@keyframes word-fade {
+  from {
+    opacity: 0.01;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes word-focus {
+  from {
+    filter: blur(9px);
+  }
+
+  to {
+    filter: none;
+  }
+}
+
+@keyframes word-rise {
+  from {
+    translate: 0 0.24em;
+  }
+
+  to {
+    translate: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .title [data-reveal="word"] {
+    opacity: 1;
+    filter: none;
+    translate: none;
+  }
+}
