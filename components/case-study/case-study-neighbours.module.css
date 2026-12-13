@@ -119,7 +119,7 @@
 
 .soon {
   margin-top: 0.25rem;
-  color: var(--color-faint);
+  color: var(--color-mute);
   font-size: 0.8125rem;
   font-weight: 500;
 }

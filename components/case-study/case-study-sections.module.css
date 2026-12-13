@@ -84,7 +84,7 @@
 }
 
 .number {
-  color: var(--color-line-2);
+  color: var(--color-faint);
   font-size: clamp(2rem, 1.5rem + 1.6vw, 3.25rem);
   font-weight: 600;
   line-height: 0.95;
