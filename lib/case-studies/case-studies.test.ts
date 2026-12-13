@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { caseStudies, caseStudiesHero, caseStudyFilterRules, caseStudyFilters, CASE_STUDY_KIND_LABEL, getCaseStudy } from "@/data/case-studies";
+import { caseStudies, caseStudiesCta, caseStudiesHero, caseStudyFilterRules, caseStudyFilters, CASE_STUDY_KIND_LABEL, getCaseStudy } from "@/data/case-studies";
 import { applyFilter, ALL_FILTER } from "@/lib/work/filters";
 import { projects } from "@/data/projects";
 import { work } from "@/data/work";
@@ -89,5 +89,12 @@ describe("case study data", () => {
   it("has the hero text that was asked for", () => {
     assert.equal(caseStudiesHero.heading, "Real projects.");
     assert.equal(caseStudiesHero.faint, "Real problems solved.");
+  });
+
+  it("closes with the call to action that was asked for: a plain link to the contact page, no booking", () => {
+    assert.equal(`${caseStudiesCta.heading} ${caseStudiesCta.faint}`, "Want results like these?");
+    assert.equal(caseStudiesCta.button.label, "Start a Project");
+    assert.equal(caseStudiesCta.button.href, "/contact");
+    assert.doesNotMatch(JSON.stringify(caseStudiesCta), /book|calendly|appointment|schedul|meeting/i);
   });
 });

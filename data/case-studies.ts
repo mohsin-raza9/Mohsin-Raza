@@ -182,3 +182,16 @@ export const caseStudiesHero = {
   faint: "Real problems solved.",
   text: "A closer look at the websites, applications and AI solutions I’ve built, the problems behind them and how each project came together.",
 } as const;
+
+/* ---------- closing call to action ---------- */
+
+/**
+ * The last panel of the page. It is a plain link to the contact form: no booking system, no
+ * calendar. The heading reads "Want results like these?"; its last word is set in grey.
+ */
+export const caseStudiesCta = {
+  heading: "Want results like",
+  faint: "these?",
+  text: "Have a project in mind? Let’s talk about what you want to build and explore the right solution.",
+  button: { label: "Start a Project", href: "/contact" },
+} as const;
