@@ -1,0 +1,271 @@
+/*
+ * Case study page, opening section. Plain white like the Case studies list: a breadcrumb, a row of
+ * small pills, a large heading in black and grey (the same weight, tight tracking and 0.96 line
+ * height as the other headings), the "From ... to ..." line with a black pill, then the picture.
+ * Colours, radii and easing come from the site tokens in app/globals.css.
+ */
+
+.hero {
+  position: relative;
+}
+
+.inner {
+  padding-top: 2.75rem;
+}
+
+/* ---------- breadcrumb ---------- */
+
+.breadcrumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--color-mute);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+
+.breadcrumb li + li::before {
+  content: "/";
+  margin-right: 0.5rem;
+  color: var(--color-line-2);
+}
+
+.breadcrumb a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.25s var(--ease-brand);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .breadcrumb a:hover {
+    color: var(--color-ink);
+  }
+}
+
+.breadcrumb [aria-current="page"] {
+  color: var(--color-ink);
+  font-weight: 500;
+}
+
+/* ---------- badges ---------- */
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  height: 2rem;
+  padding-inline: 0.875rem;
+  border: 1px solid var(--color-line);
+  border-radius: 9999px;
+  background: var(--color-white);
+  color: var(--color-soft);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+}
+
+/* ---------- heading ---------- */
+
+.title {
+  max-width: 16em;
+  margin: 1.25rem 0 0;
+  font-size: clamp(2.375rem, 1.1rem + 4.6vw, 4.875rem);
+  font-weight: 700;
+  line-height: 0.96;
+  letter-spacing: -0.06em;
+  text-wrap: balance;
+}
+
+/*
+ * The heading is the biggest text on the page, so it must not wait for scripts before it shows.
+ * The shared word reveal (globals.css) only starts once the page has hydrated; here the same
+ * three movements (fade, focus, rise) run as plain CSS animations as soon as the page is drawn,
+ * with the same timing. Their end state is the revealed state, so nothing changes on screen when
+ * the script catches up. Reduced motion shows the words at once.
+ */
+.title [data-reveal="word"] {
+  animation:
+    word-fade 0.28s ease-out var(--delay, 0s) both,
+    word-focus 0.36s ease-out var(--delay, 0s) both,
+    word-rise 0.75s var(--ease-expo) var(--delay, 0s) both;
+}
+
+/* starts a hair above 0 on purpose: Chrome does not count text that is painted fully transparent as content */
+@keyframes word-fade {
+  from {
+    opacity: 0.01;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes word-focus {
+  from {
+    filter: blur(9px);
+  }
+
+  to {
+    filter: none;
+  }
+}
+
+@keyframes word-rise {
+  from {
+    translate: 0 0.24em;
+  }
+
+  to {
+    translate: none;
+  }
+}
+
+/* ---------- from ... to ... ---------- */
+
+.fromTo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.625rem 0.75rem;
+  margin: 1.75rem 0 0;
+  color: var(--color-mute);
+  font-size: clamp(1.0625rem, 0.95rem + 0.5vw, 1.375rem);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+
+.arrow {
+  color: var(--color-faint);
+}
+
+/* the solution, on a black pill */
+.to {
+  display: inline-block;
+  padding: 0.4em 0.95em 0.45em;
+  border-radius: 9999px;
+  background: var(--color-ink);
+  color: var(--color-white);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+/* ---------- picture ---------- */
+
+/*
+ * The illustrations are drawn on a square canvas. The frame is wider than that, so it takes the
+ * drawing's own colour and the square sits in its middle: nothing is cropped and there is no seam.
+ * A real screenshot (`shot`) fills the frame instead, cropped from the top.
+ */
+.frame {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin-top: 2.5rem;
+  --r: var(--radius-card);
+  aspect-ratio: 4 / 3;
+  border-radius: var(--r);
+  background: var(--bg, var(--color-panel));
+  box-shadow:
+    0 1px 2px #0000000f,
+    0 24px 48px -32px #00000059;
+  /* opens out from the middle as the page loads; "backwards" so the clip is gone afterwards and the shadow shows */
+  animation: frame-open 1.1s var(--ease-expo) 0.55s backwards;
+}
+
+.art {
+  position: absolute;
+  inset-block: 0;
+  left: 50%;
+  aspect-ratio: 1 / 1;
+  translate: -50% 0;
+  animation: art-settle 1.6s var(--ease-expo) 0.55s both;
+}
+
+.shot {
+  position: absolute;
+  inset: 0;
+  animation: art-settle 1.6s var(--ease-expo) 0.55s both;
+}
+
+@keyframes frame-open {
+  from {
+    opacity: 0;
+    clip-path: inset(18% 8% 18% 8% round var(--r));
+  }
+
+  to {
+    opacity: 1;
+    clip-path: inset(0 round var(--r));
+  }
+}
+
+@keyframes art-settle {
+  from {
+    scale: 1.12;
+  }
+
+  to {
+    scale: 1;
+  }
+}
+
+@media (min-width: 35.0625rem) {
+  .frame {
+    --r: var(--radius-panel);
+    aspect-ratio: 3 / 2;
+  }
+}
+
+@media (min-width: 62.5625rem) {
+  .frame {
+    aspect-ratio: 16 / 9;
+    margin-top: 3rem;
+  }
+}
+
+/* ---------- buttons, only when the project has a live site or code ---------- */
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+@media (max-width: 35rem) {
+  .actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+/* reduced motion: everything is simply there */
+@media (prefers-reduced-motion: reduce) {
+  .title [data-reveal="word"] {
+    opacity: 1;
+    filter: none;
+    translate: none;
+  }
+
+  .frame,
+  .art,
+  .shot {
+    animation: none;
+  }
+}
