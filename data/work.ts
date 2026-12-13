@@ -10,6 +10,7 @@ import type { ArtName } from "@/components/art";
 import { type FilterRule, visibleFilters } from "@/lib/work/filters";
 import { countProjects } from "@/lib/work/stats";
 import { site } from "./site";
+import { caseStudyEntries } from "./case-study-entries";
 import { projects, type Category, type Project, type ProjectStatus } from "./projects";
 
 /** What kind of thing a project is: the small line above its name on a card. */
@@ -23,6 +24,9 @@ export type ProjectType =
   | "Desktop app"
   | "SEO website";
 
+/** What a card says about where a project stands. "Concept" is for a project that is only an idea or a design. */
+export type WorkStatus = ProjectStatus | "Concept";
+
 export interface WorkProject {
   slug: string;
   name: string;
@@ -31,17 +35,19 @@ export interface WorkProject {
   summary: string;
   /** Illustration from components/art; shown whenever there is no screenshot. */
   art: ArtName;
+  /** A drawing that is not in the art kit and replaces `art` on the card: "transport" is components/about/TransportArt. */
+  picture?: "transport";
   /** Optional screenshot, for example "/renders/my-file.png" (4:3 works best). */
   image?: string;
   technologies: string[];
-  status: ProjectStatus;
+  status: WorkStatus;
   type: ProjectType;
   /** For example "Team project". */
   note?: string;
   liveUrl?: string;
   /** The source code on GitHub. */
   githubUrl?: string;
-  /** The case study page for this project, once it exists. */
+  /** The case study page for this project: "/case-studies/<slug>" once its case study has a page, nothing before that. */
   caseStudyUrl?: string;
   /** The year it was built. Left out until it is confirmed. */
   year?: number;
@@ -62,14 +68,22 @@ const TYPE_OF_CATEGORY: Record<Category, ProjectType> = {
 };
 
 /**
- * The fields data/projects.ts does not have, by slug. Add `year`, `country`, `caseStudyUrl` or
- * `clientSite` here only once they are confirmed: the numbers and the filters count them.
+ * The fields data/projects.ts does not have, by slug. Add `year`, `country` or `clientSite` here only
+ * once they are confirmed: the numbers and the filters count them. `caseStudyUrl` is not written here:
+ * a project gets one by itself as soon as its entry in data/case-study-entries.ts has a `detail` block.
  */
-const extras: Record<string, Partial<Pick<WorkProject, "type" | "year" | "country" | "caseStudyUrl" | "clientSite">>> = {
+const extras: Record<string, Partial<Pick<WorkProject, "type" | "picture" | "year" | "country" | "caseStudyUrl" | "clientSite">>> = {
   "spam-detection": { type: "Machine learning app" },
   "house-price": { type: "Machine learning app" },
   telemetry: { type: "Data automation" },
+  // data/projects.ts needs a name from the art kit, which has no transport drawing; the About page has one
+  "transport-hub": { picture: "transport" },
 };
+
+/** The case study page of a project, or nothing while its case study has no page (so no link leads to a missing page). */
+function caseStudyPath(slug: string): string | undefined {
+  return caseStudyEntries[slug]?.detail ? `/case-studies/${slug}` : undefined;
+}
 
 function toWorkProject(project: Project): WorkProject {
   const { slug, name, summary, category, art, image, tags, status, note, liveUrl, codeUrl } = project;
@@ -80,6 +94,7 @@ function toWorkProject(project: Project): WorkProject {
     category,
     summary,
     art,
+    picture: more.picture,
     image,
     technologies: tags,
     status,
@@ -87,7 +102,7 @@ function toWorkProject(project: Project): WorkProject {
     note,
     liveUrl,
     githubUrl: codeUrl,
-    caseStudyUrl: more.caseStudyUrl,
+    caseStudyUrl: more.caseStudyUrl ?? caseStudyPath(slug),
     year: more.year,
     country: more.country,
     clientSite: more.clientSite,
@@ -163,3 +178,14 @@ export const workFilterRules: FilterRule<WorkProject>[] = [
 
 /** The filters to show: "All", then every filter that has at least one project. */
 export const workFilters = visibleFilters(work, workFilterRules);
+
+/* ---------- closing call to action ---------- */
+
+/** The last panel of the page. It is a plain link to the contact form: no booking system. */
+export const workCta = {
+  tag: "Next on the list",
+  heading: "Your project",
+  faint: "could be next.",
+  text: "Have an idea in mind? Let’s talk about what you want to build.",
+  button: { label: "Start a Project", href: "/contact" },
+};

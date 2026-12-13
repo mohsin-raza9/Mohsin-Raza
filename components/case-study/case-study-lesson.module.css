@@ -1,0 +1,69 @@
+/*
+ * The lesson: a black band the full width of the page, with a small label on the left and a large
+ * white statement on the right, on the same two columns as the other sections.
+ */
+
+.lesson {
+  margin-top: clamp(3.5rem, 7vw, 6rem);
+}
+
+.band {
+  background: var(--color-ink);
+  color: var(--color-white);
+  padding-block: clamp(4rem, 9vw, 8rem);
+}
+
+/*
+ * It opens from a thin line in its middle. The page watches .unveil (the outer box, never clipped:
+ * a clipped box would count as mostly out of view and would never be marked as seen), and the band
+ * inside opens when that happens. Without scripts it is simply there.
+ */
+@media (scripting: enabled) {
+  .band {
+    transition: clip-path 1.2s var(--ease-expo);
+  }
+
+  .unveil:not([data-in]) .band {
+    clip-path: inset(46% 0 46% 0);
+  }
+}
+
+.row {
+  display: grid;
+  gap: 1.5rem;
+}
+
+@media (min-width: 62.5625rem) {
+  .row {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 2.2fr);
+    gap: 3rem;
+  }
+}
+
+.label {
+  margin: 0;
+  color: var(--color-on-dark-mute);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.statement {
+  margin: 0;
+  max-width: 52rem;
+  font-size: clamp(2rem, 1.1rem + 3.5vw, 4.25rem);
+  font-weight: 600;
+  line-height: 1.06;
+  letter-spacing: -0.05em;
+  text-wrap: pretty;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .unveil:not([data-in]) .band {
+    clip-path: none;
+  }
+
+  .band {
+    transition: none;
+  }
+}
