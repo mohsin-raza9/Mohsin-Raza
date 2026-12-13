@@ -26,5 +26,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
   const { slug } = await params;
   const study = getPublishedCaseStudy(slug);
   if (!study) notFound();
-  return <CaseStudyTemplate study={study} />;
+  /* the key makes going from one project to another a fresh page: entrances play again, the steps line
+     starts from the top, and nothing of the previous project's reveal state is carried over */
+  return <CaseStudyTemplate key={study.slug} study={study} />;
 }

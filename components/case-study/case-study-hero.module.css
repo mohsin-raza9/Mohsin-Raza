@@ -225,6 +225,19 @@
   }
 }
 
+/* pointer devices only: the picture leans in a little while the pointer is over it */
+@media (hover: hover) and (pointer: fine) {
+  .art > *,
+  .shot > * {
+    transition: scale 0.9s var(--ease-brand);
+  }
+
+  .frame:hover .art > *,
+  .frame:hover .shot > * {
+    scale: 1.035;
+  }
+}
+
 @media (min-width: 35.0625rem) {
   .frame {
     --r: var(--radius-panel);
@@ -267,5 +280,15 @@
   .art,
   .shot {
     animation: none;
+  }
+
+  .art > *,
+  .shot > * {
+    transition: none;
+  }
+
+  .frame:hover .art > *,
+  .frame:hover .shot > * {
+    scale: none;
   }
 }
