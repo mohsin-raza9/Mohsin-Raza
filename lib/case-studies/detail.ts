@@ -53,12 +53,13 @@ export function caseStudyButtons(study: CaseStudy): CaseStudyButton[] {
 
 export interface CaseStudyNeighbour {
   study: CaseStudy;
-  /** False while the project has a card but no page: the card is shown, and is not a link. */
+  /** False when the project has a card but no page (only possible with a list that includes one): the card is shown, and is not a link. */
   published: boolean;
 }
 
 /**
- * The project before and the project after, in the order of the cards on /case-studies. The ends
+ * The project before and the project after in `list` (the case studies with a page, in the order of
+ * the cards on /case-studies, when a page asks; every card when no list is given). The ends
  * wrap round, so the first project has a previous one (the last) and the last has a next one (the
  * first); with only two projects there is one neighbour, and with one there is none. An entry's
  * `detail.neighbours` overrides either side with another project.

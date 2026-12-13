@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { caseStudies, getCaseStudy, getPublishedCaseStudy, hasPage, publishedCaseStudies, type CaseStudy } from "@/data/case-studies";
+import { work } from "@/data/work";
 import { caseStudyBadges, caseStudyButtons, caseStudyHeading, caseStudyNeighbours } from "./detail";
 
 function study(slug: string): CaseStudy {
@@ -69,6 +70,66 @@ describe("case study pages", () => {
         if (slug) assert.ok(getCaseStudy(slug), `${page.slug}: neighbour ${slug} does not exist`);
       }
     }
+  });
+});
+
+describe("the written case studies", () => {
+  it("has a page for every project that has a verified part of its own to describe, and for no other", () => {
+    /* Transport Hub is a team Final Year Project with no commit and no contribution of Mohsin's on record: it keeps its card, not a page */
+    assert.deepEqual(
+      caseStudies.filter((candidate) => !hasPage(candidate)).map((candidate) => candidate.slug),
+      ["transport-hub"],
+    );
+    assert.equal(publishedCaseStudies.length, caseStudies.length - 1);
+  });
+
+  it("tells each project as its own story: no two pages share a heading, a line or a lesson", () => {
+    for (const pick of [
+      (page: CaseStudy) => page.title,
+      (page: CaseStudy) => page.detail!.fromTo.to,
+      (page: CaseStudy) => page.detail!.lesson?.text ?? page.slug,
+      (page: CaseStudy) => page.detail!.steps.map((step) => step.text).join(" "),
+    ]) {
+      const seen = publishedCaseStudies.map(pick);
+      assert.equal(new Set(seen).size, seen.length);
+    }
+  });
+
+  it("lists only technologies the project has, so a page never claims one it did not use", () => {
+    for (const page of publishedCaseStudies) {
+      for (const technology of page.detail.stack ?? []) {
+        assert.ok(page.project.technologies.includes(technology), `${page.slug}: ${technology} is not one of the project's technologies`);
+      }
+    }
+  });
+
+  it("says where the team's work starts on every project that is a team project with a recorded team note", () => {
+    for (const page of publishedCaseStudies) {
+      if (!page.story.build.some((line) => line.startsWith("Team project:"))) continue;
+      assert.match(JSON.stringify(page.detail.results ?? []), /team|together/i, `${page.slug}: say what the team built`);
+    }
+  });
+
+  it("shows a live button only for the one project that is live, and a code button for every public repository", () => {
+    const live = publishedCaseStudies.filter((page) => caseStudyButtons(page).some((button) => button.kind === "live"));
+    assert.deepEqual(
+      live.map((page) => page.slug),
+      ["fitness-calculator"],
+    );
+    for (const page of publishedCaseStudies) {
+      const hasCodeButton = caseStudyButtons(page).some((button) => button.kind === "github");
+      assert.equal(hasCodeButton, Boolean(page.project.githubUrl), `${page.slug}: code button`);
+    }
+  });
+
+  it("never uses a case study's own address for an outside link", () => {
+    for (const page of publishedCaseStudies) {
+      for (const button of caseStudyButtons(page)) assert.match(button.href, /^https:\/\//, `${page.slug}: ${button.kind}`);
+    }
+  });
+
+  it("keeps the Work page's project and the case study page's project the same", () => {
+    for (const page of publishedCaseStudies) assert.deepEqual(page.project, work.find((project) => project.slug === page.slug));
   });
 });
 
@@ -151,6 +212,34 @@ describe("previous and next", () => {
     assert.equal(caseStudyNeighbours(first).next?.study.slug, caseStudies[1].slug);
     assert.equal(caseStudyNeighbours(last).next?.study.slug, first.slug);
     assert.equal(caseStudyNeighbours(last).previous?.study.slug, caseStudies[caseStudies.length - 2].slug);
+  });
+
+  it("on the pages themselves, goes round the case studies that have a page, in the order of the cards, and never to a missing page", () => {
+    const pages = publishedCaseStudies;
+    assert.ok(pages.length >= 3);
+    const order = caseStudies.map((candidate) => candidate.slug);
+    pages.forEach((page, index) => {
+      const { previous, next } = caseStudyNeighbours(page, pages);
+      assert.equal(previous?.study.slug, pages[(index - 1 + pages.length) % pages.length].slug);
+      assert.equal(next?.study.slug, pages[(index + 1) % pages.length].slug);
+      for (const neighbour of [previous, next]) {
+        assert.ok(neighbour?.published, `${page.slug}: a neighbour without a page`);
+        assert.notEqual(neighbour?.study.slug, page.slug);
+      }
+    });
+    /* the order of the pages is the order of the cards */
+    assert.deepEqual(
+      pages.map((page) => page.slug),
+      order.filter((slug) => pages.some((page) => page.slug === slug)),
+    );
+    /* walking "next" from the first page visits every page once and comes back */
+    const seen: string[] = [];
+    let at = pages[0];
+    do {
+      seen.push(at.slug);
+      at = caseStudyNeighbours(at, pages).next!.study as typeof at;
+    } while (at.slug !== pages[0].slug);
+    assert.equal(new Set(seen).size, pages.length);
   });
 
   it("marks a neighbour as a page only when it has one", () => {

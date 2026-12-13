@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Reveal } from "@/components/motion/Reveal";
-import type { PublishedCaseStudy } from "@/data/case-studies";
+import { publishedCaseStudies, type PublishedCaseStudy } from "@/data/case-studies";
 import { caseStudyNeighbours, type CaseStudyNeighbour } from "@/lib/case-studies/detail";
 import { CaseStudyPicture } from "./CaseStudyPicture";
 import styles from "./case-study-neighbours.module.css";
@@ -42,12 +42,13 @@ function Card({ side, neighbour }: { side: "previous" | "next"; neighbour: CaseS
 
 /**
  * Previous and next project, side by side: the previous one on the left, the next one on the
- * right. Each shows the project's picture, name and one line about it, and is a link when that
- * project has a case study page. The ends of the list wrap round (see caseStudyNeighbours), and a
- * list with a single project simply has no section.
+ * right. Each shows the project's picture, name and one line about it and links to its page.
+ * They are picked from the case studies that have a page, in the order of the cards on
+ * /case-studies, so a project that is still to come is skipped and no card leads nowhere. The ends
+ * of the list wrap round (see caseStudyNeighbours), and a list with a single page has no section.
  */
 export function CaseStudyNeighbours({ study }: { study: PublishedCaseStudy }) {
-  const { previous, next } = caseStudyNeighbours(study);
+  const { previous, next } = caseStudyNeighbours(study, publishedCaseStudies);
   if (!previous && !next) return null;
 
   return (

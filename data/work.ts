@@ -10,6 +10,7 @@ import type { ArtName } from "@/components/art";
 import { type FilterRule, visibleFilters } from "@/lib/work/filters";
 import { countProjects } from "@/lib/work/stats";
 import { site } from "./site";
+import { caseStudyEntries } from "./case-study-entries";
 import { projects, type Category, type Project, type ProjectStatus } from "./projects";
 
 /** What kind of thing a project is: the small line above its name on a card. */
@@ -46,7 +47,7 @@ export interface WorkProject {
   liveUrl?: string;
   /** The source code on GitHub. */
   githubUrl?: string;
-  /** The case study page for this project, once it exists. */
+  /** The case study page for this project: "/case-studies/<slug>" once its case study has a page, nothing before that. */
   caseStudyUrl?: string;
   /** The year it was built. Left out until it is confirmed. */
   year?: number;
@@ -67,8 +68,9 @@ const TYPE_OF_CATEGORY: Record<Category, ProjectType> = {
 };
 
 /**
- * The fields data/projects.ts does not have, by slug. Add `year`, `country`, `caseStudyUrl` or
- * `clientSite` here only once they are confirmed: the numbers and the filters count them.
+ * The fields data/projects.ts does not have, by slug. Add `year`, `country` or `clientSite` here only
+ * once they are confirmed: the numbers and the filters count them. `caseStudyUrl` is not written here:
+ * a project gets one by itself as soon as its entry in data/case-study-entries.ts has a `detail` block.
  */
 const extras: Record<string, Partial<Pick<WorkProject, "type" | "picture" | "year" | "country" | "caseStudyUrl" | "clientSite">>> = {
   "spam-detection": { type: "Machine learning app" },
@@ -77,6 +79,11 @@ const extras: Record<string, Partial<Pick<WorkProject, "type" | "picture" | "yea
   // data/projects.ts needs a name from the art kit, which has no transport drawing; the About page has one
   "transport-hub": { picture: "transport" },
 };
+
+/** The case study page of a project, or nothing while its case study has no page (so no link leads to a missing page). */
+function caseStudyPath(slug: string): string | undefined {
+  return caseStudyEntries[slug]?.detail ? `/case-studies/${slug}` : undefined;
+}
 
 function toWorkProject(project: Project): WorkProject {
   const { slug, name, summary, category, art, image, tags, status, note, liveUrl, codeUrl } = project;
@@ -95,7 +102,7 @@ function toWorkProject(project: Project): WorkProject {
     note,
     liveUrl,
     githubUrl: codeUrl,
-    caseStudyUrl: more.caseStudyUrl,
+    caseStudyUrl: more.caseStudyUrl ?? caseStudyPath(slug),
     year: more.year,
     country: more.country,
     clientSite: more.clientSite,

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { caseStudies, caseStudiesCta, caseStudiesHero, caseStudyFilterRules, caseStudyFilters, CASE_STUDY_KIND_LABEL, getCaseStudy } from "@/data/case-studies";
+import { caseStudies, caseStudiesCta, caseStudiesHero, caseStudyFilterRules, caseStudyFilters, CASE_STUDY_KIND_LABEL, getCaseStudy, hasPage } from "@/data/case-studies";
 import { applyFilter, ALL_FILTER } from "@/lib/work/filters";
 import { projects } from "@/data/projects";
 import { work } from "@/data/work";
@@ -28,7 +28,8 @@ describe("case study data", () => {
         assert.ok(text.trim().length > 0, `${study.slug}: empty text`);
       }
       assert.ok(study.story.problem.length > 0 && study.story.build.length > 0, `${study.slug}: no write-up`);
-      assert.equal(study.project.caseStudyUrl, undefined, `${study.slug}: detail pages are not built yet`);
+      /* the Work page links to a case study only once it has a page, and always to this site's own route */
+      assert.equal(study.project.caseStudyUrl, hasPage(study) ? `/case-studies/${study.slug}` : undefined, `${study.slug}: link to the page, or no link`);
     }
   });
 

@@ -1,7 +1,9 @@
 import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { TransportArt } from "@/components/about/TransportArt";
 import { Artwork } from "@/components/art";
-import { CASE_STUDY_KIND_LABEL, type CaseStudy } from "@/data/case-studies";
+import { CASE_STUDY_KIND_LABEL, hasPage, type CaseStudy } from "@/data/case-studies";
 import styles from "./case-studies-list.module.css";
 
 function Picture({ study }: { study: CaseStudy }) {
@@ -26,8 +28,9 @@ function Picture({ study }: { study: CaseStudy }) {
  * project and where it stands, the story as a heading, the problem and what was built, a thin rule,
  * one highlight, and a quiet note that the full write-up is still to come.
  *
- * Nothing on the card is a link: the detail pages do not exist yet. When they do, the slug is
- * already here (study.slug) and the footer note becomes the link.
+ * A project with a page ends in a "Read case study" link to /case-studies/<slug>; the link covers the
+ * whole card, so the picture and the heading open it too. A project whose page is not written yet
+ * keeps the quiet "coming soon" note and is not a link, so nothing leads to a missing page.
  *
  * This is a server component. The list around it (CaseStudiesExplorer) puts each card in its row
  * and animates it, so the drawings and the text are sent as HTML and never as JavaScript.
@@ -57,10 +60,18 @@ export function CaseStudyCard({ study }: { study: CaseStudy }) {
           <p className={styles.label}>{study.highlight.label}</p>
         </div>
 
-        <p className={styles.soon}>
-          <span aria-hidden className={styles.soonDot} />
-          Case study coming soon
-        </p>
+        {hasPage(study) ? (
+          <Link href={`/case-studies/${study.slug}`} className={styles.read}>
+            Read case study
+            <span className="sr-only">: {project.name}</span>
+            <ArrowRight aria-hidden className={styles.arrow} />
+          </Link>
+        ) : (
+          <p className={styles.soon}>
+            <span aria-hidden className={styles.soonDot} />
+            Case study coming soon
+          </p>
+        )}
       </div>
     </article>
   );

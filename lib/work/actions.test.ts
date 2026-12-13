@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { isCaseStudyUrl, isGithubRepoUrl, projectActions } from "@/lib/work/actions";
+import { publishedCaseStudies } from "@/data/case-studies";
 import { work } from "@/data/work";
 
 const kinds = (source: Parameters<typeof projectActions>[0]) => projectActions(source).map((action) => action.kind);
@@ -92,8 +93,19 @@ describe("the real projects", () => {
     assert.deepEqual(live, ["fitness-calculator"]);
   });
 
-  it("show no case study link while no case study is published", () => {
-    assert.ok(work.every((project) => !kinds(project).includes("caseStudy")));
+  it("show a case study link on exactly the projects whose case study has a page, and keep it apart from the external links", () => {
+    const withLink = work.filter((project) => kinds(project).includes("caseStudy")).map((project) => project.slug);
+    assert.deepEqual(withLink.sort(), publishedCaseStudies.map((page) => page.slug).sort());
+    for (const project of work) {
+      const caseStudy = projectActions(project).find((action) => action.kind === "caseStudy");
+      if (!caseStudy) continue;
+      assert.equal(caseStudy.href, `/case-studies/${project.slug}`);
+      assert.equal(caseStudy.external, false, `${project.slug}: a case study on this site is not an external link`);
+      for (const other of projectActions(project).filter((action) => action.kind !== "caseStudy")) {
+        assert.equal(other.external, true, `${project.slug}: ${other.kind} is an outside link`);
+        assert.ok(!other.href.startsWith("/"), `${project.slug}: ${other.kind} must not point at this site`);
+      }
+    }
   });
 
   it("link the code of every project that has a public repository", () => {

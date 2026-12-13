@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
+import { publishedCaseStudies } from "@/data/case-studies";
 import { work, workFilters, workFilterRules, workStats } from "@/data/work";
 import { ALL_FILTER, applyFilter, visibleFilters, type FilterRule } from "./filters";
 import { countProjects, isWebUrl } from "./stats";
@@ -122,8 +123,10 @@ describe("the real projects", () => {
     const [total, countries, live, caseStudies] = workStats;
     assert.equal(total.value, work.length);
     assert.equal(live.value, work.filter((project) => project.status === "Live" && project.liveUrl).length);
-    // no project has a country or a case study written on it yet, so these stay empty rather than guessed
+    // no project has a country written on it yet, so that stays empty rather than guessed
     assert.equal(countries.value, null);
-    assert.equal(caseStudies.value, null);
+    // a case study counts once it has a page, and the number is that count: nothing is typed in by hand
+    assert.equal(caseStudies.value, work.filter((project) => project.caseStudyUrl?.startsWith("/case-studies/")).length);
+    assert.equal(caseStudies.value, publishedCaseStudies.length);
   });
 });
