@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { WorkCta } from "@/components/work/WorkCta";
-import { WorkExplorer } from "@/components/work/WorkExplorer";
+import { WorkProjects } from "@/components/work/WorkProjects";
 import { WorkHero } from "@/components/work/WorkHero";
 
 export const metadata: Metadata = {
@@ -17,7 +17,7 @@ export default function WorkPage() {
   return (
     <>
       <WorkHero />
-      <WorkExplorer />
+      <WorkProjects />
       <WorkCta />
     </>
   );
