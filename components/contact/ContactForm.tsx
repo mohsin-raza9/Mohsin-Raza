@@ -149,11 +149,11 @@ export function ContactForm() {
         setNotice(data.message);
       } else {
         setStatus("error");
-        setNotice(`Something went wrong (code ${response.status}), so nothing was sent. Please try again, or write to ${site.email}.`);
+        setNotice(`Something went wrong (code ${response.status}), so nothing was sent. Please try again in a moment.`);
       }
     } catch {
       setStatus("error");
-      setNotice(`The message could not reach the server, so nothing was sent. Check your connection and try again, or write to ${site.email}.`);
+      setNotice("The message could not reach the server, so nothing was sent. Check your connection and try again.");
     } finally {
       clearTimeout(timer);
       busy.current = false;

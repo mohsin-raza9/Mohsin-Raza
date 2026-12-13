@@ -1,4 +1,3 @@
-import { site } from "@/data/site";
 import { buildMail } from "./email";
 import { fingerprintOf, type DuplicateGuard, type RateLimiter } from "./guards";
 import type { Mailer } from "./mailer";
@@ -21,6 +20,9 @@ export interface ContactResult {
 
 export const SUCCESS_MESSAGE =
   "Your message has been sent successfully! Thank you for reaching out. I'll review your project details and get back to you.";
+
+/** Shown whenever the email could not be sent, so nobody is told a message went out when it did not. */
+export const SEND_FAILED_MESSAGE = "Your message could not be sent, so nothing was delivered. Please try again in a moment.";
 
 /** Name of the hidden field that only bots fill in. */
 export const HONEYPOT_FIELD = "referral_code";
@@ -70,14 +72,11 @@ export async function handleContact(request: { ip: string; body: unknown }, deps
   const input = parsed.data;
 
   if (!deps.mailer) {
+    // the visitor needs nothing about the setup; the reason goes to the server log only
     deps.log?.("RESEND_API_KEY is not set, so the enquiry was not sent.");
     return {
       status: 503,
-      body: {
-        ok: false,
-        code: "not_configured",
-        message: `The form is not connected to email yet, so nothing was sent. Please write to ${site.email} instead.`,
-      },
+      body: { ok: false, code: "not_configured", message: SEND_FAILED_MESSAGE },
     };
   }
 
@@ -109,11 +108,7 @@ export async function handleContact(request: { ip: string; body: unknown }, deps
     deps.log?.(`Delivery failed: ${error instanceof Error ? error.message : "unknown error"}`);
     return {
       status: 502,
-      body: {
-        ok: false,
-        code: "delivery_failed",
-        message: `Your message could not be delivered, so nothing was sent. Please try again in a moment, or write to ${site.email}.`,
-      },
+      body: { ok: false, code: "delivery_failed", message: SEND_FAILED_MESSAGE },
     };
   }
 }

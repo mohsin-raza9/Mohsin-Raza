@@ -29,11 +29,13 @@ export function mailerFromEnv(env: Record<string, string | undefined> = process.
 
   return {
     async send(mail, idempotencyKey) {
-      const { error } = await resend.emails.send(
+      const { data, error } = await resend.emails.send(
         { from, to, replyTo: mail.replyTo, subject: mail.subject, html: mail.html, text: mail.text },
         { idempotencyKey },
       );
       if (error) throw new DeliveryError(`Resend refused the email (${error.name}): ${error.message}`);
+      // Resend answers with the id of the email it accepted; without one nothing was confirmed
+      if (!data?.id) throw new DeliveryError("Resend did not confirm the email (no id came back).");
     },
   };
 }
