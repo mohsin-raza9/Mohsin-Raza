@@ -1,12 +1,18 @@
 import type { Metadata } from "next";
 import { CaseStudiesHero } from "@/components/case-studies/CaseStudiesHero";
+import { CaseStudiesProjects } from "@/components/case-studies/CaseStudiesProjects";
 
 export const metadata: Metadata = { title: "Case studies" };
 
 /**
- * The Case studies page. For now it holds the opening only; the filters and the project cards
- * are added next, and the detail pages after that. The footer comes from the root layout.
+ * The Case studies page: the opening, then the category filters with the case-study cards. The
+ * detail pages come later; until then no card links anywhere. The footer comes from the root layout.
  */
 export default function CaseStudiesPage() {
-  return <CaseStudiesHero />;
+  return (
+    <>
+      <CaseStudiesHero />
+      <CaseStudiesProjects />
+    </>
+  );
 }

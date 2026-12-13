@@ -1,17 +1,20 @@
 /**
  * What the Case studies page is built from. The projects themselves live in data/projects.ts
  * (reshaped for the Work page in data/work.ts); this file adds only what a case study needs on
- * top: the kind of project, the "from → to" line and one short highlight.
+ * top: the kind of project, a headline, the problem and what was built, and one short highlight.
+ * The cards, the category filters and their counts are all worked out from this one list.
  *
- * Nothing here is made up. A case study that has no verified business result uses a plain fact
- * about the project as its highlight (what was built, how many parts it has) instead of a number
- * such as revenue, traffic or conversion. A field that is not confirmed is left out.
+ * Nothing here is made up. Every sentence comes from what the project's own write-up and
+ * repository say. A case study that has no verified business result uses a plain fact about the
+ * project as its highlight (a feature it has) instead of a figure such as revenue, traffic or
+ * conversion. A field that is not confirmed is left out.
  *
  * The slug of a case study is the slug of its project. The detail pages are built later at
  * /case-studies/<slug>; until they exist, nothing links to them.
  */
+import { type FilterRule, visibleFilters } from "@/lib/work/filters";
 import { getProject, type Project } from "./projects";
-import { work, type WorkProject } from "./work";
+import { work, workFilterRules, type WorkProject } from "./work";
 
 /** Who the project was for. Only set where it is written down; a missing kind is shown as nothing, never guessed. */
 export type CaseStudyKind = "Freelance" | "Personal" | "Team" | "Research" | "Concept" | "Internship";
@@ -26,11 +29,11 @@ export const CASE_STUDY_KIND_LABEL: Record<CaseStudyKind, string> = {
   Internship: "Internship project",
 };
 
-/** The big line on a card. Not a business result: a short fact about the project. */
+/** The big line on a card. Not a business result: a short fact about what the project does. */
 export interface CaseStudyHighlight {
-  /** A word or a small number, for example "3". */
+  /** A short phrase, for example "Admin panel". */
   value: string;
-  /** What it counts or names. */
+  /** One line that says more about it. */
   label: string;
 }
 
@@ -42,71 +45,83 @@ export interface CaseStudy {
   /** The full write-up of the project (problem and what was built), for the detail page later. */
   story: Project["caseStudy"];
   kind?: CaseStudyKind;
-  /** The situation before the project. */
-  from: string;
-  /** What the project made possible. */
-  to: string;
+  /** The card's heading, written as the story of the project: "How I built …". */
+  title: string;
+  /** The problem the project addresses, in one sentence. */
+  problem: string;
+  /** What was built and how it works, in one sentence. */
+  solution: string;
   highlight: CaseStudyHighlight;
 }
 
 /** What is written about each project, by slug, in the order the cards appear. */
-const entries: Record<string, Pick<CaseStudy, "kind" | "from" | "to" | "highlight">> = {
+const entries: Record<string, Pick<CaseStudy, "kind" | "title" | "problem" | "solution" | "highlight">> = {
   "fitness-calculator": {
     kind: "Team",
-    from: "A calculator and its explanation on separate pages",
-    to: "The tool and the guide together, found through search",
-    highlight: { value: "Live", label: "Calculators with long-form guides" },
+    title: "How I worked on SEO for a fitness calculator website.",
+    problem: "People searching for a Zone 2 or VO2 max calculator want the tool and the explanation together.",
+    solution: "I set canonical URLs, fixed the sitemap and built out the long-form guide.",
+    highlight: { value: "Calculators with guides", label: "Canonical URLs, sitemap fix and long-form guides" },
   },
   "tax-calculator": {
     kind: "Team",
-    from: "Tax bands applied by hand",
-    to: "Take-home pay for one year or several",
-    highlight: { value: "2", label: "Versions: single-year and multi-year" },
+    title: "How I rebuilt a Pakistan salary and tax calculator.",
+    problem: "Working out take-home pay means applying each year’s tax bands by hand.",
+    solution: "I rebuilt the calculator as single-year and multi-year versions and added unit tests for the tax engine.",
+    highlight: { value: "Multi-year calculator", label: "Single-year and multi-year versions, unit tested" },
   },
   appna: {
     kind: "Team",
-    from: "Members, roles and meetings kept apart",
-    to: "One app with sign-in for the right people",
-    highlight: { value: "Sign-in", label: "Registration, login, refresh tokens and logout" },
+    title: "How I built the sign-in system for a members app.",
+    problem: "An organisation needs one place for its members, and only the right people should get in.",
+    solution: "I built the back-end sign-in, with email verification and password reset.",
+    highlight: { value: "Secure sign-in", label: "Registration, login, refresh tokens and logout" },
   },
   "transport-hub": {
     kind: "Team",
-    from: "Maps, sign-in and dashboards in separate places",
-    to: "One platform with a dashboard for each kind of user",
-    highlight: { value: "3", label: "Separate areas: users, drivers and admins" },
+    title: "How our team built a transport platform with route maps.",
+    problem: "A transport hub needs route maps, sign-in and the right dashboard for each kind of user.",
+    solution: "We built it with Google Maps routes and secure sign-in, as a team Final Year Project.",
+    highlight: { value: "Role-based dashboards", label: "Separate areas for users, drivers and admins" },
   },
   mugisub: {
     kind: "Team",
-    from: "Subtitles hard to find",
-    to: "Filed by show, season and episode",
-    highlight: { value: "Admin", label: "Panel for adding shows and news" },
+    title: "How I built the front end for an anime subtitle library.",
+    problem: "Subtitles are easier to find when they are filed by show, season and episode.",
+    solution: "I started the front end and built the sidebar, responsive layout and admin panel.",
+    highlight: { value: "Admin panel", label: "For adding shows and news" },
   },
   gameverse: {
-    from: "A long game list to scroll through",
-    to: "Something to play in a few taps",
-    highlight: { value: "5", label: "Home sections, including continue playing" },
+    title: "How I built a browser game hub that works on phones.",
+    problem: "A big game library is slow to browse; players want something to play in a few taps.",
+    solution: "I built the home page sections, from featured picks to continue playing.",
+    highlight: { value: "Continue playing", label: "Featured, top pick, action and racing sections" },
   },
   "python-tools": {
     kind: "Internship",
-    from: "An internship brief for working tools",
-    to: "Three desktop tools with real interfaces and stored data",
-    highlight: { value: "3", label: "Tools: BMI tracker, password generator, chat app" },
+    title: "How I built three desktop tools during a Python internship.",
+    problem: "The Oasis Infobyte internship asked for working tools with a real interface.",
+    solution: "I built a BMI tracker with SQLite history, a password generator and a chat app.",
+    highlight: { value: "Three desktop tools", label: "Tkinter interfaces, SQLite storage and a socket chat" },
   },
   telemetry: {
-    from: "Two device formats for the same readings",
-    to: "One clean shape that can be compared",
-    highlight: { value: "2 → 1", label: "Formats unified, checked with unit tests" },
+    title: "How I turned two device data formats into one.",
+    problem: "Two kinds of devices sent the same readings in different shapes.",
+    solution: "I wrote a converter for each, both producing the same output, and tested them.",
+    highlight: { value: "Unified data format", label: "Times in milliseconds, locations split into parts" },
   },
   "spam-detection": {
-    from: "Spam and real mail that look alike",
-    to: "A trained model that sorts a message in a moment",
-    highlight: { value: "scikit-learn", label: "Classifier behind a Streamlit app" },
+    title: "How I built an AI-powered spam detection application.",
+    problem: "Spam and real mail can look alike at a glance.",
+    solution: "I trained a scikit-learn classifier on prepared text data and put it behind a Streamlit app.",
+    highlight: { value: "Automated classification", label: "scikit-learn model in a Streamlit app" },
   },
   "house-price": {
     kind: "Personal",
-    from: "A price estimate that means asking around",
-    to: "A starting point from a model trained on past data",
-    highlight: { value: "Regression", label: "Model that estimates a price from the inputs" },
+    title: "How I created a property price prediction model.",
+    problem: "A first price estimate usually means asking around.",
+    solution: "I trained a regression model and built a Streamlit form that sends the inputs to it and shows the estimate.",
+    highlight: { value: "Price prediction", label: "Regression model with a Streamlit form" },
   },
 };
 
@@ -130,6 +145,33 @@ export const caseStudies: CaseStudy[] = Object.keys(entries).flatMap((slug) => {
 export function getCaseStudy(slug: string) {
   return caseStudies.find((study) => study.slug === slug);
 }
+
+/* ---------- category filters ---------- */
+
+/**
+ * The filters, in the order they appear. The web, AI, SEO, mobile and desktop rules are the Work
+ * page's own, applied to each case study's project, so a project sits in the same category on
+ * both pages. "Client work" is for a case study marked as freelance (or a client site on the Work
+ * page). A filter is only shown while a case study matches it, so "Mobile" and "Client work" stay
+ * hidden until a project that belongs there is added.
+ */
+const fromWork = (id: string): FilterRule<CaseStudy> => {
+  const rule = workFilterRules.find((candidate) => candidate.id === id);
+  if (!rule) throw new Error(`No Work page filter called "${id}"`);
+  return { id: rule.id, label: rule.label, matches: (study) => rule.matches(study.project) };
+};
+
+export const caseStudyFilterRules: FilterRule<CaseStudy>[] = [
+  fromWork("web"),
+  fromWork("ai"),
+  fromWork("seo"),
+  fromWork("mobile"),
+  { id: "client", label: "Client work", matches: (study) => study.kind === "Freelance" || study.project.clientSite === true },
+  fromWork("desktop"),
+];
+
+/** "All", then every filter that has at least one case study, each with its count. */
+export const caseStudyFilters = visibleFilters(caseStudies, caseStudyFilterRules);
 
 /* ---------- hero ---------- */
 

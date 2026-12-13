@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { caseStudies, caseStudiesHero, CASE_STUDY_KIND_LABEL, getCaseStudy } from "@/data/case-studies";
+import { caseStudies, caseStudiesHero, caseStudyFilterRules, caseStudyFilters, CASE_STUDY_KIND_LABEL, getCaseStudy } from "@/data/case-studies";
+import { applyFilter, ALL_FILTER } from "@/lib/work/filters";
 import { projects } from "@/data/projects";
 import { work } from "@/data/work";
 
@@ -23,7 +24,7 @@ describe("case study data", () => {
 
   it("writes something in every text field and never links to a page that does not exist", () => {
     for (const study of caseStudies) {
-      for (const text of [study.from, study.to, study.highlight.value, study.highlight.label]) {
+      for (const text of [study.title, study.problem, study.solution, study.highlight.value, study.highlight.label]) {
         assert.ok(text.trim().length > 0, `${study.slug}: empty text`);
       }
       assert.ok(study.story.problem.length > 0 && study.story.build.length > 0, `${study.slug}: no write-up`);
@@ -46,6 +47,43 @@ describe("case study data", () => {
 
   it("keeps the case study and the Work page in step on the facts they share", () => {
     for (const study of caseStudies) assert.deepEqual(study.project, work.find((project) => project.slug === study.slug));
+  });
+
+  it("writes each card as a short story: a \"How I …\" heading, a problem and what was built", () => {
+    for (const study of caseStudies) {
+      assert.match(study.title, /^How (I|our team) .+\.$/, `${study.slug}: heading`);
+      assert.ok(study.title.length <= 64, `${study.slug}: heading is too long for two lines`);
+      assert.ok(study.problem.endsWith(".") && study.solution.endsWith("."), `${study.slug}: sentences`);
+      assert.ok(`${study.problem} ${study.solution}`.length <= 200, `${study.slug}: description is too long for a card`);
+      assert.ok(study.highlight.value.length <= 24, `${study.slug}: highlight is too long to be prominent`);
+      assert.ok(study.highlight.label.length <= 52, `${study.slug}: highlight label would wrap to two lines and push its rule out of line`);
+    }
+  });
+
+  it("shows only the filters that have a case study, each with its real count", () => {
+    assert.deepEqual(caseStudyFilters[0], { id: ALL_FILTER, label: "All", count: caseStudies.length });
+    for (const filter of caseStudyFilters.slice(1)) {
+      assert.ok(filter.count > 0, `${filter.id}: an empty filter is shown`);
+      assert.equal(applyFilter(caseStudies, caseStudyFilterRules, filter.id).length, filter.count, filter.id);
+    }
+    const shown = new Set(caseStudyFilters.map((filter) => filter.id));
+    for (const rule of caseStudyFilterRules) {
+      const matches = caseStudies.filter(rule.matches).length;
+      assert.equal(shown.has(rule.id), matches > 0, `${rule.id}: shown only while it has a case study`);
+    }
+  });
+
+  it("keeps a case study in the same category as its project on the Work page", () => {
+    const web = applyFilter(caseStudies, caseStudyFilterRules, "web").map((study) => study.slug);
+    assert.ok(web.includes("appna") && web.includes("fitness-calculator") && !web.includes("spam-detection"));
+    const ai = applyFilter(caseStudies, caseStudyFilterRules, "ai").map((study) => study.slug);
+    assert.deepEqual(new Set(ai), new Set(["spam-detection", "house-price", "telemetry"]));
+  });
+
+  it("falls back to every case study for an unknown filter, and lists no Mobile or Client work until a project belongs there", () => {
+    assert.equal(applyFilter(caseStudies, caseStudyFilterRules, "no-such-filter").length, caseStudies.length);
+    const ids = caseStudyFilters.map((filter) => filter.id);
+    assert.ok(!ids.includes("mobile") && !ids.includes("client"));
   });
 
   it("has the hero text that was asked for", () => {
