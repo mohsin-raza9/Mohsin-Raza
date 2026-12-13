@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { WorkCta } from "@/components/work/WorkCta";
 import { WorkExplorer } from "@/components/work/WorkExplorer";
 import { WorkHero } from "@/components/work/WorkHero";
 
@@ -9,14 +10,15 @@ export const metadata: Metadata = {
 };
 
 /**
- * Step 1: the hero and its four numbers. Step 2: the category filters and the list they work on.
- * The full project cards replace the list in the next step.
+ * The hero and its four numbers, the category filters with the project cards, and the closing
+ * call to action. The footer comes from the root layout, so it is not repeated here.
  */
 export default function WorkPage() {
   return (
     <>
       <WorkHero />
       <WorkExplorer />
+      <WorkCta />
     </>
   );
 }

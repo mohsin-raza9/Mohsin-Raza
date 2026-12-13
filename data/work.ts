@@ -171,3 +171,14 @@ export const workFilterRules: FilterRule<WorkProject>[] = [
 
 /** The filters to show: "All", then every filter that has at least one project. */
 export const workFilters = visibleFilters(work, workFilterRules);
+
+/* ---------- closing call to action ---------- */
+
+/** The last panel of the page. It is a plain link to the contact form: no booking system. */
+export const workCta = {
+  tag: "Next on the list",
+  heading: "Your project",
+  faint: "could be next.",
+  text: "Have an idea in mind? Let’s talk about what you want to build.",
+  button: { label: "Start a Project", href: "/contact" },
+};

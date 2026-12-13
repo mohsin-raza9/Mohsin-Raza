@@ -1,11 +1,11 @@
-import { CountUp } from "@/components/home/CountUp";
 import { Reveal } from "@/components/motion/Reveal";
 import { workStats } from "@/data/work";
+import { StatCount } from "./StatCount";
 import styles from "./work-hero.module.css";
 
 /**
  * The four numbers under the hero. Each one is counted from the project data (see
- * data/work.ts); where there is nothing to count yet it shows a dash, not a guess.
+ * data/work.ts); where there is nothing to count yet it shows a dash, not a guess. The numbers count up as they appear.
  */
 export function WorkStats({ className }: { className?: string }) {
   return (
@@ -20,7 +20,7 @@ export function WorkStats({ className }: { className?: string }) {
                 <span className="sr-only">not recorded yet</span>
               </>
             ) : (
-              <CountUp value={stat.value} />
+              <StatCount value={stat.value} delay={0.3 + index * 0.07} />
             )}
           </dd>
         </Reveal>

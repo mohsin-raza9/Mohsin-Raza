@@ -73,8 +73,37 @@
 }
 
 @media (max-width: 23.75rem) {
+  .pills {
+    gap: 0.3125rem;
+  }
+
   .pill {
-    padding-inline: 0.6875rem;
+    padding-inline: 0.625rem;
+  }
+}
+
+/*
+ * On the smallest phones five pills cannot share a line, so the row scrolls sideways instead of
+ * leaving one pill alone on a second line. It runs edge to edge, so the cut-off pill shows there is more.
+ */
+@media (max-width: 21.25rem) {
+  .pills {
+    flex: 1 1 calc(100% + 2.5rem);
+    flex-wrap: nowrap;
+    margin: -0.25rem -1.25rem;
+    padding: 0.25rem 1.25rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-padding-inline: 1.25rem;
+    scrollbar-width: none;
+  }
+
+  .pills::-webkit-scrollbar {
+    display: none;
+  }
+
+  .pill {
+    flex: none;
   }
 }
 

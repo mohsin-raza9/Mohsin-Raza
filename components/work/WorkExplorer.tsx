@@ -40,7 +40,16 @@ export function WorkExplorer() {
       <div className={styles.bar}>
         <div className={cn("wrap", styles.barInner)}>
           <Reveal>
-            <div role="group" aria-label="Filter projects by category" className={styles.pills}>
+            <div
+              role="group"
+              aria-label="Filter projects by category"
+              className={styles.pills}
+              onFocus={(event) => {
+                /* on the smallest phones the row scrolls sideways: bring a pill reached by keyboard or tap fully into view */
+                const row = event.currentTarget;
+                if (row.scrollWidth > row.clientWidth) event.target.scrollIntoView({ block: "nearest", inline: "nearest" });
+              }}
+            >
               {workFilters.map((filter) => (
                 <button
                   key={filter.id}
