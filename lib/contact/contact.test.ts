@@ -2,12 +2,13 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { buildMail, escapeHtml } from "./email";
 import { createDuplicateGuard, createRateLimiter, fingerprintOf } from "./guards";
-import { handleContact, HONEYPOT_FIELD, SUCCESS_MESSAGE, type ContactDeps } from "./handler";
-import type { Mailer } from "./mailer";
+import { handleContact, HONEYPOT_FIELD, SEND_FAILED_MESSAGE, SUCCESS_MESSAGE, type ContactDeps } from "./handler";
+import { DeliveryError, mailerFromEnv, type Mailer } from "./mailer";
 import { isAllowedOrigin } from "./request";
 import { contactSchema, fieldErrorsOf } from "./schema";
 import { validateContact } from "./validate";
 import { limits } from "@/data/contact";
+import { site } from "@/data/site";
 
 const valid = {
   name: "Sara Khan",
@@ -146,6 +147,19 @@ describe("handleContact", () => {
     const result = await handleContact({ ip: "1.1.1.1", body: valid }, deps);
     assert.equal(result.status, 503);
     assert.ok(!result.body.ok && result.body.code === "not_configured");
+  });
+
+  it("tells the visitor only that nothing was sent: no setup details and no address to write to instead", async () => {
+    const { deps } = setup({ mailer: null });
+    const missing = await handleContact({ ip: "1.1.1.1", body: valid }, deps);
+    const failing = await handleContact(
+      { ip: "2.2.2.2", body: valid },
+      { ...deps, mailer: { send: async () => Promise.reject(new Error("provider down")) } },
+    );
+    for (const result of [missing, failing]) {
+      assert.equal(result.body.message, SEND_FAILED_MESSAGE);
+      assert.doesNotMatch(result.body.message, /@|not connected|resend|api key/i);
+    }
   });
 
   it("does not report success when delivery fails, and allows a retry", async () => {
@@ -297,5 +311,71 @@ describe("browser checks", () => {
     const fromBrowser = validateContact({ ...values, email: "sara@", message: "" });
     assert.equal(fromBrowser.email, fromServer.email);
     assert.equal(fromBrowser.message, fromServer.message);
+  });
+});
+
+describe("mailerFromEnv", () => {
+  const originalFetch = globalThis.fetch;
+  const input = contactSchema.parse(valid);
+
+  /** Stands in for Resend's servers, so nothing leaves the machine. */
+  function fakeResend(reply: { status: number; body: unknown }) {
+    const calls: { url: string; headers: Headers; body: Record<string, unknown> }[] = [];
+    globalThis.fetch = (async (url: string | URL | Request, init?: RequestInit) => {
+      calls.push({ url: String(url), headers: new Headers(init?.headers), body: JSON.parse(String(init?.body)) });
+      return new Response(JSON.stringify(reply.body), { status: reply.status, headers: { "Content-Type": "application/json" } });
+    }) as typeof fetch;
+    return calls;
+  }
+
+  it("is off without an API key, so the route never pretends to send", () => {
+    assert.equal(mailerFromEnv({}), null);
+    assert.equal(mailerFromEnv({ RESEND_API_KEY: "   " }), null);
+  });
+
+  it("sends every field to the site owner with the visitor as Reply-To, using the key only on the server call", async () => {
+    const calls = fakeResend({ status: 200, body: { id: "email_123" } });
+    try {
+      const mailer = mailerFromEnv({ RESEND_API_KEY: "re_test_key" });
+      assert.ok(mailer);
+      await mailer.send(buildMail(input, new Date(1_700_000_000_000)), "key-1");
+
+      assert.equal(calls.length, 1);
+      const [call] = calls;
+      assert.match(call.url, /^https:\/\/api\.resend\.com\/emails/);
+      assert.equal(call.headers.get("authorization"), "Bearer re_test_key");
+      assert.equal(call.headers.get("idempotency-key"), "key-1");
+      assert.deepEqual(call.body.to, site.email);
+      assert.equal(call.body.reply_to, "sara@example.com");
+      for (const detail of ["Sara Khan", "sara@example.com", "Web Application", "$1,500 – $5,000", "Within 1–3 months", "patient reminders"]) {
+        assert.ok(String(call.body.text).includes(detail), `the email text has: ${detail}`);
+      }
+    } finally {
+      globalThis.fetch = originalFetch;
+    }
+  });
+
+  it("sends to CONTACT_TO_EMAIL and from CONTACT_FROM_EMAIL when they are set", async () => {
+    const calls = fakeResend({ status: 200, body: { id: "email_456" } });
+    try {
+      const mailer = mailerFromEnv({ RESEND_API_KEY: "re_test_key", CONTACT_TO_EMAIL: "me@mine.dev", CONTACT_FROM_EMAIL: "Site <hello@mine.dev>" });
+      await mailer!.send(buildMail(input, new Date()), "key-2");
+      assert.equal(calls[0].body.to, "me@mine.dev");
+      assert.equal(calls[0].body.from, "Site <hello@mine.dev>");
+    } finally {
+      globalThis.fetch = originalFetch;
+    }
+  });
+
+  it("fails when Resend refuses the email or confirms nothing", async () => {
+    try {
+      fakeResend({ status: 403, body: { name: "validation_error", message: "domain is not verified", statusCode: 403 } });
+      await assert.rejects(mailerFromEnv({ RESEND_API_KEY: "re_test_key" })!.send(buildMail(input, new Date()), "key-3"), DeliveryError);
+
+      fakeResend({ status: 200, body: {} });
+      await assert.rejects(mailerFromEnv({ RESEND_API_KEY: "re_test_key" })!.send(buildMail(input, new Date()), "key-4"), DeliveryError);
+    } finally {
+      globalThis.fetch = originalFetch;
+    }
   });
 });
